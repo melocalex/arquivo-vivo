@@ -1144,6 +1144,12 @@ linha: [
 ],
 
 documentos: [
+ {lado:"melo", ano:1920, titulo:"Censo de 1920: os Pinto de Mello do Muricituba", onde:"Recenseamento do Brasil, IBGE, São Benedicto, p. 233", lido:"imagem", chave:"Nº 224 Joaquim Pinto de Mello, nº 225 Antonio Pinto de Mello, nº 228 CANDIDO PINTO DE MELLO — todos proprietários no Muricituba. É o que põe Cândido naquele chão."},
+ {lado:"melo", ano:1887, titulo:"Inventário de Francisco Pinto de Mello, no Muricituba", onde:"FamilySearch, São Benedito, filme 108080954", lido:"imagem e transcrição", chave:"Título de herdeiros: Francisca (28), Maria (23), Clarinda (22) e Vicente (20). E o termo é assinado A ROGO da viúva Euphrosina, que não sabia escrever, por CANDIDO PINTO DE MELLO, que se achava presente."},
+ {lado:"melo", ano:1926, titulo:"Inventário de Militão José Gonçalves", foto:"docs/1926_inventario_militao739.jpg", onde:"São Benedito, sítio Bom Jesus", lido:"imagem", chave:"Nove filhos, duas mulheres. Tinha uma filha Floresmina Maria da Conceição — seguida como pista da bisavó e DESCARTADA: é outra pessoa, nascida por volta de 1896."},
+ {lado:"melo", ano:1970, titulo:"Certidão de Angical, página inteira", foto:"docs/1970s_nascimento_filho-de-joao-e-maria-izabel.jpg", onde:"Ofício Único de Angical do Piauí, livro 10, fls. 195, nº 815", lido:"imagem", chave:"A página completa do assento que prova Angelo como pai de João. Comarca de Amarante, município de Angical do Piauí."},
+ {lado:"melo", ano:2023, titulo:"Projeto de lei da estrada Francisco Pinto de Melo", onde:"Assembleia Legislativa do Ceará, proposição 00226/2023", lido:"imagem", chave:"Francisco nasceu em 23/02/1933 no sítio Lajeiro, Carnaubal, filho de Ângelo Pinto de Melo, um dos primeiros vereadores de Carnaubal, e de Maria Rosa de Melo. É o papel que junta os dois Angelos num homem só."},
+ {lado:"carvalho", ano:2017, titulo:"Histórias de Família, de Manelito Sousa", onde:"Livro de 285 páginas, edição do autor, 2017", lido:"livro", chave:"Deu as quatro irmãs da avó Maria Izabel, o apelido dela (Maricô) e dois degraus acima do bisavô Raimundo. É genealogia publicada, não registro de época."},
  {lado:"melo", ano:1970, titulo:"Nascimento de um filho de João e Maria Izabel, em Angical do Piauí", foto:"docs/avos-paternos-angelo-florismina.jpg", onde:"Ofício Único de Angical do Piauí, comarca de Amarante — livro 10, fls. 195, nº 815", lido:"imagem", chave:"Diz com todas as letras: avós paternos ANGELO PINTO DE MELO e FLORISMINA MARIA DA CONCEIÇÃO, maternos Raimundo Pereira dos Santos e Izabel de Oliveira. É a prova que faltava do pai de João — e explica o 'eram de Angical' da família."},
  {lado:"melo", ano:1987, titulo:"Carteira de identidade de João Pinto de Melo", foto:"docs/1987_rg-verso_joao-pinto-de-melo.jpg", onde:"Instituto de Identificação do Piauí, RG [número removido], expedida em 18/05/1987", lido:"imagem", chave:"Filiação só com a mãe, Florismina Maria da Conceição. Nascimento 02/03/1911. Documento de origem: certidão de casamento de 08/08/1945, livro 22-B, folhas 167-v e 168, Teresina."},
  {lado:"melo", ano:1987, titulo:"Carteira de identidade de João, frente", foto:"docs/1987_rg-frente_joao-pinto-de-melo.jpg", onde:"Piauí", lido:"imagem", chave:"A única fotografia dele que a pesquisa tem."},
@@ -1254,7 +1260,7 @@ document.getElementById('deskNav').innerHTML = rotas.map(r =>
 
 /* Estado de UI local (filtros, foco, árvore unificada, lightbox) */
 let utree = {
-  mode: 'arvore', // 'arvore' | 'foco' | 'leque'
+  mode: 'leque', // 'arvore' | 'foco' | 'leque'
   showIrm: true,
   showPistas: true,
   hideVivos: false,
@@ -1655,9 +1661,9 @@ function renderUnifiedTreeHero() {
         <p>${A.pessoas.length} pessoas mapeadas · lados Melo e Carvalho juntos. Role para baixo para ver pistas e progresso.</p>
       </div>
       <div class="utree-modes" role="group" aria-label="Modo de visualização da árvore">
+        <button type="button" data-umode="leque" aria-pressed="${utree.mode === 'leque'}">Leque &amp; Datas</button>
         <button type="button" data-umode="arvore" aria-pressed="${utree.mode === 'arvore'}">Árvore</button>
         <button type="button" data-umode="foco" aria-pressed="${utree.mode === 'foco'}">Fichas</button>
-        <button type="button" data-umode="leque" aria-pressed="${utree.mode === 'leque'}">Leque &amp; Datas</button>
       </div>
     </div>
     ${utree.mode === 'leque' ? '' : `<div class="utree-bar">
