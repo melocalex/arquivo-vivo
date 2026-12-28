@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Painel de pesquisa genealógica das famílias Melo e Carvalho (Ceará e Piauí): provas, pistas abertas, documentos e mapa.">
+  <title>Arquivo Vivo — Família Carvalho de Melo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b2a'/%3E%3Crect x='5' y='6' width='10' height='20' rx='3' fill='%231d4ed8'/%3E%3Crect x='17' y='6' width='10' height='20' rx='3' fill='%230f766e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#f4f6f9;
+  --surf:#ffffff;
+  --surf-in:#edf1f6;
+  --surf-hov:#e4eaf2;
+  --line:rgba(15,27,42,.10);
+  --line-2:rgba(15,27,42,.18);
+  --line-3:rgba(15,27,42,.28);
+
+  --ink:#0f1b2a;
+  --ink-2:#334155;
+  --ink-3:#526277;
+  --ink-m:#64748b;
+
+  --melo:#1d4ed8;
+  --melo-soft:#eff4ff;
+  --melo-line:#bfd3ff;
+  --carv:#0f766e;
+  --carv-soft:#edf7f6;
+  --carv-line:#b0dcd6;
+  --acc:#4f46e5;
+  --acc-soft:#eef2ff;
+  --acc-line:#c7d2fe;
+
+  /* Níveis de prova (sempre acompanhados de símbolo geométrico e texto) */
+  --n-provado:#0f766e;
+  --n-certo:#1e5f74;
+  --n-provavel:#4f46e5;
+  --n-familia:#3b5998;
+  --n-pista:#475569;
+  --n-vivo:#64748b;
+
+  --r-sm:6px;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+
+  --sh-1:0 1px 2px rgba(15,27,42,.05);
+  --sh-2:0 1px 2px rgba(15,27,42,.04),0 6px 18px -6px rgba(15,27,42,.09);
+  --sh-3:0 18px 46px -14px rgba(15,27,42,.24);
+
+  --ease:cubic-bezier(.23,1,.32,1);
+  --font:"Avenir Next",-apple-system,BlinkMacSystemFont,"SF Pro Text",ui-sans-serif,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --nav-h:58px;
+  --bnav-h:64px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15.5px/1.6 var(--font);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.022em}
+p{text-wrap:pretty}
+
+:focus-visible{
+  outline:2.5px solid var(--acc);
+  outline-offset:2px;
+}
+
+/* Skip link */
+.skip{
+  position:fixed;left:12px;top:-80px;z-index:2000;
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-md);
+  font-weight:600;font-size:14px;transition:top .15s var(--ease);
+}
+.skip:focus{top:12px;outline-color:#fff}
+
+/* Ícones utilitários */
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.ico-sm{width:15px;height:15px}
+
+/* ---------- Cabeçalho ---------- */
+header.top{
+  position:sticky;top:0;z-index:500;
+  background:var(--surf);
+  border-bottom:1px solid var(--line);
+}
+.top-in{
+  max-width:1200px;margin:0 auto;padding:0 20px;height:var(--nav-h);
+  display:flex;align-items:center;gap:16px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:700;font-size:16px;letter-spacing:-.02em;white-space:nowrap;
+  min-height:44px;padding:0 4px;border-radius:var(--r-md);
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:7px;background:var(--ink);
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px;flex:none;
+}
+.brand-mark i{display:block;border-radius:2px}
+.brand-mark .bm-m{background:#60a5fa}
+.brand-mark .bm-c{background:#2dd4bf}
+.brand-sub{font-weight:500;color:var(--ink-3);font-size:13px;margin-left:2px}
+
+.desk-nav{
+  display:flex;align-items:center;gap:2px;margin-left:auto;
+}
+.desk-nav a{
+  display:inline-flex;align-items:center;height:36px;padding:0 11px;
+  border-radius:var(--r-md);font-size:14px;font-weight:500;color:var(--ink-2);
+  white-space:nowrap;transition:background .14s var(--ease),color .14s var(--ease);
+}
+.desk-nav a:hover{background:var(--surf-in);color:var(--ink)}
+.desk-nav a.on{background:var(--ink);color:#fff;font-weight:600}
+.desk-nav a.on.melo{background:var(--melo);color:#fff}
+.desk-nav a.on.carvalho{background:var(--carv);color:#fff}
+
+.top-tree-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  height:36px;padding:0 12px;border-radius:var(--r-md);
+  border:1px solid var(--line-2);background:var(--surf);
+  font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;
+  transition:background .14s var(--ease),border-color .14s var(--ease);
+}
+.top-tree-btn:hover{background:var(--melo-soft);border-color:var(--melo-line);color:var(--melo)}
+.desk-nav+.top-tree-btn{margin-left:8px}
+.mob-tree-btn{display:none}
+
+/* Navegação fixa de rodapé no celular (5 itens, zero scroll horizontal) */
+.bnav{display:none}
+
+/* ---------- Container principal ---------- */
+main{
+  max-width:1200px;margin:0 auto;
+  padding:28px 20px 80px;
+  min-height:calc(100vh - var(--nav-h) - 80px);
+}
+main:focus{outline:none}
+
+.page-head{margin-bottom:24px}
+.page-head h1{
+  font-size:clamp(26px,3.8vw,38px);line-height:1.1;font-weight:750;
+  color:var(--ink);letter-spacing:-.03em;
+}
+.page-head h1.melo{color:var(--melo)}
+.page-head h1.carv{color:var(--carv)}
+.lead-copy{color:var(--ink-2);font-size:16px;max-width:68ch;margin-top:8px}
+
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.sec-head h2{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.sec-head .sec-meta{font-size:13.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* Grids */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Superfícies base */
+.panel{
+  background:var(--surf);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh-1);
+}
+.panel-muted{
+  background:var(--surf-in);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:16px 18px;
+}
+
+/* ---------- Botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:40px;padding:0 14px;border-radius:var(--r-md);
+  border:1px solid var(--line-2);background:var(--surf);color:var(--ink);
+  font-size:14px;font-weight:600;white-space:nowrap;
+  transition:background .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .1s var(--ease);
+}
+.btn:hover{background:var(--surf-in);border-color:var(--line-3)}
+.btn:active{transform:scale(.97)}
+.btn-pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-pri:hover{background:#1e2f46;border-color:#1e2f46;color:#fff}
+.btn-acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-acc:hover{background:#4338ca;border-color:#4338ca;color:#fff}
+.btn-ok{background:var(--n-provado);border-color:var(--n-provado);color:#fff}
+.btn-ok:hover{background:#0b5e58;border-color:#0b5e58;color:#fff}
+.btn-melo{background:var(--melo);border-color:var(--melo);color:#fff}
+.btn-melo:hover{background:#1e40af;border-color:#1e40af;color:#fff}
+.btn-carv{background:var(--carv);border-color:var(--carv);color:#fff}
+.btn-carv:hover{background:#0b5e58;border-color:#0b5e58;color:#fff}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--surf-in);color:var(--ink)}
+.btn-sm{min-height:34px;padding:0 11px;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Inputs */
+input[type=text],textarea,select{
+  background:var(--surf-in);border:1px solid var(--line-2);
+  border-radius:var(--r-md);padding:9px 12px;font-size:15px;color:var(--ink);
+  transition:border-color .14s var(--ease),background .14s var(--ease);
+}
+input[type=text]:focus,textarea:focus,select:focus{
+  background:var(--surf);border-color:var(--acc);outline:2.5px solid rgba(79,70,229,.22);outline-offset:0;
+}
+input[type=text],textarea{width:100%}
+textarea{min-height:72px;resize:vertical;line-height:1.5}
+.mono{
+  font-family:var(--mono);font-size:13px;background:var(--surf-in);
+  border:1px solid var(--line);padding:1px 6px;border-radius:5px;
+  color:var(--ink);word-break:break-all;
+}
+
+/* ---------- Selos de nível (cor + forma + texto!) ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:2px 8px;border-radius:var(--r-sm);
+  font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;
+  border:1px solid currentColor;background:var(--surf);
+  font-variant-numeric:tabular-nums;
+}
+.b-provado{color:var(--n-provado);background:var(--carv-soft);border-color:var(--carv-line)}
+.b-certo{color:var(--n-certo);background:#eaf3f6;border-color:#b4d2dc}
+.b-provavel{color:var(--n-provavel);background:var(--acc-soft);border-color:var(--acc-line)}
+.b-familia{color:var(--n-familia);background:var(--melo-soft);border-color:var(--melo-line)}
+.b-pista{color:var(--n-pista);background:var(--surf-in);border-color:var(--line-3);border-style:dashed}
+.b-vivo{color:var(--n-vivo);background:var(--surf-in);border-color:var(--line)}
+.b-lado-melo{color:var(--melo);background:var(--melo-soft);border-color:var(--melo-line)}
+.b-lado-carv{color:var(--carv);background:var(--carv-soft);border-color:var(--carv-line)}
+.b-aberta{color:var(--ink-2);background:var(--surf);border-color:var(--line-2)}
+.b-pega{color:var(--acc);background:var(--acc-soft);border-color:var(--acc-line)}
+.b-resolvida{color:var(--n-provado);background:var(--carv-soft);border-color:var(--carv-line)}
+.glyph{font-size:11px;line-height:1;display:inline-block}
+
+/* ---------- Árvore Unificada (Hero acima da dobra) ---------- */
+.utree-card{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh-2);overflow:hidden;margin-bottom:20px;
+}
+.utree-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surf);
+}
+.utree-title h1{
+  font-size:clamp(20px,2.8vw,26px);line-height:1.12;font-weight:750;
+  color:var(--ink);letter-spacing:-.025em;margin:0;
+}
+.utree-title p{font-size:13.5px;color:var(--ink-3);margin:2px 0 0}
+.utree-modes{
+  display:inline-flex;background:var(--surf-in);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:3px;gap:2px;
+}
+.utree-modes button{
+  min-height:34px;padding:0 12px;border:0;border-radius:6px;background:transparent;
+  font-size:13.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+  transition:background .14s var(--ease),color .14s var(--ease);
+}
+.utree-modes button:hover{color:var(--ink)}
+.utree-modes button[aria-pressed="true"]{background:var(--surf);color:var(--ink);box-shadow:0 1px 2px rgba(15,27,42,.10)}
+
+.utree-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:9px 14px;border-bottom:1px solid var(--line);background:var(--bg);
+}
+.utree-toggles{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.utog{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;
+  border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--surf);
+  font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+}
+.utog:hover{background:var(--surf-in);color:var(--ink)}
+.utog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.utree-search{position:relative;flex:1;min-width:170px;max-width:250px}
+.utree-search input{min-height:34px;padding:4px 10px;font-size:13.5px;background:var(--surf)}
+.utree-sres{
+  position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;
+  background:var(--surf);border:1px solid var(--line-2);border-radius:var(--r-md);
+  box-shadow:var(--sh-3);max-height:240px;overflow-y:auto;padding:4px;
+}
+.utree-sres button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;font-size:13.5px;
+}
+.utree-sres button:hover{background:var(--surf-in)}
+
+.utree-viewport{position:relative;background:#f8fafc}
+.utree-stage-wrap{
+  position:relative;background:#f8fafc;min-height:460px;height:clamp(440px,62vh,640px);
+  overflow:auto;-webkit-overflow-scrolling:touch;
+}
+.utree-svg{display:block;user-select:none}
+.utree-node{cursor:pointer}
+.utree-node rect.box{transition:stroke-width .12s,filter .12s}
+.utree-node:hover rect.box,.utree-node:focus-visible rect.box{stroke-width:2.5;filter:drop-shadow(0 2px 6px rgba(15,27,42,.15))}
+.utree-node:focus{outline:none}
+.utree-toggle{cursor:pointer}
+.utree-toggle circle{fill:#fff;stroke:#475569;stroke-width:1.4}
+.utree-toggle:hover circle{fill:#eef2ff;stroke:#4f46e5}
+.utree-zoom{
+  position:absolute;right:12px;bottom:12px;z-index:5;
+  display:inline-flex;align-items:center;gap:2px;background:var(--surf);
+  border:1px solid var(--line-2);border-radius:var(--r-md);padding:3px;box-shadow:var(--sh-2);
+}
+.utree-zoom button{
+  min-width:34px;height:32px;border:0;background:transparent;border-radius:5px;
+  font-size:14px;font-weight:700;padding:0 8px;color:var(--ink);
+}
+.utree-zoom button:hover{background:var(--surf-in)}
+.utree-zoom span{font-size:12px;font-weight:600;color:var(--ink-2);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.utree-leg{
+  display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
+  padding:9px 16px;border-top:1px solid var(--line);background:var(--surf);font-size:12.5px;color:var(--ink-3);
+}
+.utree-leg span.lg-item{display:inline-flex;align-items:center;gap:5px}
+.lg-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.utree-foco-pad{padding:16px}
+.utree-iframe-wrap{position:relative;height:clamp(540px,72vh,760px);background:var(--bg)}
+.utree-iframe-wrap iframe{width:100%;height:100%;border:0;display:block}
+.home-divider{margin:28px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home-divider h2{font-size:20px;font-weight:750;letter-spacing:-.025em;margin:0}
+
+/* Gaveta da pessoa (desktop direita, celular bottom sheet) */
+dialog.pdrawer{
+  margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-height:100dvh;max-width:none;
+  border:0;border-left:1px solid var(--line);padding:0;background:var(--surf);color:var(--ink);
+  box-shadow:var(--sh-3);
+}
+dialog.pdrawer[open]{display:flex;flex-direction:column}
+dialog.pdrawer::backdrop{background:rgba(15,27,42,.38)}
+.pd-head{
+  padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;
+  justify-content:space-between;gap:12px;border-top:4px solid var(--melo);flex:none;
+}
+.pd-head.carv{border-top-color:var(--carv)}
+.pd-head.raiz{border-top-color:var(--ink)}
+.pd-head h2{font-size:20px;line-height:1.2;margin-top:6px;color:var(--ink)}
+.pd-yrs{font-size:13.5px;color:var(--ink-3);margin-top:4px;font-variant-numeric:tabular-nums}
+.pd-body{flex:1;overflow-y:auto;padding:16px 18px 28px;display:flex;flex-direction:column;gap:14px}
+.pd-alert{background:var(--acc-soft);border-left:3.5px solid var(--acc);padding:10px 12px;border-radius:0 var(--r-md) var(--r-md) 0;font-size:14px;color:var(--ink-2)}
+.pd-sec h3{font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:6px;text-transform:none}
+.pd-sec p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.pd-sec p+p{margin-top:8px}
+.pd-sec ul{padding-left:18px;font-size:14px;color:var(--ink-2);display:grid;gap:4px}
+.pd-rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pd-rel{
+  display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 11px;min-height:58px;
+  border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surf);
+}
+.pd-rel:hover{background:var(--surf-in);border-color:var(--acc)}
+.pd-rel span{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.pd-rel b{font-size:13.5px;color:var(--ink);line-height:1.25}
+.pd-rel.empty{background:var(--surf-in);border-style:dashed;color:var(--ink-m);cursor:default}
+.pd-sib{border:1px dashed var(--line-2);background:var(--bg);border-radius:var(--r-md);padding:9px 11px;margin-bottom:6px}
+.pd-sib b{display:block;font-size:14px;color:var(--ink)}
+.pd-sib small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.pd-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;flex:none;background:var(--surf)}
+.pd-foot .btn{flex:1}
+
+/* Mobile 375px ajustes da árvore unificada */
+@media (max-width:899px){
+  .utree-head{padding:10px 12px;gap:8px}
+  .utree-title h1{font-size:19px}
+  .utree-title p{font-size:12px}
+  .utree-modes{width:100%}
+  .utree-modes button{flex:1;min-height:38px;padding:0 6px;font-size:13px}
+  .utree-bar{padding:7px 10px;gap:6px}
+  .utree-toggles{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;padding-bottom:1px}
+  .utree-toggles::-webkit-scrollbar{display:none}
+  .utree-toggles .utog{flex:none;min-height:34px;font-size:12.5px;padding:0 10px}
+  .utree-search{max-width:none;min-width:100%;order:-1}
+  .utree-search input{min-height:36px}
+  .utree-stage-wrap{height:350px;min-height:290px}
+  .utree-zoom{
+    position:static;display:flex;justify-content:center;width:100%;
+    border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:5px 10px;
+  }
+  .utree-zoom button{min-height:36px;min-width:44px}
+  .utree-iframe-wrap{height:68dvh;min-height:460px}
+  dialog.pdrawer{
+    margin:auto 0 0 0;width:100vw;height:86dvh;max-height:86dvh;
+    border-left:0;border-radius:16px 16px 0 0;
+  }
+  .pd-rel-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Painel de resumo (Início) ---------- */
+.progress-strip{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 20px;box-shadow:var(--sh-1);margin-bottom:16px;
+}
+.progress-top{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.progress-nums{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.pnum strong{font-size:26px;font-weight:750;line-height:1;letter-spacing:-.03em}
+.pnum span{font-size:13.5px;color:var(--ink-3);margin-left:5px}
+.pnum.ok strong{color:var(--n-provado)}
+.pnum.mid strong{color:var(--acc)}
+.pnum.open strong{color:var(--ink)}
+.segbar{
+  display:flex;gap:3px;height:10px;border-radius:4px;overflow:hidden;
+  background:var(--surf-in);border:1px solid var(--line);
+}
+.segbar i{display:block;height:100%;transition:width .25s var(--ease)}
+.seg-prov{background:var(--n-provado)}
+.seg-certo{background:var(--n-certo)}
+.seg-duv{background:var(--acc)}
+.seg-pista{background:#94a3b8}
+.seg-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.seg-leg span{display:inline-flex;align-items:center;gap:6px}
+.seg-leg b{color:var(--ink);font-weight:600}
+.sq{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+
+/* Próxima pista em destaque */
+.next-lead{
+  background:var(--surf);border:1.5px solid var(--acc-line);border-radius:var(--r-lg);
+  padding:20px 22px;box-shadow:var(--sh-2);margin-bottom:18px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;
+}
+.next-lead .nl-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.next-lead h2{font-size:21px;font-weight:750;color:var(--ink);letter-spacing:-.025em;line-height:1.25}
+.next-lead p{color:var(--ink-2);font-size:15px;margin-top:6px;max-width:66ch}
+.next-lead .nl-where{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+.next-lead .nl-actions{display:flex;flex-direction:column;gap:8px;min-width:170px}
+
+/* Duas portas (Melo / Carvalho) */
+.door{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--surf);border:1px solid var(--line);border-top:4px solid var(--melo);
+  border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh-1);
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease);
+}
+.door.c{border-top-color:var(--carv)}
+.door:hover{box-shadow:var(--sh-2);border-color:var(--line-2)}
+.door:hover.m{border-top-color:var(--melo)}
+.door:hover.c{border-top-color:var(--carv)}
+.door-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.door-head h3{font-size:24px;font-weight:750;letter-spacing:-.03em}
+.door.m .door-head h3{color:var(--melo)}
+.door.c .door-head h3{color:var(--carv)}
+.door-count{font-size:13.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.door p{color:var(--ink-2);font-size:14.5px;margin:0}
+.door-stats{
+  display:flex;gap:16px;flex-wrap:wrap;padding-top:10px;margin-top:auto;
+  border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+}
+.door-stats b{color:var(--ink);font-weight:700}
+.door-go{font-size:14px;font-weight:600;margin-top:2px;display:inline-flex;align-items:center;gap:4px}
+.door.m .door-go{color:var(--melo)}
+.door.c .door-go{color:var(--carv)}
+
+/* Lista de perguntas e dados de esforço */
+.q-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;
+}
+.q-num{
+  width:26px;height:26px;border-radius:6px;background:var(--surf-in);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;flex:none;margin-top:1px;
+}
+.q-list span{font-size:15px;font-weight:600;color:var(--ink);line-height:1.4}
+
+.effort-bar{
+  display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;
+  padding:14px 18px;background:var(--surf);border:1px solid var(--line);
+  border-radius:var(--r-lg);font-variant-numeric:tabular-nums;
+}
+.effort-bar div{font-size:14px;color:var(--ink-3)}
+.effort-bar strong{font-size:20px;font-weight:750;color:var(--ink);margin-right:4px}
+.effort-note{color:var(--ink-2);font-size:14.5px;margin-top:10px;max-width:74ch}
+
+/* Details colapsável */
+details.fold{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;
+}
+details.fold>summary{
+  list-style:none;cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;
+}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{
+  content:"+";font-size:18px;color:var(--ink-3);font-weight:500;width:24px;text-align:center;
+}
+details.fold[open]>summary::after{content:"−"}
+details.fold[open]>summary{border-bottom:1px solid var(--line)}
+.fold-body{padding:16px 18px}
+
+/* Dividir trabalho (export / import) */
+.share-box{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+.share-box p{color:var(--ink-2);font-size:14.5px;max-width:58ch}
+
+/* ---------- Cabeçalho dos lados (Melo / Carvalho) ---------- */
+.side-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 12px;
+}
+.sstat{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:14px 16px;font-variant-numeric:tabular-nums;
+}
+.sstat b{display:block;font-size:26px;font-weight:750;line-height:1.05;letter-spacing:-.03em}
+.sstat span{display:block;font-size:13px;color:var(--ink-3);margin-top:3px}
+.sstat.ok b{color:var(--n-provado)}
+.sstat.duv b{color:var(--acc)}
+
+/* ---------- Cartões de Pista (Leads) ---------- */
+.leads-toolbar{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:12px 14px;margin-bottom:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.filter-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.ftab{
+  min-height:36px;padding:0 12px;border-radius:var(--r-md);
+  border:1px solid transparent;background:transparent;color:var(--ink-2);
+  font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  font-variant-numeric:tabular-nums;transition:background .14s var(--ease),color .14s var(--ease);
+}
+.ftab:hover{background:var(--surf-in);color:var(--ink)}
+.ftab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ftab .cnt{opacity:.72;font-weight:500}
+.me-box{display:flex;align-items:center;gap:8px;min-width:220px;flex:1;max-width:300px}
+.me-box label{font-size:13px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.me-box input{min-height:36px;padding:6px 10px;font-size:14px}
+
+.lead-card{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh-1);
+  transition:border-color .16s var(--ease),background .16s var(--ease),box-shadow .16s var(--ease);
+}
+.lead-card.st-pega{border-color:var(--acc-line);background:linear-gradient(180deg,var(--acc-soft) 0%,var(--surf) 54px)}
+.lead-card.st-resolvida{border-color:var(--carv-line);background:var(--carv-soft)}
+.lead-card.just-updated{box-shadow:0 0 0 3px rgba(79,70,229,.22)}
+.lead-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lead-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prio{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;
+}
+.prio-dots{display:inline-flex;gap:2px}
+.prio-dots i{width:6px;height:10px;border-radius:1.5px;background:var(--surf-hov);border:1px solid var(--line)}
+.prio-dots i.on{background:var(--acc);border-color:var(--acc)}
+.lead-card h3{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}
+.lead-card.st-resolvida h3{color:#115e59}
+.lead-why{color:var(--ink-2);font-size:14.5px;margin-top:6px;max-width:74ch}
+.lead-where{
+  margin-top:8px;padding:8px 10px;background:var(--surf-in);border:1px solid var(--line);
+  border-radius:var(--r-md);font-size:13.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 14px;
+}
+.lead-where b{color:var(--ink)}
+.lead-card.st-resolvida .lead-where{background:#ffffffb8}
+.lead-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lead-claim-inline{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:10px}
+.lead-claim-inline input{flex:1;min-width:180px;max-width:280px;min-height:40px}
+.lead-notes{margin-top:12px}
+.lead-notes label{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;color:var(--ink-3);margin-bottom:4px;
+}
+.save-ind{font-weight:500;color:var(--n-provado);opacity:0;transition:opacity .2s}
+.save-ind.on{opacity:1}
+.lead-empty{padding:26px 20px;text-align:center;color:var(--ink-3);background:var(--surf);border:1px dashed var(--line-2);border-radius:var(--r-lg)}
+
+/* ---------- Árvore nos lados (grade desktop + foco no celular) ---------- */
+.tree-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.tree-scroll{overflow:auto;padding:8px 2px 14px;-webkit-overflow-scrolling:touch}
+.tcols{display:flex;gap:30px;align-items:stretch;min-width:max-content;position:relative}
+.tcol{display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-width:198px}
+.tcol .ch{
+  font-size:12px;font-weight:700;color:var(--ink-3);
+  text-align:center;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px;
+}
+.tnode{
+  display:block;width:100%;text-align:left;
+  background:var(--surf);border:1px solid var(--line-2);border-top:3px solid var(--n-pista);
+  border-radius:var(--r-md);padding:10px 12px;box-shadow:var(--sh-1);
+  transition:border-color .14s var(--ease),background .14s var(--ease);
+}
+.tnode:hover{background:var(--surf-in);border-color:var(--line-3)}
+.tnode.nv-provado{border-top-color:var(--n-provado)}
+.tnode.nv-certo{border-top-color:var(--n-certo)}
+.tnode.nv-provavel{border-top-color:var(--n-provavel)}
+.tnode.nv-pista{border-top-color:var(--n-pista);border-style:dashed;background:repeating-linear-gradient(-45deg,var(--surf) 0 8px,var(--surf-in) 8px 11px)}
+.tnode.nv-vivo{border-top-color:var(--n-vivo);background:var(--surf-in)}
+.tnode-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.tnode b{display:block;font-size:14px;line-height:1.25;color:var(--ink)}
+.tnode small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.wires{position:absolute;inset:0;pointer-events:none}
+
+/* Navegador em foco (ideal para 375 px) */
+.tfocus{display:flex;flex-direction:column;gap:12px}
+.tf-crumbs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tf-card{
+  background:var(--surf);border:1px solid var(--line-2);border-top:4px solid var(--melo);
+  border-radius:var(--r-lg);padding:18px;box-shadow:var(--sh-1);
+}
+.tf-card.carv{border-top-color:var(--carv)}
+.tf-card h3{font-size:20px;line-height:1.2;margin-top:8px}
+.tf-card p{color:var(--ink-2);font-size:14.5px;margin-top:8px}
+.tf-parents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf-pbtn{
+  display:flex;flex-direction:column;gap:4px;text-align:left;min-height:66px;
+  padding:12px 13px;background:var(--surf);border:1px solid var(--line-2);border-radius:var(--r-md);
+  transition:background .14s var(--ease),border-color .14s var(--ease);
+}
+.tf-pbtn:hover{background:var(--surf-in);border-color:var(--acc)}
+.tf-pbtn span{font-size:12px;font-weight:600;color:var(--ink-3)}
+.tf-pbtn b{font-size:14.5px;line-height:1.25;color:var(--ink)}
+.tf-pbtn.empty{background:var(--surf-in);border-style:dashed;color:var(--ink-m);cursor:default}
+
+/* ---------- Galeria de Documentos ---------- */
+.doc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.doc-card{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--sh-1);display:flex;flex-direction:column;
+  transition:border-color .15s var(--ease),box-shadow .15s var(--ease);
+}
+.doc-card:hover{border-color:var(--line-2);box-shadow:var(--sh-2)}
+.doc-media{
+  position:relative;aspect-ratio:4 / 3;background:var(--surf-in);
+  border-bottom:1px solid var(--line);overflow:hidden;
+  display:grid;place-items:center;padding:8px;cursor:zoom-in;border-radius:0;
+  width:100%;border-left:0;border-right:0;border-top:0;
+}
+.doc-media::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--surf-in) 25%,#e3e9f1 50%,var(--surf-in) 75%);
+  background-size:200% 100%;animation:shimmer 1.3s linear infinite;
+}
+.doc-media.loaded::before,.doc-media.err::before,.doc-media.noimg::before{display:none}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.doc-media img{
+  position:relative;z-index:1;width:100%;height:100%;object-fit:contain;
+  border-radius:3px;background:#fff;
+  box-shadow:0 1px 4px rgba(15,27,42,.12);
+  opacity:0;transition:opacity .22s var(--ease);
+}
+.doc-media.loaded img{opacity:1}
+.doc-media.noimg{cursor:default;color:var(--ink-3);font-size:13.5px;text-align:center;padding:18px;background:repeating-linear-gradient(-45deg,var(--surf-in) 0 8px,#e6ecf3 8px 16px)}
+.doc-zoom-hint{
+  position:absolute;right:10px;bottom:10px;z-index:2;
+  background:rgba(15,27,42,.82);color:#fff;font-size:12px;font-weight:600;
+  padding:4px 8px;border-radius:5px;pointer-events:none;
+}
+.doc-body{padding:14px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.doc-meta-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.doc-yr{font-size:14px;font-weight:750;color:var(--ink)}
+.doc-body h3{font-size:16px;font-weight:700;line-height:1.3}
+.doc-onde{font-size:13px;color:var(--ink-3)}
+.doc-chave{font-size:14px;color:var(--ink-2);line-height:1.45}
+.doc-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* Visualizador de Documentos (split side-by-side no desktop, empilhado no celular) */
+dialog.lb{
+  width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:var(--surf);color:var(--ink);
+}
+dialog.lb[open]{display:flex;flex-direction:column}
+dialog.lb::backdrop{background:rgba(15,27,42,.55)}
+.lb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;background:var(--surf);border-bottom:1px solid var(--line);flex:none;
+}
+.lb-head h2{font-size:16px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-head-actions{display:flex;align-items:center;gap:6px;flex:none}
+.lb-body{
+  flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.95fr);
+}
+.lb-stage-wrap{
+  position:relative;min-width:0;min-height:0;background:#e4e9f0;
+  border-right:1px solid var(--line);overflow:hidden;
+}
+.lb-stage{
+  position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;
+  display:grid;place-items:center;
+}
+.lb-stage.dragging{cursor:grabbing}
+.lb-stage img{
+  position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;
+  user-select:none;-webkit-user-drag:none;background:#fff;
+  box-shadow:0 4px 20px rgba(15,27,42,.18);
+}
+.lb-controls{
+  position:absolute;right:14px;bottom:14px;z-index:3;
+  display:flex;align-items:center;gap:2px;
+  background:var(--surf);border:1px solid var(--line-2);border-radius:var(--r-md);
+  padding:3px;box-shadow:var(--sh-2);
+}
+.lb-controls button{
+  min-width:36px;height:34px;border:0;background:transparent;border-radius:6px;
+  font-size:15px;font-weight:600;padding:0 8px;color:var(--ink);
+}
+.lb-controls button:hover{background:var(--surf-in)}
+.lb-zoom-lbl{font-size:12.5px;font-weight:600;color:var(--ink-2);min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.lb-side{
+  padding:20px 22px 32px;overflow-y:auto;background:var(--surf);
+  display:flex;flex-direction:column;gap:16px;
+}
+.lb-side dl{display:grid;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:0}
+.lb-side dt{font-size:12px;font-weight:600;color:var(--ink-3)}
+.lb-side dd{margin:2px 0 0;font-size:14.5px;color:var(--ink)}
+.lb-transcript{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;
+}
+.lb-transcript h3{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.lb-transcript p{font-size:15px;line-height:1.6;color:var(--ink-2)}
+.lb-nav-row{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.lb-nav-row .btn{flex:1}
+
+/* ---------- Mapa ---------- */
+.map-wrap{background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;box-shadow:var(--sh-1)}
+.map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#map{height:470px;border-radius:var(--r-md);border:1px solid var(--line);background:#eef2f7;overflow:hidden;position:relative;z-index:1}
+.leaflet-container{font:inherit;background:#eef2f7}
+.mk{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 6px rgba(15,27,42,.32)}
+.map-svg{display:block;width:100%;height:auto;background:#eef2f7;border-radius:var(--r-md)}
+.map-pt{cursor:pointer}
+.map-pt:focus-visible circle.ring{stroke:var(--acc);stroke-width:3}
+.map-detail{
+  margin-top:10px;padding:12px 14px;background:var(--surf-in);border:1px solid var(--line);
+  border-radius:var(--r-md);font-size:14px;color:var(--ink-2);display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.map-detail b{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:10px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px}
+
+/* ---------- Linha do tempo ---------- */
+.tl{position:relative;padding-left:28px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:#cbd5e1}
+.tl-it{
+  position:relative;padding:12px 16px;margin-bottom:10px;
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg);
+}
+.tl-it::before{
+  content:"";position:absolute;left:-26px;top:18px;width:12px;height:12px;border-radius:50%;
+  background:var(--surf);border:2.5px solid var(--melo);
+}
+.tl-it.carvalho::before{border-color:var(--carv);border-radius:3px}
+.tl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tl-yr{font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tl-it p{color:var(--ink-2);font-size:14.5px;max-width:74ch}
+
+/* ---------- Pessoas (lista) ---------- */
+.per-card{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:13px 15px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--surf);margin-bottom:8px;
+}
+.per-pos{
+  font-size:12px;font-weight:700;color:var(--ink-3);min-width:28px;padding-top:3px;
+  font-variant-numeric:tabular-nums;font-family:var(--mono);
+}
+.per-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.per-head h3{font-size:15.5px;font-weight:700}
+.per-yrs{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.per-nota{color:var(--ink-2);font-size:14px;margin-top:4px}
+
+/* ---------- Tabela (Para agentes) ---------- */
+.tbl-wrap{overflow-x:auto;background:var(--surf);border:1px solid var(--line);border-radius:var(--r-lg)}
+table.clean{width:100%;border-collapse:collapse;font-size:14px}
+table.clean th{
+  text-align:left;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--ink-3);
+  background:var(--surf-in);border-bottom:1px solid var(--line);
+}
+table.clean td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.clean tr:last-child td{border-bottom:0}
+pre.briefing{
+  white-space:pre-wrap;word-break:break-word;margin:0;
+  font:13px/1.55 var(--mono);color:var(--ink-2);max-height:360px;overflow:auto;
+}
+
+/* ---------- Sheet "Mais" (mobile) ---------- */
+dialog.sheet{
+  margin:auto 0 0 0;width:100%;max-width:none;border:0;padding:0;
+  border-radius:16px 16px 0 0;background:var(--surf);box-shadow:var(--sh-3);
+}
+dialog.sheet::backdrop{background:rgba(15,27,42,.45)}
+.sheet-in{padding:14px 16px calc(22px + env(safe-area-inset-bottom))}
+.sheet-handle{width:38px;height:4px;border-radius:2px;background:var(--line-2);margin:0 auto 12px}
+.sheet-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;padding:0 4px}
+.sheet-list{display:grid;gap:6px}
+.sheet-item{
+  display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;
+  border-radius:var(--r-md);border:1px solid var(--line);background:var(--surf);
+  font-size:15px;font-weight:600;color:var(--ink);text-align:left;width:100%;
+}
+.sheet-item:hover,.sheet-item.on{background:var(--surf-in);border-color:var(--line-2)}
+.sheet-item.on{color:var(--acc);background:var(--acc-soft);border-color:var(--acc-line)}
+.sheet-sep{height:1px;background:var(--line);margin:6px 0}
+
+/* ---------- Toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
+  z-index:1200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-md);
+  font-size:14px;font-weight:600;box-shadow:var(--sh-3);
+  opacity:0;pointer-events:none;transition:opacity .18s var(--ease),transform .18s var(--ease);
+  max-width:calc(100vw - 32px);text-align:center;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer.site-foot{
+  max-width:1200px;margin:0 auto;padding:20px 20px 44px;
+  color:var(--ink-3);font-size:13px;border-top:1px solid var(--line);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:980px){
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .next-lead{grid-template-columns:1fr}
+  .next-lead .nl-actions{flex-direction:row;min-width:0}
+  .lb-body{grid-template-columns:1fr;grid-template-rows:46dvh minmax(0,1fr)}
+  .lb-stage-wrap{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:899px){
+  :root{--nav-h:52px}
+  .top-in{padding:0 12px;gap:10px}
+  .brand-sub{display:none}
+  .desk-nav{display:none}
+  .top-tree-btn.desk-only{display:none}
+  .mob-tree-btn{display:inline-flex;margin-left:auto;min-height:40px;padding:0 12px}
+
+  .bnav{
+    display:grid;grid-template-columns:repeat(5,1fr);
+    position:fixed;left:0;right:0;bottom:0;z-index:550;
+    height:calc(var(--bnav-h) + env(safe-area-inset-bottom));
+    padding-bottom:env(safe-area-inset-bottom);
+    background:var(--surf);border-top:1px solid var(--line);
+  }
+  .bnav a,.bnav button{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border:0;background:transparent;color:var(--ink-3);font-size:11.5px;font-weight:600;
+    min-height:48px;padding:4px 2px;position:relative;
+  }
+  .bnav a.on,.bnav button.on{color:var(--ink)}
+  .bnav a.on.melo{color:var(--melo)}
+  .bnav a.on.carvalho{color:var(--carv)}
+  .bnav a.on::before,.bnav button.on::before{
+    content:"";position:absolute;top:0;left:22%;right:22%;height:2.5px;border-radius:0 0 3px 3px;background:currentColor;
+  }
+
+  main{padding:12px 12px calc(var(--bnav-h) + 34px + env(safe-area-inset-bottom))}
+  footer.site-foot{padding:16px 14px calc(var(--bnav-h) + 28px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(var(--bnav-h) + 14px + env(safe-area-inset-bottom))}
+
+  .g2,.g3,.q-list{grid-template-columns:1fr}
+  .doc-grid{grid-template-columns:1fr}
+  .side-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sstat{padding:12px 10px}
+  .sstat b{font-size:22px}
+  .sstat span{font-size:12px}
+  .lead-card{padding:14px 15px}
+  .btn{min-height:44px}
+  .btn-sm{min-height:40px}
+  .ftab{min-height:40px;padding:0 10px;font-size:13px}
+  .me-box{max-width:none;min-width:0;width:100%}
+  .me-box input{min-height:42px}
+  .next-lead .nl-actions{flex-direction:column}
+  .next-lead .nl-actions .btn{width:100%}
+  .share-box .row{width:100%}
+  .share-box .btn{flex:1}
+  #map{height:340px}
+  .tf-parents{grid-template-columns:1fr}
+  .lb-head{padding:8px 12px}
+  .lb-side{padding:16px 16px 32px}
+  .lb-controls{right:10px;bottom:10px}
+  .lb-controls button{min-width:42px;height:40px}
+}
+@media (max-width:480px){
+  /* Tabela "Para agentes" vira cartões limpos em 375 px */
+  table.clean thead{display:none}
+  table.clean,table.clean tbody,table.clean tr,table.clean td{display:block;width:100%}
+  table.clean tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.clean td{padding:2px 0;border:0}
+  table.clean td[data-k]::before{content:attr(data-k) ": ";color:var(--ink-3);font-weight:600;font-size:12.5px}
+}
+
+/* ---------- Impressão ---------- */
+@media print{
+  @page{margin:10mm;size:landscape}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  header.top,.bnav,#toast,.leads-toolbar,.lead-actions,.share-box .row,.doc-zoom-hint,.doc-foot,.map-toolbar,.tree-toolbar,.utree-bar,.utree-modes,.utree-zoom,.btn,.skip,dialog{display:none!important}
+  .utree-stage-wrap{height:auto!important;overflow:visible!important;background:#fff!important}
+  .utree-svg{width:100%!important;height:auto!important}
+  main{max-width:none;padding:0}
+  .panel,.lead-card,.doc-card,.per-card,.tl-it,.door,.next-lead,.progress-strip{
+    box-shadow:none!important;border-color:#94a3b8!important;break-inside:avoid;page-break-inside:avoid;background:#fff!important;
+  }
+  .lead-notes textarea{border:1px solid #cbd5e1;min-height:0;height:auto;background:#fff}
+  .doc-grid{grid-template-columns:repeat(2,1fr)}
+  footer.site-foot{padding:12px 0 0;color:#475569}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Ir para o conteúdo principal</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true"><i class="bm-m"></i><i class="bm-c"></i></span>
+      <span>Arquivo Vivo<span class="brand-sub">Melo &amp; Carvalho</span></span>
+    </a>
+    <nav class="desk-nav" id="deskNav" aria-label="Navegação principal"></nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-foot">
+  Pesquisa documental em arquivos públicos · atualizado em <span id="dt"></span>.
+  Anotações e pistas pegas ficam salvas <b>neste navegador</b> — use <b>Exportar progresso</b> para juntar com a família.
+</footer>
+
+<nav class="bnav" id="bnav" aria-label="Navegação no celular">
+  <a href="#/" data-h="#/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M5 20v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M12 8v6"/><circle cx="12" cy="3" r="1.5"/><circle cx="5" cy="20" r="1.5"/><circle cx="19" cy="20" r="1.5"/></svg><span>Árvore</span></a>
+  <a href="#/melo" data-h="#/melo" class="melo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Melo</span></a>
+  <a href="#/carvalho" data-h="#/carvalho" class="carvalho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Carvalho</span></a>
+  <a href="#/docs" data-h="#/docs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Docs</span></a>
+  <button type="button" id="bMore" aria-haspopup="dialog" aria-controls="moreSheet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>Mais</span></button>
+</nav>
+
+<dialog class="pdrawer" id="pDrawer" aria-label="Ficha da pessoa"></dialog>
+
+<dialog class="sheet" id="moreSheet" aria-label="Mais seções">
+  <div class="sheet-in">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-title">Mais seções e ações</div>
+    <div class="sheet-list" id="moreList"></div>
+  </div>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Visualizador de documento">
+  <div class="lb-head">
+    <h2 id="lbTitle">Documento</h2>
+    <div class="lb-head-actions">
+      <a class="btn btn-sm" id="lbRaw" href="#" target="_blank" rel="noopener">Abrir imagem</a>
+      <button class="btn btn-sm" type="button" id="lbClose" aria-label="Fechar visualizador">Fechar</button>
+    </div>
+  </div>
+  <div class="lb-body">
+    <div class="lb-stage-wrap">
+      <div class="lb-stage" id="lbStage">
+        <img id="lbImg" alt="">
+      </div>
+      <div class="lb-controls" role="group" aria-label="Controles de zoom">
+        <button type="button" id="zOut" aria-label="Diminuir zoom">−</button>
+        <span class="lb-zoom-lbl" id="zLbl">100%</span>
+        <button type="button" id="zIn" aria-label="Aumentar zoom">+</button>
+        <button type="button" id="zFit" aria-label="Ajustar à tela">Ajustar</button>
+      </div>
+    </div>
+    <aside class="lb-side" id="lbSide"></aside>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="impFile" type="file" accept="application/json" hidden>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script>/*ARVORE*/</script>
+<script>// Dados da pesquisa — 27/12/2026. Editável: mexa aqui e o site muda.
+window.DADOS = {
+atualizado: "27 de dezembro de 2026",
+
+esforco: {
+ paginas: 1300, buscas: 60, colecoes: 6, jornais: 11, cartas: 10, derrubadas: 5,
+ texto: "Em 27/12/2026 foram varridas cerca de 1.300 páginas de transcrição de livros de cartório e de igreja, em seis coleções e dois estados, mais cerca de 60 buscas de índice, onze ocorrências de jornal e dois censos. Desse garimpo sobraram os 10 documentos abaixo: são os que dizem parentesco com todas as letras. Busca vazia também é resultado, e está toda anotada no dossiê."
+},
+
+lugares: [
+ {id:"sao-benedito", nome:"São Benedito", uf:"CE", lat:-4.0486, lon:-40.8650, nota:"Onde o avô João nasceu, em 02/03/1911. Comarca do juiz Francisco de Lima Botelho."},
+ {id:"muricituba", nome:"Sítio Muricituba", uf:"CE", lat:-4.0871, lon:-40.8816, nota:"Ninho dos Pinto de Mello. Engenho desde 1887."},
+ {id:"inhucu", nome:"Inhuçu", uf:"CE", lat:-4.0952, lon:-40.8942, nota:"Distrito de São Benedito. Angelo morava aqui em 1932. Sítio Buriti."},
+ {id:"carnaubal", nome:"Carnaubal", uf:"CE", lat:-4.1625, lon:-40.9415, nota:"Distrito de São Benedito até 1957. Sítio Lajeiro."},
+ {id:"ipueiras", nome:"Ipueiras", uf:"CE", lat:-4.5447, lon:-40.7119, nota:"Onde o major Vicente batizava afilhados, 1888–1894."},
+ {id:"vicosa", nome:"Viçosa do Ceará", uf:"CE", lat:-3.5624, lon:-41.0921, nota:"Comarca de São Benedito antes de 1879."},
+ {id:"tamboril", nome:"Tamboril", uf:"CE", lat:-4.8333, lon:-40.3167, nota:"Ninho dos Silva Cedro."},
+ {id:"crateus", nome:"Crateús", uf:"CE", lat:-5.1783, lon:-40.6775, nota:"Era Príncipe Imperial, e pertencia ao Piauí até 1880."},
+ {id:"taua", nome:"Tauá", uf:"CE", lat:-6.0028, lon:-40.2928, nota:"Casamento de 1929 na fazenda Bello Monte."},
+ {id:"valenca", nome:"Valença do Piauí", uf:"PI", lat:-6.4075, lon:-41.7456, nota:"Onde a avó Maria Izabel nasceu, em 07/11/1927."},
+ {id:"barra", nome:"Barra d'Alcântara", uf:"PI", lat:-6.5959, lon:-42.1612, nota:"Onde fica hoje o Canto do Ferreira."},
+ {id:"regeneracao", nome:"Regeneração", uf:"PI", lat:-6.2383, lon:-42.6886, nota:"A família morava aqui em 1960. Colada em Angical."},
+ {id:"teresina", nome:"Teresina", uf:"PI", lat:-5.0892, lon:-42.8019, nota:"Onde as duas famílias se encontraram e onde todos morreram."}
+],
+
+rotas: [
+ {lado:"melo", de:"muricituba", para:"inhucu", quando:"1887 → 1932", texto:"Os Pinto de Mello descem do sítio Muricituba para Inhuçu."},
+ {lado:"melo", de:"inhucu", para:"regeneracao", quando:"~1940 → 1960", texto:"João sai do Ceará para o Piauí e se instala em Regeneração."},
+ {lado:"melo", de:"regeneracao", para:"teresina", quando:"1960 → 1995", texto:"A família vai para Teresina, bairro Parque Piauí."},
+ {lado:"carvalho", de:"crateus", para:"taua", quando:"1922 → 1929", texto:"O clã Alves de Araújo casa em Crateús e em Tauá."},
+ {lado:"carvalho", de:"crateus", para:"teresina", quando:"~1940", texto:"Marcionília desce para o povoado Boquinha, em Teresina, onde casa em 1945."},
+ {lado:"carvalho", de:"valenca", para:"teresina", quando:"1927 → 1997", texto:"Maria Izabel sai do Canto do Ferreira para Teresina."}
+],
+
+pessoas: {
+melo: [
+ {pos:1, ger:"eu", nome:"Alexandre Melo", anos:"vivo", nivel:"vivo", nota:"Mora em Florianópolis."},
+ {pos:2, ger:"pais", nome:"Claudio Melo", anos:"vivo", nivel:"vivo", nota:"Filho de João e Maria Izabel."},
+ {pos:4, ger:"avós", nome:"João Pinto de Melo", anos:"1911–1995", nivel:"certo", nota:"Nasceu em 02/03/1911 em São Benedito, morreu em 21/02/1995 em Teresina, no hospital Casa Mater. Aposentado. Levava atestados ao cartório em 1961, com sepultamentos no Cemitério São José, que é municipal."},
+ {pos:5, ger:"avós", nome:"Maria Izabel dos Santos", anos:"1927–1997", nivel:"certo", nota:"Nasceu no Canto do Ferreira, Valença do Piauí, assento nº 15816 de 07/11/1927. Morreu pensionista."},
+ {pos:8, ger:"bisavós", nome:"Angelo Pinto de Melo", anos:"c.1888–?", nivel:"provado", nota:"PROVADO em 28/12/2026: a certidão de nascimento de um filho de João, do Ofício Único de Angical do Piauí (livro 10, fls. 195, nº 815), lida na imagem, o nomeia como avô paterno. Lavrador, de Inhuçu. Em 1931 tem terra no lugar Lageiro."},
+{pos:16, ger:"trisavós", nome:"Candido Pinto de Melo", anos:"1857–?", nivel:"pista", nota:"Morador de Inhuçu, São Benedito. O índice do óbito nº 1084, de 05/12/1979, de um Ângelo Pinto de Melo de 82 anos, dá Cândido como pai. O filho Conrado nasceu no sítio Buriti, o mesmo lugar da nossa família. Pedido ao cartório de Inhuçu em 28/12/2026. E, o mais forte: ele ESTAVA no inventário de 1887 de Francisco Pinto de Mello, assinando a rogo pela viúva — e no censo de 1920 é proprietário no Muricituba, nº 228."},
+ {pos:17, ger:"trisavós", nome:"Francisca Rodrigues", anos:"?–?", nivel:"pista", nota:"Mulher de Cândido no óbito do filho Conrado, de 1989. O índice do óbito de Ângelo dá outra mãe: só a imagem resolve."},
+ {pos:9, ger:"bisavós", nome:"Florismina Maria da Conceição", anos:"?–?", nivel:"provado", nota:"Única nomeada na certidão de óbito de João, de 1995 — o campo do pai está riscado. Não aparece em índice nenhum do Ceará."},
+ {pos:10, ger:"bisavós", nome:"Raimundo Pereira dos Santos", anos:"c.1890–c.1960", nivel:"provado", nota:"Nomeado no óbito da filha Maria Izabel, 1997."},
+ {pos:11, ger:"bisavós", nome:"Izabel Maria de Oliveira", anos:"c.1903–?", nivel:"provado", nota:"Nomeada no mesmo óbito."},
+ {pos:20, ger:"trisavós", nome:"Jesuíno Pereira dos Santos (Neno)", anos:"c.1860–c.1930", nivel:"familia", nota:"Pai de Raimundo (Doquinha), pelo livro Histórias de Família, de Manelito Sousa, 2017. Filho de Pedro do Santo. Substitui o Manoel José dos Santos que estava na árvore coletiva sem nenhuma fonte."},
+ {pos:21, ger:"trisavós", nome:"Josefina de Sousa Santos (Sinhá Zifa)", anos:"c.1865–c.1935", nivel:"familia", nota:"Mãe de Raimundo, pelo mesmo livro. Filha de Antoninho do Junco e Maria Joaquina de Sousa, do povoado Junco, ao pé da Chapada Grande."},
+ {pos:40, ger:"tetravós", nome:"Pedro dos Santos Fonseca (Pedro do Santo)", anos:"c.1800–c.1880", nivel:"familia", nota:"Veio de Quixeramobim, no Ceará, comprando gado, e ficou em Valença. Morou na Carnaíba e depois no Povoado Ferreiro, às margens do Poço Feio."},
+ {pos:41, ger:"tetravós", nome:"Raimunda Pereira Nunes dos Santos", anos:"c.1810–c.1860", nivel:"familia", nota:"Primeira mulher de Pedro do Santo. Sete filhos, entre eles Jesuíno (Neno)."},
+ {pos:42, ger:"tetravós", nome:"Antônio Pereira dos Santos (Antoninho do Junco)", anos:"c.1835–c.1910", nivel:"familia", nota:"A casa dele ficou conhecida como a casa dos velhos do Junco. Nove filhos, só quatro deixaram descendência."},
+ {pos:43, ger:"tetravós", nome:"Maria Joaquina de Sousa", anos:"c.1840–c.1915", nivel:"familia", nota:"Irmã de Joaquim Francisco de Sousa, do povoado Cedro."},
+ {pos:80, ger:"pentavós", nome:"José dos Santos Lessa", anos:"?–?", nivel:"pista", nota:"Capitão-mor, o homem mais rico de Quixeramobim. Casou em 30/10/1792 na Matriz de Quixeramobim. O elo com Pedro do Santo vem de livro, não de registro: é o ponto mais frágil da corrente."},
+ {pos:81, ger:"pentavós", nome:"Francisca Maria de Paula Alves da Fonseca", anos:"?–?", nivel:"pista", nota:"Filha do general Vicente Alves da Fonseca. É dela que vem o sobrenome Fonseca dos três irmãos que desceram para o Piauí."},
+ {pos:162, ger:"mais acima", nome:"Vicente Alves da Fonseca", anos:"?–1791", nivel:"pista", nota:"General, natural de Olinda. Morreu em 29/08/1791, um ano e dois meses antes do casamento da filha."},
+ {pos:160, ger:"mais acima", nome:"José Lobo dos Santos", anos:"?–1792", nivel:"pista", nota:"NATURAL DO PORTO, PORTUGAL. Dono da fazenda Canafístula. Morreu em 28/07/1792. É o ponto mais antigo e mais distante a que esta pesquisa chegou — e ainda é pista, não prova."},
+ {pos:22, ger:"trisavós", nome:"José Gonçalves Alves dos Santos", anos:"?", nivel:"pista", nota:"Idem."},
+ {pos:23, ger:"trisavós", nome:"Raimunda Maria da Conceição", anos:"?", nivel:"pista", nota:"Idem."}
+],
+carvalho: [
+ {pos:1, ger:"eu", nome:"Alexandre Melo", anos:"vivo", nivel:"vivo", nota:""},
+ {pos:3, ger:"pais", nome:"Lucia Melo", anos:"viva", nivel:"vivo", nota:"Filha da Graça."},
+ {pos:6, ger:"avós", nome:"Daniel Paiva de Carvalho", anos:"vivo", nivel:"vivo", nota:"Este ramo foi deixado de lado por escolha da família."},
+ {pos:7, ger:"avós", nome:"Maria das Graças Alves dos Santos", anos:"?–2020", nivel:"certo", nota:"Filha de Veríssimo e Marcionília. Irmãos achados: Vicente de Paula (1963–2010), Cecília, e a memória da família fala de Ananias."},
+ {pos:14, ger:"bisavós", nome:"Veríssimo Bezerra dos Santos", anos:"1925–2007", nivel:"provavel", nota:"Filho natural de Joana Maria dos Santos. Casou em 17/10/1945 no povoado Boquinha, Teresina."},
+ {pos:15, ger:"bisavós", nome:"Marcionília Alves de Araújo", anos:"1921–2012", nivel:"certo", nota:"A 'Massionilha' da família. Irmãs e irmãos achados: Antonia (1921–1974), Ana Zelia (1922–1992), José (1924)."},
+ {pos:29, ger:"trisavós", nome:"Joana Maria dos Santos", anos:"?", nivel:"provado", nota:"Mãe de Veríssimo. Nomeada no casamento de 1945 e em mais nada no mundo."},
+ {pos:30, ger:"trisavós", nome:"Alexandre Alves de Araújo", anos:"?", nivel:"provado", nota:"Também escrito Alexandre Araújo Chaves. Pai de Marcionília, Antonia, Ana Zelia e José."},
+ {pos:31, ger:"trisavós", nome:"Raimunda Rodrigues da Silva", anos:"?", nivel:"provado", nota:"Mãe dos mesmos. Morava em Boquinha em 1945."},
+ {pos:60, ger:"tetravós", nome:"João Alves de Araújo", anos:"?", nivel:"pista", nota:"Padrinho de Antonia em 1922. Pai ou irmão de Alexandre — é a pergunta."},
+ {pos:61, ger:"tetravós", nome:"Marcionília Izabel da Silva", anos:"1869–1959", nivel:"pista", nota:"Mulher dele. Filha de Severiano da Silva Cedro e Izabel Silva Cedro, pelo índice."}
+]
+},
+
+leads: {
+melo: [
+ {id:"m1", titulo:"Óbito de Angelo Pinto de Melo", onde:"Cartório Isaias Camelo, Inhuçu, São Benedito — cartoriodeinhucu@gmail.com", peso:5, estado:"pedido enviado em 27/12/2026",
+  porque:"Morreu entre 1959 e 2005. Óbito de adulto naquele cartório nomeia os pais do falecido e lista os filhos deixados. Se João estiver na lista, fecha duas gerações de uma vez."},
+ {id:"m2", titulo:"Batismo de Florismina e de João", onde:"Cúria Diocesana de Tianguá", peso:5, estado:"pedido enviado em 27/12/2026",
+  porque:"São Benedito e Viçosa não estão na coleção católica digitalizada: os livros de igreja estão só na Cúria. O batismo de João, de 1911, pode trazer os avós maternos mesmo sem o pai."},
+ {id:"m3", titulo:"Certidão em inteiro teor do nascimento nº 15816", onde:"1ª Serventia de Valença do Piauí — 1serventiavalencapi@gmail.com", peso:5, estado:"reenviado em 27/12/2026 para a serventia certa",
+  porque:"Traz os quatro avós da avó Maria Izabel de uma vez: Manoel José dos Santos, Maria do Espírito Santo, José Gonçalves e Raimunda Maria da Conceição, hoje só pista."},
+ {id:"m20", titulo:"Óbito nº 1084, de 05/12/1979, de Ângelo Pinto de Melo", onde:"Cartório de Inhuçu — pedido enviado em 28/12/2026", peso:5, estado:"pedido enviado, com o número do assento",
+  porque:"O índice dá o pai como Cândido e a mãe com nome ilegível. São os tataravós. A imagem está restrita (DGS 008162409, item 23, imagem 92), mas a certidão não."},
+ {id:"m19", titulo:"Registro TARDIO de nascimento de João Pinto de Melo, depois de 1974", onde:"Cartórios de Teresina, PI", peso:5, estado:"aberto — é a melhor explicação para o sumiço dele",
+  porque:"O RG de 1987 dele foi tirado com a certidão de CASAMENTO, não com a de nascimento, e o óbito cita a Lei 6.015/73, que rege o registro tardio. Ele provavelmente nunca foi registrado em 1911 — por isso 1.300 páginas de São Benedito não acharam nada. Registro tardio traz testemunhas e justificativa."},
+ {id:"m15", titulo:"Certidão de casamento de 08/08/1945, livro 22-B, fls. 167-v/168", onde:"Teresina, PI", peso:5, estado:"livro e folha em mãos — basta pedir",
+  porque:"O verso do RG de João, de 1987, dá o número exato do assento. Traz a filiação dos dois noivos e o estado civil dela ao casar."},
+ {id:"m16", titulo:"Nascimento das cinco irmãs em Valença", onde:"1ª Serventia de Valença do Piauí", peso:5, estado:"aberto — agora com os cinco nomes",
+  porque:"Francisca (Tôca), Alzira, Maria Izabel, Josefina e Sebastiana. Qualquer um dos cinco assentos traz neto de, com os quatro avós."},
+ {id:"m17", titulo:"Batismo de Pedro dos Santos Fonseca em Quixeramobim", onde:"Registros católicos do Ceará, FamilySearch", peso:4, estado:"aberto — e essa coleção está digitalizada",
+  porque:"Testa o elo mais frágil da corrente: se Pedro do Santo é mesmo filho de José dos Santos Lessa, a linha chega a 1792 e a Portugal."},
+ {id:"m18", titulo:"Falar com Manoel Pereira de Sousa, o Manelito", onde:"autor do livro, Brasília", peso:4, estado:"aberto — decisão da família",
+  porque:"Escreveu as 285 páginas em 2017 e pesquisou em cartório em Valença. É parente e a melhor fonte viva deste ramo."},
+ {id:"m12", titulo:"Certidão de óbito de Alzira Izabel dos Santos, Teresina, 2017", onde:"Cartório de registro civil de Teresina, PI", peso:5, estado:"aberto — precisa escrever o pedido",
+  porque:"A família confirmou em 27/12/2026 que Alzira era irmã da avó Maria Izabel e que foi uma das últimas a morrer. Óbito de 2017 traz filiação completa e idade: confirma Raimundo e Izabel como pais e data o casamento deles."},
+ {id:"m13", titulo:"Relação dos demais filhos de Raimundo e Izabel, 1915-1945", onde:"1ª Serventia de Valença do Piauí — 1serventiavalencapi@gmail.com", peso:5, estado:"texto pronto, aguardando o envio",
+  porque:"Valença é o único cartório possível: Várzea Grande só saiu de Valença em 1961, e Barra d'Alcântara só saiu de Várzea Grande em 1994. Em 1927 tudo era Valença."},
+ {id:"m14", titulo:"Casamento de João Pinto de Melo com Maria Izabel dos Santos", onde:"1ª Serventia de Teresina, Cartório Dora Martins — 1registrocivilteresina@gmail.com", peso:5, estado:"texto pronto, aguardando o envio",
+  porque:"O óbito dele diz casado e o dela diz viúva: o assento existe. Traz os pais dos dois noivos, inclusive os de João, cujo pai está riscado no óbito, e o estado civil dela ao casar — se vier viúva, confirma um primeiro marido, com nome."},
+ {id:"m4", titulo:"Autos de demarcação do sítio Monte Alegre, 1931", onde:"Fórum de São Benedito, 1º Ofício de Imóveis e Arquivo Público do Ceará", peso:4, estado:"pedido enviado em 27/12/2026",
+  porque:"Ação de divisão nomeia a cadeia de herança. Angelo é citado no edital como condômino, morador no lugar Lageiro."},
+ {id:"m5", titulo:"Certidão de nascimento de Francisco Pinto de Melo, 23/02/1933", onde:"Ofício Único de Carnaubal — oficiounicocarnaubal@gmail.com", peso:4, estado:"pedido enviado em 27/12/2026",
+  porque:"Diz se o Ângelo de Carnaubal, vereador em 1959, casado com Maria Rosa, é o mesmo do edital de 1931."},
+ {id:"m6", titulo:"Inventário de Francisco Pinto de Melo (f. 2005)", onde:"Consulta processual do TJCE e Vara Única de Carnaubal", peso:4, estado:"aberto — precisa de alguém no site do TJCE",
+  porque:"Ele deixou terrenos e engenho. Se a terra vier do sítio Monte Alegre, os dois Angelos viram um homem só."},
+ {id:"m7", titulo:"Folhas sem transcrição do inventário de 1887", onde:"FamilySearch, filme 108080954, imagens 56 a 70", peso:3, estado:"aberto — leitura à mão",
+  porque:"O título de herdeiros já foi lido (imagem 64). Faltam as folhas de avaliação e partilha, que podem trazer o nome da mulher de cada herdeiro."},
+ {id:"m9", titulo:"Certidão dos dois assentos de 1963 e 1964", onde:"1ª Serventia de Teresina, Cartório Dora Martins — 1registrocivilteresina@gmail.com", peso:5, estado:"pedido enviado em 27/12/2026",
+  porque:"São os dois registros de nascimento de netos que nomeiam Angelo Pinto e Florismina Maria da Conceição como pais do avô João. Lidos só no índice, com imagem indisponível. A certidão em inteiro teor é a prova que falta."},
+ {id:"m10", titulo:"Batismos antigos na Paróquia de São Benedito", onde:"paroquiasaobeneditoce@gmail.com", peso:4, estado:"pedido enviado em 27/12/2026",
+  porque:"Caminho paralelo à Cúria de Tianguá para o batismo de Florismina, por volta de 1885, e o de João, em 1911. A paróquia às vezes guarda cópia dos livros."},
+ {id:"m8", titulo:"Ficha funcional de João na Prefeitura de Teresina", onde:"Pedido de acesso à informação, Secretaria de Administração", peso:3, estado:"aberto",
+  porque:"Assentamento funcional traz filiação completa. O Cemitério São José, onde ele levava os atestados em 1961, é municipal."}
+],
+carvalho: [
+ {id:"c1", titulo:"Casamento de Alexandre Alves de Araújo com Raimunda Rodrigues da Silva", onde:"1º Ofício de Crateús — sac@cartoriocrateus.com.br, e livros de Tauá e Tamboril", peso:5, estado:"pedido enviado em 27/12/2026",
+  porque:"É o papel que decide tudo nesta linha: nomeia os pais dos dois noivos, e diz se Alexandre é filho ou irmão de João Alves de Araújo."},
+ {id:"c2", titulo:"Nascimentos dos filhos entre 1919 e 1923", onde:"Cartórios de Crateús", peso:4, estado:"pedido enviado em 27/12/2026",
+  porque:"As datas de Marcionília e Antonia se contradizem em cerca de um ano. Um assento em inteiro teor resolve e pode trazer os avós."},
+ {id:"c3", titulo:"Dispensas matrimoniais do bispado do Maranhão", onde:"Arquivo da Cúria de São Luís — livro-índice 1869–1882 é o ark 3:1:939V-BY34-D", peso:4, estado:"aberto",
+  porque:"Crateús era Príncipe Imperial, do Piauí até 1880 e do bispado do Maranhão até 1915. Dispensa de parentes desenha a parentela geração por geração."},
+ {id:"c4", titulo:"Os Silva Cedro de Tamboril", onde:"Livros de Tamboril, no FamilySearch", peso:3, estado:"aberto",
+  porque:"Severiano da Silva Cedro, pai de Marcionília Izabel, deve vir de lá. Achado o tronco Alexandre da Silva Cedro e Esmerina Ferreira Santiago, por volta de 1870."},
+ {id:"c5", titulo:"Quem é Ananias", onde:"Memória da família", peso:3, estado:"aberto — pergunta para os parentes",
+  porque:"A família fala de um irmão Ananias da avó Graça. Não apareceu em papel nenhum até agora."},
+ {id:"c6", titulo:"Livros de igreja do Piauí, de 1767 em diante", onde:"Coleção Brasil, Piauí, Registros da Igreja Católica, 1767–2019", peso:2, estado:"aberto, mas travado",
+  porque:"O caminho até os anos 1700 existe e está digitalizado. Só dá para entrar nele quando soubermos os pais de Raimundo e de Izabel."}
+]
+},
+
+linha: [
+ {ano:1761, lado:"melo", texto:"Nasce Raimunda Maria de Melo, que morreria em Inhuçu em 1844 com 83 anos. O documento mais antigo que esta pesquisa tocou.", nivel:"pista"},
+ {ano:1863, lado:"melo", texto:"O major Vicente Pinto de Mello casa com Anna Maria da Conceição, natural do Piauí.", nivel:"provado"},
+ {ano:1867, lado:"melo", texto:"Nasce o outro Vicente, filho de Francisco Pinto de Mello e Euphrosina Ferreira de Souza, do sítio Muricituba.", nivel:"provado"},
+ {ano:1880, lado:"carvalho", texto:"Crateús, então Príncipe Imperial, deixa de ser do Piauí e passa ao Ceará.", nivel:"provado"},
+ {ano:1887, lado:"melo", texto:"Morre Francisco Pinto de Mello no sítio Muricituba, em 29 de janeiro, deixando quatro filhos: Francisca de 28 anos, casada com Firmino de Araújo Chaves; Maria de 23; Clarinda de 22; e Vicente, solteiro, de 20.", nivel:"provado"},
+ {ano:1892, lado:"melo", texto:"O tenente Vicente Pinto de Mello declara a morte do filho Thomaz, de dez meses, no sítio Muricituba. Diz que a mulher dele é do Piauí.", nivel:"provado"},
+ {ano:1911, lado:"melo", texto:"Nasce João Pinto de Melo, em 2 de março, em São Benedito. Registrado só pela mãe, Florismina.", nivel:"provado"},
+ {ano:1921, lado:"carvalho", texto:"Nasce Marcionília, filha de Alexandre Alves de Araújo e Raimunda Rodrigues da Silva. A irmã Antonia é batizada em Crateús em 1922, com João Alves de Araújo e Massonilia Izabel da Silva como padrinhos.", nivel:"provado"},
+ {ano:1926, lado:"melo", texto:"Inventário de Militão José Gonçalves, do sítio Bom Jesus: nove filhos, de duas mulheres. Entre eles uma Floresmina Maria da Conceição, homônima da bisavó — mas não é ela.", nivel:"provado"},
+ {ano:1927, lado:"melo", texto:"Nasce Maria Izabel dos Santos no Canto do Ferreira, Valença do Piauí.", nivel:"provado"},
+ {ano:1929, lado:"carvalho", texto:"Em Tauá, um filho de João Alves de Araújo casa com uma prima Silva Cedro, com dispensa de consanguinidade em terceiro grau.", nivel:"provado"},
+ {ano:1931, lado:"melo", texto:"O jornal O Povo publica o edital de divisão do sítio Monte Alegre: 'no lugar Lageiro, Angelo Pinto de Mello e sua mulher'.", nivel:"provado"},
+ {ano:1933, lado:"melo", texto:"Nasce Francisco Pinto de Melo no sítio Lajeiro, Carnaubal, filho de Ângelo Pinto de Melo e Maria Rosa de Melo.", nivel:"provado"},
+ {ano:1945, lado:"carvalho", texto:"Veríssimo casa com Marcionília no povoado Boquinha, em Teresina. Ele é filho natural de Joana Maria dos Santos.", nivel:"provado"},
+ {ano:1959, lado:"melo", texto:"Um Ângelo Pinto de Melo toma posse como vereador de Carnaubal, 'de tradicional família de Buriti'.", nivel:"provavel"},
+ {ano:1960, lado:"melo", texto:"João e Maria Izabel têm um filho nascido em Regeneração, no Piauí — colada em Angical, como a família sempre disse.", nivel:"provado"},
+ {ano:1961, lado:"melo", texto:"Um João Pinto de Melo leva atestados médicos ao cartório de Teresina, com sepultamentos no Cemitério São José.", nivel:"provavel"},
+ {ano:1995, lado:"melo", texto:"Morre João Pinto de Melo, aos 83 anos, em Teresina.", nivel:"provado"},
+ {ano:1792, lado:"melo", texto:"Morre no Ceará José Lobo dos Santos, natural do Porto, dono da fazenda Canafístula — o ponto mais antigo a que a pesquisa chegou, ainda como pista.", nivel:"pista"},
+ {ano:1945, lado:"melo", texto:"Casam João Pinto de Melo e Maria Izabel dos Santos, em 08/08/1945, livro 22-B, folhas 167-v e 168, Teresina.", nivel:"provado"},
+ {ano:1997, lado:"melo", texto:"Morre Maria Izabel, pensionista, aos 70 anos.", nivel:"provado"},
+ {ano:2012, lado:"carvalho", texto:"Morre Marcionília, aos 91 anos.", nivel:"provado"},
+ {ano:2020, lado:"carvalho", texto:"Morre a avó Maria das Graças.", nivel:"certo"}
+],
+
+documentos: [
+ {lado:"melo", ano:1970, titulo:"Nascimento de um filho de João e Maria Izabel, em Angical do Piauí", foto:"docs/avos-paternos-angelo-florismina.jpg", onde:"Ofício Único de Angical do Piauí, comarca de Amarante — livro 10, fls. 195, nº 815", lido:"imagem", chave:"Diz com todas as letras: avós paternos ANGELO PINTO DE MELO e FLORISMINA MARIA DA CONCEIÇÃO, maternos Raimundo Pereira dos Santos e Izabel de Oliveira. É a prova que faltava do pai de João — e explica o 'eram de Angical' da família."},
+ {lado:"melo", ano:1987, titulo:"Carteira de identidade de João Pinto de Melo", foto:"docs/1987_rg-verso_joao-pinto-de-melo.jpg", onde:"Instituto de Identificação do Piauí, RG [número removido], expedida em 18/05/1987", lido:"imagem", chave:"Filiação só com a mãe, Florismina Maria da Conceição. Nascimento 02/03/1911. Documento de origem: certidão de casamento de 08/08/1945, livro 22-B, folhas 167-v e 168, Teresina."},
+ {lado:"melo", ano:1987, titulo:"Carteira de identidade de João, frente", foto:"docs/1987_rg-frente_joao-pinto-de-melo.jpg", onde:"Piauí", lido:"imagem", chave:"A única fotografia dele que a pesquisa tem."},
+ {lado:"melo", ano:1927, titulo:"CPF de Maria Izabel dos Santos", onde:"Receita Federal — imagem não publicada, por trazer o número do documento", lido:"imagem", chave:"Dá o nascimento como 27/11/1927 — terceira data em disputa, contra 07/11 do índice e 11/07 da árvore. Ela manteve o nome de solteira."},
+ {lado:"melo", ano:1927, titulo:"Carteira de identidade de Maria Izabel", foto:"docs/0000_rg-frente_maria-izabel-dos-santos.jpg", onde:"Piauí", lido:"imagem", chave:"A única fotografia dela que a pesquisa tem."},
+ {lado:"melo", ano:1995, titulo:"Óbito de João Pinto de Melo", foto:"docs/1995_obito_joao-pinto-de-melo.jpg", onde:"Teresina, termo 16.874", lido:"imagem", chave:"Nomeia só a mãe, Florismina. Campo do pai riscado. Dá o nascimento: 02/03/1911."},
+ {lado:"melo", ano:1997, titulo:"Óbito de Maria Izabel dos Santos", foto:"docs/1997_obito_maria-izabel-dos-santos-melo.jpg", onde:"Teresina, nº 18.171", lido:"imagem", chave:"Nomeia Raimundo Pereira dos Santos e Izabel Maria de Oliveira."},
+ {lado:"melo", ano:1931, titulo:"Edital do sítio Monte Alegre", foto:"docs/1931_jornal_angelo-pinto-de-mello_2.png", onde:"Jornal O Povo, 11/05/1931, p. 5", lido:"imagem", chave:"Angelo Pinto de Mello e sua mulher, no lugar Lageiro."},
+ {lado:"melo", ano:2005, titulo:"Óbito de Francisco Pinto de Melo", foto:"docs/2005_obito_francisco-pinto-de-melo.jpg", onde:"Inhuçu, livro C-02, fl. 099-v, nº 778", lido:"imagem", chave:"Filho de Angelo Pinto de Melo e de Maria Rosa de Melo, ambos falecidos."},
+ {lado:"melo", ano:1887, titulo:"Inventário de Francisco Pinto de Mello", onde:"Juízo de Órfãos de São Benedito, processo nº 155", lido:"imagem", chave:"Título de herdeiros com a viúva Euphrosina e os quatro filhos, com idades."},
+ {lado:"melo", ano:1892, titulo:"Óbito de Thomaz Pinto de Mello", foto:"docs/1892_obito_thomas4.jpg", onde:"São Benedito, fl. 148", lido:"imagem", chave:"O tenente Vicente Pinto de Mello, do sítio Muricituba, com mulher natural do Piauí."},
+ {lado:"carvalho", ano:1945, titulo:"Casamento de Veríssimo com Marcionília", foto:"docs/1945_casamento_verissimo-bezerra-dos-santos.jpg", onde:"Teresina, livro B-2, nº 196", lido:"imagem", chave:"Nomeia Alexandre, Raimunda e Joana. Povoado Boquinha."},
+ {lado:"carvalho", ano:1922, titulo:"Batismo de Antonia", foto:"docs/1922_batismo_antonia.jpg", onde:"Crateús, fl. 143", lido:"imagem", chave:"Pais Alexandre Araujo Chaves e Raymunda. Padrinhos João Alves de Araújo e Massonilia Izabel da Silva."},
+ {lado:"carvalho", ano:1974, titulo:"Óbito de Antonia Alves de Araújo Sousa", foto:"docs/1974_obito_antonia-alves-de-araujo-sousa.jpg", onde:"Teresina, termo 591", lido:"imagem", chave:"Retificação na margem confirma naturalidade: Crateús."},
+ {lado:"carvalho", ano:1929, titulo:"Casamento em Tauá", onde:"Fazenda Bello Monte", lido:"transcrição", chave:"Filho de João Alves de Araújo e Marcionilia Izabel da Silva casa com Irene da Silva Cedro, prima em terceiro grau."},
+ {lado:"melo", ano:1935, titulo:"Óbito de uma Florismina (descartada)", foto:"docs/1935_obito_florisminatermo34.jpg", onde:"São Benedito, termo nº 34", lido:"imagem", chave:"O assento diz só \u0022Florismina\u0022, sem sobrenome, filha de José Delgado e Carlota Delgado. O \u0022de Melo\u0022 do índice foi acrescentado por quem digitou. Não é a bisavó."},
+ {lado:"melo", ano:1891, titulo:"Óbito de Maria, filha de Militão (1891)", foto:"docs/1891_obito_maria154a.jpg", onde:"São Benedito, sítio Bom Jesus", lido:"imagem", chave:"Militão José Gonçalves declara a morte da filha Maria, de 14 meses. Foi por este assento que o nome dele apareceu escrito com i."},
+
+],
+
+metodo: [
+ {t:"Busca por texto completo do FamilySearch", d:"Devolve a transcrição inteira da página e aceita duas frases entre aspas como 'e'. Pela tela dá erro; pelo endereço do serviço funciona: /service/search/fulltext/search?count=25&q.text=\"frase um\" \"frase dois\". Os filtros de filme e de lugar não funcionam. Foi assim que saíram o inventário de 1887, o de 1926 e o casamento de Tauá."},
+ {t:"O índice e a transcrição são coisas diferentes", d:"Um livro pode estar aberto no visualizador e fora da busca por texto — e vice-versa. Quando a busca não acha nada de um município, não quer dizer que o livro não exista: pode só não estar transcrito. Foi o caso dos óbitos de São Benedito."},
+ {t:"Ler imagem sem transcrição", d:"No visualizador, digitar o número no campo 'Imagem' ou usar a seta. O inventário de 1887 está no filme 108080954, imagens 56 a 70. A numeração do visualizador não bate com o parâmetro do endereço."},
+ {t:"Catálogo por lugar", d:"/service/search/catalog/v3/search?q.keywords= e /service/search/catalog/item/<id> dão os filmes de cada município, com os anos de cada livro."},
+ {t:"Jornais", d:"Hemeroteca Digital Brasileira, memoria.bn.gov.br. Termos com palavra comum, como 'Pinto', dão muito falso positivo. Melhor buscar nome inteiro, nome de sítio, ou nomes raros."},
+ {t:"O que não funciona", d:"Procurar o casamento de Angelo com Florismina: o avô João foi registrado só pela mãe, então eles provavelmente nunca casaram no papel. Subir por sobrenome: 'Rodrigues da Silva' em Crateús tem pelo menos seis famílias diferentes."}
+],
+
+derrubados: [
+ {nome:"José Delgado e Carlota Delgado", porque:"Eram pais de uma Florismina morta em São Benedito em 1935 — mas o assento não lhe dá sobrenome nenhum, e o 'de Melo' do índice foi invenção de quem digitou. Ela teria 46 anos quando João nasceu."},
+ {nome:"Militão José Gonçalves e Henriqueta Maria da Conceição", porque:"São pais de uma Floresmina Maria da Conceição nascida em 1896, homônima da bisavó. O inventário de 1926 nomeia os nove filhos: a nossa não está entre eles."},
+ {nome:"Vicente do Muricituba como pai de Antonio (1884)", porque:"O título de herdeiros de 1887 o dá com 20 anos e solteiro. Quem tem filho de três anos não é declarado solteiro num auto judicial."},
+ {nome:"João Pinto de Mello, carpinteiro nascido por volta de 1880", porque:"Homônimo do avô, filho de outro casal."},
+ {nome:"Sebastião Pinto de Mello, de Santa Quitéria", porque:"Outra família, outro canto do Ceará."}
+],
+
+perguntas: [
+ "Quem era o pai de Angelo Pinto de Mello?",
+ "Quem eram os pais de Florismina Maria da Conceição?",
+ "Alexandre Alves de Araújo é filho ou irmão de João Alves de Araújo?",
+ "Quem eram os quatro avós da avó Maria Izabel?",
+ "Qual era o nome da primeira mulher do avô João?",
+ "Quem é Ananias, o irmão que a família lembra?"
+]
+};
+
+window.ARVORE_DADOS = {"familia": {"titulo": "Família Carvalho de Melo", "ramos": {"4": {"nome": "Pinto de Melo"}, "5": {"nome": "Pereira dos Santos"}, "6": {"nome": "Paiva de Carvalho"}, "7": {"nome": "Alves dos Santos"}}, "fora": [], "nomes_curtos": {"7": "Graça", "15": "Marcionília"}, "sem_vivos": false, "feita": "28/12/2026"}, "pessoas": [{"pos": 1, "nome": "Alexandre Carvalho de Melo", "sexo": "M", "vivo": true, "nivel": "certo"}, {"pos": 2, "nome": "Claudio Pereira de Melo", "sexo": "M", "vivo": true, "nivel": "certo"}, {"pos": 3, "nome": "Francisca Lucia de Carvalho Melo", "sexo": "F", "vivo": true, "nivel": "certo"}, {"pos": 4, "nome": "João Pinto de Melo", "sexo": "M", "vivo": false, "id": "GV8P-6ZV", "nasc": {"texto": "02/03/1911, em São Benedito, Ceará", "ano": 1911, "lugar": "sao-benedito"}, "morte": {"texto": "21/02/1995, em Teresina", "ano": 1995, "lugar": "teresina"}, "anos": "1911 a 1995", "nivel": "certo", "passo": {"filho_pos": 2, "por_que": "Está como avô paterno na certidão de nascimento do neto, e a família confirmou que é este João.", "contra": "O óbito não diz o nome da esposa.", "falta": "O batismo em São Benedito, 1911 ou 1912, e o casamento.", "docs": ["obito-1995-joao", "indice-nascimento-neto"]}, "historia": ["João nasceu na serra da Ibiapaba, no Ceará, e terminou a vida em Teresina, aos 83 anos. A família conta que ele casou mais de uma vez e teve filhos dos casamentos.", "O próprio assento de óbito traz a data de nascimento dele: 2 de março de 1911. Ele morreu no hospital Casa Mater e foi sepultado no cemitério Santa Cruz, em Teresina. Em 1960 a família morava em Regeneração, no Piauí, município colado em Angical — o \"eram de Angical\" que a família conta estava certo, errado só por uma divisa."], "fatos": [{"ano": 1911, "data": "03/1911", "texto": "Nasce em São Benedito, Ceará.", "lugar": "sao-benedito", "docs": ["obito-1995-joao"]}, {"ano": 1995, "data": "21/02/1995", "texto": "Morre em Teresina, aos 83 anos.", "lugar": "teresina", "docs": ["obito-1995-joao"]}, {"ano": 1960, "data": "1960", "texto": "A família mora em Regeneração, no Piauí.", "lugar": "regeneracao", "docs": []}], "duvidas": ["Quem era a outra esposa de João?", "De qual órgão ele era aposentado? Nos livros de óbito de Teresina de 1961 aparece um João Pinto de Melo levando atestados ao cartório, trabalho de funerária ou de cemitério."], "alerta": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 5, "nome": "Maria Izabel dos Santos Melo", "sexo": "F", "vivo": false, "id": "P3RX-22M", "outros_nomes": ["Maria Izabel dos Santos"], "nasc": {"texto": "1927, no Canto do Ferreira, Valença do Piauí", "ano": 1927, "lugar": "valenca"}, "morte": {"texto": "19/12/1997, em Teresina", "ano": 1997, "lugar": "teresina"}, "anos": "1927 a 1997", "nivel": "certo", "passo": {"filho_pos": 2, "por_que": "Está como avó paterna na certidão de nascimento do neto. O óbito bate no nome, na viuvez e no cemitério.", "contra": "O óbito não diz o nome do marido.", "falta": "O casamento com João.", "docs": ["obito-1997-maria-izabel"]}, "historia": ["Maria Izabel veio do Canto do Ferreira, em Valença do Piauí. Ficou viúva de João em 1995 e morreu dois anos depois, em casa, em Teresina.", "O Canto do Ferreira, onde ela nasceu, fica hoje em Barra d'Alcântara, município desmembrado de Valença do Piauí em 1994. Os registros civis dali continuam em Valença.", "Em casa era Maricô. Era a terceira de cinco irmãs, todas mulheres."], "fatos": [{"ano": 1927, "data": "1927", "texto": "Nasce no Canto do Ferreira, em Valença do Piauí.", "lugar": "valenca", "docs": ["nascimento-1927-maria-izabel"]}, {"ano": 1997, "data": "19/12/1997", "texto": "Morre em Teresina, aos 70 anos.", "lugar": "teresina", "docs": ["obito-1997-maria-izabel"]}], "duvidas": ["Nasceu em 7 de novembro ou em 11 de julho de 1927? O índice e a árvore trocam dia e mês."], "alerta": null, "irmaos": [{"nome": "Francisca Isabel dos Santos (Tôca)", "sexo": "F", "nivel": "familia", "vivo": true}, {"nome": "Alzira Isabel dos Santos", "sexo": "F", "anos": "1927 a 2017", "nivel": "familia", "nota": "Morreu em Teresina. A família confirmou em 27/12/2026 que era irmã da avó.", "vivo": false}, {"nome": "Josefina Oliveira Santos", "sexo": "F", "nivel": "familia", "vivo": true}, {"nome": "Sebastiana Isabel dos Santos", "sexo": "F", "nivel": "familia", "vivo": true}], "pares": [], "irmaos_e_filhos": []}, {"pos": 6, "nome": "Daniel Paiva de Carvalho", "sexo": "M", "vivo": true, "nivel": "certo"}, {"pos": 7, "nome": "Maria das Graças Alves dos Santos Carvalho", "sexo": "F", "vivo": false, "outros_nomes": ["Graça", "Maria das Graças Alves dos Santos"], "nasc": null, "morte": {"texto": "Meados de 2020, segundo a família", "ano": 2020, "lugar": null}, "anos": "morreu em 2020", "nivel": "certo", "passo": {"filho_pos": 3, "por_que": "Está como avó materna na certidão de nascimento do neto, e a família conhece.", "contra": null, "falta": "A certidão dela, que diria os pais.", "docs": []}, "historia": ["A avó Graça. A família lembra que a mãe dela se chamava Massionilha, e foi esse nome raro que abriu o caminho para cima."], "fatos": [{"ano": 2020, "data": "meados de 2020", "texto": "Morre, segundo a família.", "lugar": null, "docs": []}], "irmaos": [{"nome": "Vicente de Paula Alves dos Santos", "sexo": "M", "anos": "1963 a 2010", "nivel": "provavel", "nota": "O óbito dele, em Teresina, nomeia Veríssimo e Marcionília como pais.", "vivo": false}, {"nome": "Cecília Alves dos Santos Silva", "sexo": "F", "nivel": "provavel", "vivo": true}], "duvidas": ["Falta um papel que diga os pais de Graça. Dois irmãos dela já apareceram nos registros, com o mesmo sobrenome."], "alerta": null, "pares": [], "irmaos_e_filhos": []}, {"pos": 8, "nome": "Angelo Pinto de Mello", "sexo": "M", "vivo": false, "id": "PS7M-TKD", "outros_nomes": ["Ângelo Pinto de Melo"], "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "c.1888–?", "nivel": "provado", "passo": {"filho_pos": 4, "por_que": "A certidão de nascimento de um filho de João, do Ofício Único de Angical do Piauí (livro 10, fls. 195, nº 815), lida na imagem, diz com todas as letras: avós paternos Angelo Pinto de Melo e Florismina Maria da Conceição.", "contra": "O traslado é dos anos 1970, preenchido à mão; o assento original continua no livro, em Angical.", "falta": "O inteiro teor do assento e o óbito de Angelo, para subir dele para o pai.", "docs": ["indice-nascimento-neto", "nascimento-filho-angical"]}, "historia": ["Um Angelo Pinto de Mello, casado, lavrador e comerciante, com 40 anos, foi testemunha de um casamento em São Benedito em 22 de julho de 1938. O índice do site dizia que era pai da noiva, mas o registro mostra que o pai dela era Augusto.", "Em Inhuçu, distrito de São Benedito, vive um Angelo Pinto de Mello nascido por volta de 1888, agricultor, que assina como testemunha em 1932 e em 1938. Teria 23 anos quando o avô João nasceu: é a melhor hipótese de hoje. Inhuçu é um ninho de Pinto de Mello, e ali há um Vicente Pinto de Mello com filhos nascidos em 1884 e 1891 — um Angelo de 1888 caberia entre eles.", "Em 11 de maio de 1931, o jornal O Povo publicou um edital do Juiz de Direito de São Benedito para a demarcação e divisão do sítio Monte Alegre. Entre os condôminos citados: \"no lugar Lageiro, Angelo Pinto de Mello e sua mulher\". É a primeira vez que ele aparece com endereço e com terra.", "Em Carnaubal, que era distrito de São Benedito até 1957, há um Ângelo Pinto de Melo com mulher Maria Rosa e um filho nascido em 1933 no sítio Lajeiro, o mesmo lugar do edital. Esse Ângelo foi vereador em 1959 e tem rua com o nome dele. Se for o mesmo homem, a Florismina teria morrido por volta de 1930 e ele casou de novo. Não está provado.", "A certidão de óbito de Francisco Pinto de Melo, de 2005, diz \"filho de Angelo Pinto de Melo e de Maria Rosa de Melo\", e foi lavrada em Inhuçu, distrito de São Benedito. Inhuçu é o mesmo lugar onde já havia um Angelo Pinto de Mello nascido por volta de 1888, lavrador, testemunha em 1932 e 1938. Duas pistas independentes caem no mesmo distrito.", "O inventário de 1887, no Juízo de Órfãos de São Benedito, nomeia os herdeiros de Francisco Pinto de Mello, do sítio Muricituba, casado com Eufrasina Ferreira de Souza: Maria, Clarinda, Francisca e o herdeiro menor Vicente — nascido depois de 1866. Atenção: esse não é o major Vicente de Ipueiras, que casou em 1863 e era filho de Gonçalo. São dois homens diferentes, e qual deles seria o pai de Angelo continua em aberto.", "Durante meses ele foi só um nome em índice. Quem o provou foi um neto: a certidão de nascimento de um filho de João, registrada em Angical do Piauí, o nomeia como avô paterno.", "Sobre as datas: Em 1931 já tem terra própria no Lageiro; o filho João nasceu em 1911."], "fatos": [{"ano": 1931, "data": "11/05/1931", "texto": "Citado como condômino do sítio Monte Alegre, morador no lugar Lageiro.", "lugar": "sao-benedito", "docs": []}], "duvidas": ["De quem Angelo era filho? Em Inhuçu há um Vicente Pinto de Mello cujos filhos nascem nos mesmos anos.", "Os livros de São Benedito e de Inhuçu existem, mas o site não deixa abrir as imagens: só dentro de um Centro do FamilySearch. Pedido de busca enviado ao cartório em 27/12/2026.", "O Ângelo de Carnaubal, vereador em 1959, é o mesmo do edital de 1931? Pedido enviado ao cartório de Carnaubal em 27/12/2026.", "O inventário de Francisco, morto em 2005, descreve terrenos. De onde veio essa terra? Se vier do sítio Monte Alegre, os dois Angelos são o mesmo homem."], "alerta": null, "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 9, "nome": "Florismina Maria da Conceição", "sexo": "F", "vivo": false, "id": "PS79-8X7", "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": null, "nivel": "provado", "passo": {"filho_pos": 4, "por_que": "O óbito de João, lido na imagem, diz que ele era filho dela.", "contra": "Foi declarado 83 anos depois do nascimento, e o primeiro nome é leitura provável.", "falta": "O batismo de João.", "docs": ["obito-1995-joao", "nascimento-filho-angical"]}, "historia": ["Só se sabe o nome, e ele está firme: foi lido com zoom no óbito de 1995, escrito Florismina Maria da Conceição.", "Procurei por ela no Ceará inteiro e no Brasil, em todas as grafias: não aparece em índice nenhum. Ou está nos livros restritos de São Benedito, ou é de uma freguesia cujos livros de igreja nunca foram filmados.", "Um casamento de 1929, nos livros de São Benedito e Inhuçu, dá um João Rodrigues da Silva, de 19 anos, natural de Inhuçu, como filho de Florismina Maria da Conceição. Procurando no Ceará inteiro um João nascido entre 1907 e 1913 com mãe desse nome, este é o único resultado. Se for a mesma mulher, ela morava em Inhuçu — o mesmo distrito de Angelo — e o avô João tinha um irmão."], "fatos": [], "duvidas": ["Quem eram os pais de Florismina?", "De onde veio Florismina? Ela não aparece em índice nenhum do Ceará além dessa possível menção de 1929."], "alerta": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 10, "nome": "Raimundo Pereira dos Santos", "sexo": "M", "vivo": false, "id": "G6CH-GYB", "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "c.1890–c.1960", "nivel": "provado", "passo": {"filho_pos": 5, "por_que": "O óbito de Maria Izabel, lido na imagem, diz o nome do pai.", "contra": null, "falta": "O casamento com Izabel, em Valença, antes de 1927.", "docs": ["obito-1997-maria-izabel", "nascimento-1927-maria-izabel"]}, "historia": ["Deve vir dele o \"Pereira\" que os netos carregam.", "Sobre as datas: Sem data em documento. Calculado: a filha Maria Izabel nasceu em 1927 e ele teve cinco filhas."], "fatos": [], "duvidas": ["Há outro Raimundo Pereira dos Santos em Valença, nascido em 1904, com pais diferentes. É outra pessoa ou a árvore do FamilySearch está errada?"], "alerta": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 11, "nome": "Izabel Maria de Oliveira", "sexo": "F", "vivo": false, "id": "LBNR-H68", "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "c.1903–?", "nivel": "provado", "passo": {"filho_pos": 5, "por_que": "O óbito de Maria Izabel, lido na imagem, diz o nome da mãe.", "contra": null, "falta": "O casamento com Raimundo.", "docs": ["obito-1997-maria-izabel", "nascimento-1927-maria-izabel"]}, "historia": ["Sobre as datas: O 1903 vem da ficha da árvore coletiva, sem fonte."], "fatos": [], "duvidas": [], "alerta": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 14, "nome": "Veríssimo Bezerra dos Santos", "sexo": "M", "vivo": false, "nasc": {"texto": "02/10/1925 (ano provável), em Teresina", "ano": 1925, "lugar": "teresina"}, "morte": {"texto": "31/08/2007, em Teresina", "ano": 2007, "lugar": "teresina"}, "anos": "1925 a 2007", "nivel": "provavel", "passo": {"filho_pos": 7, "por_que": "Era o marido de Marcionília, mãe de Graça. O Alves dela com o Santos dele dá \"Alves dos Santos\", o sobrenome de Graça.", "contra": "Nenhum papel lido diz que Graça é filha dele.", "falta": "A certidão de Graça.", "docs": ["casamento-1945-verissimo-e-marcionilia"]}, "historia": ["Lavrador. Casou aos 20 anos com Marcionília, em Teresina, e viveu com ela mais de sessenta anos."], "fatos": [{"ano": 1925, "data": "02/10/1925", "texto": "Nasce em Teresina.", "lugar": "teresina", "docs": ["casamento-1945-verissimo-e-marcionilia"]}, {"ano": 1945, "data": "17/10/1945", "texto": "Casa com Marcionília Alves de Araújo.", "lugar": "teresina", "docs": ["casamento-1945-verissimo-e-marcionilia"]}, {"ano": 2007, "data": "31/08/2007", "texto": "Morre em Teresina, aos 81 anos.", "lugar": "teresina", "docs": ["obito-2007-verissimo"]}], "duvidas": ["O pai da avó Graça era mesmo Veríssimo?"], "alerta": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 15, "nome": "Marcionília Alves de Araújo Santos", "sexo": "F", "vivo": false, "outros_nomes": ["Massionilha", "Macionilia Alves de Araujo"], "nasc": {"texto": "06/06/1921 nos papéis; lugar em dúvida, Piauí ou Crateús", "ano": 1921, "lugar": null}, "morte": {"texto": "31/07/2012, em Teresina", "ano": 2012, "lugar": "teresina"}, "anos": "1921 a 2012", "nivel": "certo", "passo": {"filho_pos": 7, "por_que": "A família lembra que a mãe de Graça era Massionilha, filha de Alexandre. Os dois nomes batem com os papéis dela.", "contra": "Nenhum papel lido cita Graça como filha.", "falta": "A certidão de Graça.", "docs": ["obito-2012-marcionilia"]}, "historia": ["É a Massionilha da memória da família. Os papéis dela dizem que nasceu no Piauí, mas uma irmã provável, Antonia, nasceu em Crateús, no Ceará."], "fatos": [{"ano": 1945, "data": "17/10/1945", "texto": "Casa com Veríssimo Bezerra dos Santos.", "lugar": "teresina", "docs": ["casamento-1945-verissimo-e-marcionilia"]}, {"ano": 2012, "data": "31/07/2012", "texto": "Morre em Teresina, aos 91 anos.", "lugar": "teresina", "docs": ["obito-2012-marcionilia"]}], "irmaos": [{"nome": "Antonia Alves de Araújo Sousa", "sexo": "F", "anos": "1921 a 1974", "nivel": "provavel", "nota": "Mesmos pais no óbito. Nasceu em Crateús, Ceará.", "vivo": false}, {"nome": "Ana Zelia de Araújo Borges", "sexo": "F", "anos": "1922 a 1992", "nivel": "provavel", "nota": "O óbito dela, em Teresina, nomeia Alexandre e Raimunda como pais.", "vivo": false}, {"nome": "José Alves de Araújo", "sexo": "M", "nivel": "provavel", "vivo": true}], "duvidas": ["Marcionília (junho de 1921) e Antonia (setembro de 1921) não podem ser irmãs de mãe com essas datas. Uma das duas está errada."], "alerta": null, "pares": [], "irmaos_e_filhos": []}, {"pos": 20, "nome": "Jesuíno Pereira dos Santos (Neno)", "sexo": "M", "vivo": false, "id": null, "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "c.1860–c.1930", "nivel": "familia", "passo": {"filho_pos": 10, "por_que": "O livro Histórias de Família, de Manelito Sousa, 2017, diz que Raimundo (Doquinha) é filho de Jesuíno Pereira dos Santos (Neno) e Josefina de Sousa Santos.", "contra": "É genealogia publicada, não registro de época. A árvore do FamilySearch dá outro casal, também sem nenhuma fonte.", "falta": "O nascimento de qualquer uma das cinco irmãs em Valença, que traz os quatro avós.", "docs": []}, "historia": ["Filho de Pedro do Santo, que desceu de Quixeramobim para Valença comprando gado.", "Sobre as datas: Estimado pela conta das gerações: o filho Raimundo é de cerca de 1890."], "fatos": [], "duvidas": ["Dois candidatos a pai de Raimundo, e nenhum com papel: este, do livro, e o Manoel José dos Santos da árvore coletiva."], "alerta": "Pista sem papel: não conta como antepassado.", "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 21, "nome": "Josefina de Sousa Santos (Sinhá Zifa)", "sexo": "F", "vivo": false, "id": null, "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "c.1865–c.1935", "nivel": "familia", "passo": {"filho_pos": 10, "por_que": "Mesma fonte: o livro de Manelito Sousa, 2017.", "contra": "Genealogia publicada, sem registro de época.", "falta": "O mesmo nascimento em Valença.", "docs": []}, "historia": ["Filha de Antoninho do Junco. A casa dos pais, ao pé da Chapada Grande, era conhecida como a casa dos velhos do Junco.", "Sobre as datas: Estimado pela mesma conta."], "fatos": [], "duvidas": [], "alerta": "Pista sem papel: não conta como antepassado.", "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 22, "nome": "José Gonçalves Alves dos Santos", "sexo": "M", "vivo": false, "id": "LBBP-F56", "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": null, "nivel": "pista", "passo": {"filho_pos": 11, "por_que": "Está assim na árvore do FamilySearch, feita por outra pessoa.", "contra": "A única fonte da ficha é o óbito de um José Gonçalves Santiago, e o nome não bate.", "falta": "O casamento de Raimundo e Izabel, em Valença.", "docs": []}, "historia": [], "fatos": [], "duvidas": [], "alerta": "Pista sem papel: não conta como antepassado.", "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 23, "nome": "Raimunda Maria da Conceição", "sexo": "F", "vivo": false, "id": "LBB5-MMS", "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": null, "nivel": "pista", "passo": {"filho_pos": 11, "por_que": "Está assim na árvore do FamilySearch, feita por outra pessoa.", "contra": "A fonte da ficha fala de Raimunda Candido Conceição, viúva de outro José.", "falta": "O casamento de Raimundo e Izabel, em Valença.", "docs": []}, "historia": [], "fatos": [], "duvidas": [], "alerta": "Pista sem papel: não conta como antepassado.", "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 29, "nome": "Joana Maria dos Santos", "sexo": "F", "vivo": false, "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "citada em 1945", "nivel": "provado", "passo": {"filho_pos": 14, "por_que": "O casamento e o óbito de Veríssimo dizem que ele era filho dela.", "contra": null, "falta": "O batismo de Veríssimo.", "docs": ["casamento-1945-verissimo-e-marcionilia", "obito-2007-verissimo"]}, "historia": ["O papel de 1945 diz que Veríssimo era \"filho natural\": os pais não eram casados, e o nome do pai não foi escrito."], "fatos": [], "duvidas": ["Quem era o pai de Veríssimo? O sobrenome Bezerra pode vir dele."], "alerta": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 30, "nome": "Alexandre Alves de Araújo", "sexo": "M", "vivo": false, "outros_nomes": ["Alexandre Araujo Chaves"], "nasc": null, "morte": {"texto": "Antes de 17/10/1945", "ano": null, "lugar": null}, "anos": "morreu antes de 1945", "nivel": "provado", "passo": {"filho_pos": 15, "por_que": "O casamento de 1945 e o óbito de Marcionília dizem o nome do pai. A família também lembrava dele.", "contra": null, "falta": "O casamento com Raimunda em Crateús, antes de 1921. Ele diria os pais dos dois.", "docs": ["casamento-1945-verissimo-e-marcionilia", "obito-2012-marcionilia"]}, "historia": ["Tudo indica que Alexandre veio de Crateús, no sertão do Ceará. Em fevereiro de 1922 ele batizou ali a filha Antonia, e o padre escreveu o nome dele como Alexandre Araujo Chaves."], "fatos": [{"ano": 1922, "data": "02/1922", "texto": "Batiza a filha Antonia em Crateús (provável que seja ele).", "lugar": "crateus", "docs": ["batismo-1922-antonia"]}], "duvidas": ["Alexandre Araujo Chaves, de Crateús, é o mesmo Alexandre Alves de Araújo? Quase tudo bate, menos o Chaves.", "Seria ele filho de João Alves de Araújo e Marcionília Izabel da Silva, o casal que apadrinhou a filha dele em 1922? Isso explicaria o nome da bisavó. Nenhum papel diz.", "O casamento dele com Raimunda não está nos livros transcritos de Crateús nem das vizinhas: foram varridas 478 páginas em 27/12/2026. Pedido de busca enviado ao cartório."], "alerta": null, "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 31, "nome": "Raimunda Rodrigues da Silva", "sexo": "F", "vivo": false, "outros_nomes": ["Raimunda Rodrigues de Araújo"], "nasc": null, "morte": {"texto": "Já morreu", "ano": null, "lugar": null}, "anos": "citada em 1945", "nivel": "provado", "passo": {"filho_pos": 15, "por_que": "O casamento de 1945 e o óbito de Marcionília dizem o nome da mãe.", "contra": null, "falta": "O casamento com Alexandre em Crateús, antes de 1921.", "docs": ["casamento-1945-verissimo-e-marcionilia", "obito-2012-marcionilia"]}, "historia": ["No batismo de Antonia, em 1922, a madrinha se chamava Massonilia Izabel da Silva. É o mesmo nome raro que Raimunda deu à filha. Pode ser uma parente dela, talvez a mãe, mas nenhum papel diz."], "fatos": [{"ano": 1922, "data": "02/1922", "texto": "Batiza a filha Antonia em Crateús (provável que seja ela).", "lugar": "crateus", "docs": ["batismo-1922-antonia"]}], "duvidas": ["Quem era Massonilia Izabel da Silva, a madrinha? Uma Marcionilia Izabel da Silva morreu em Crateús em 1959, com 90 anos."], "alerta": null, "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 60, "nome": "João Alves de Araújo", "sexo": "M", "vivo": false, "nasc": null, "morte": null, "anos": null, "nivel": "pista", "passo": {"filho_pos": 30, "por_que": "Foram padrinhos de batismo de uma filha de Alexandre e Raimunda, em Crateús, em 1922, e o nome Marcionília se repete na bisavó. Cinco filhos do casal casaram em Crateús entre 1928 e 1939, e um sexto em Tauá, em 1929.", "contra": "Padrinho e nome repetido servem tanto para pai quanto para irmão. Nenhum papel diz que Alexandre é filho deles.", "falta": "O casamento de Alexandre e Raimunda, que nomeia os pais dos dois.", "docs": ["batismo-1922-antonia", "casamento-1929-taua"]}, "historia": ["Casal de Crateús. O clã deles aparece casando em Crateús, em Tauá e em Tamboril, e se cruza com os Silva Cedro: em 1929 um filho casou com uma prima Silva Cedro, com dispensa de consanguinidade em terceiro grau."], "fatos": [], "duvidas": ["Alexandre, o trisavô, é filho ou irmão de João?"], "alerta": "Entra na árvore só como pista: o elo com Alexandre não está provado.", "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 61, "nome": "Marcionília Izabel da Silva", "sexo": "F", "vivo": false, "nasc": null, "morte": null, "anos": "1869 a 1959", "nivel": "pista", "passo": {"filho_pos": 30, "por_que": "Foram padrinhos de batismo de uma filha de Alexandre e Raimunda, em Crateús, em 1922, e o nome Marcionília se repete na bisavó. Cinco filhos do casal casaram em Crateús entre 1928 e 1939, e um sexto em Tauá, em 1929.", "contra": "Padrinho e nome repetido servem tanto para pai quanto para irmão. Nenhum papel diz que Alexandre é filho deles.", "falta": "O casamento de Alexandre e Raimunda, que nomeia os pais dos dois.", "docs": ["batismo-1922-antonia", "casamento-1929-taua"]}, "historia": ["Casal de Crateús. O clã deles aparece casando em Crateús, em Tauá e em Tamboril, e se cruza com os Silva Cedro: em 1929 um filho casou com uma prima Silva Cedro, com dispensa de consanguinidade em terceiro grau."], "fatos": [], "duvidas": ["Alexandre, o trisavô, é filho ou irmão de João?"], "alerta": "Entra na árvore só como pista: o elo com Alexandre não está provado.", "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 40, "nome": "Pedro dos Santos Fonseca (Pedro do Santo)", "sexo": "M", "vivo": false, "nivel": "familia", "passo": {"filho_pos": 20, "por_que": "O livro de Manelito Sousa, 2017, lista Jesuíno (Neno) entre os sete filhos de Pedro do Santo e Raimunda.", "contra": "Genealogia publicada, sem registro de época.", "falta": "O batismo de Jesuíno, em Valença.", "docs": []}, "historia": ["Veio de Quixeramobim, no Ceará, com dois irmãos, comprando gado de corte para vender no Piauí. Os irmãos ficaram em Jerumenha; ele ficou em Valença.", "Morou na Carnaíba e depois no Povoado Ferreiro, às margens do Poço Feio — hoje a divisa entre Várzea Grande e Barra d'Alcântara.", "Sobre as datas: O livro diz que migrou de Quixeramobim na PRIMEIRA METADE DO SÉCULO XIX e teve 22 filhos com duas mulheres. Estimado."], "fatos": [], "duvidas": ["O livro o liga à família do capitão-mor José dos Santos Lessa, de Quixeramobim, mas sem mostrar documento. É o elo mais frágil da corrente."], "anos": "c.1800–c.1880", "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 41, "nome": "Raimunda Pereira Nunes dos Santos", "sexo": "F", "vivo": false, "nivel": "familia", "passo": {"filho_pos": 20, "por_que": "Mesma fonte.", "contra": "Genealogia publicada.", "falta": "O casamento dela com Pedro do Santo, em Valença.", "docs": []}, "historia": ["Primeira mulher de Pedro do Santo. Sete filhos.", "Sobre as datas: Primeira mulher de Pedro do Santo. Morreu antes dele, que casou de novo. Estimado."], "fatos": [], "duvidas": [], "anos": "c.1810–c.1860", "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 42, "nome": "Antônio Pereira dos Santos (Antoninho do Junco)", "sexo": "M", "vivo": false, "nivel": "familia", "passo": {"filho_pos": 21, "por_que": "Mesma fonte: Josefina (Sinhá Zifa) é filha de Antoninho do Junco e Maria Joaquina.", "contra": "Genealogia publicada.", "falta": "Registro de época.", "docs": []}, "historia": ["Nove filhos, dos quais só quatro deixaram descendência. Por isso a casa dele ficou conhecida como a casa dos velhos do Junco. O juazeiro do terreiro ainda está lá; a casa não.", "Sobre as datas: Estimado: a filha Josefina é de cerca de 1865 e o neto homônimo viveu de 1900 a 1984."], "fatos": [], "duvidas": [], "anos": "c.1835–c.1910", "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 43, "nome": "Maria Joaquina de Sousa", "sexo": "F", "vivo": false, "nivel": "familia", "passo": {"filho_pos": 21, "por_que": "Mesma fonte.", "contra": "Genealogia publicada.", "falta": "Registro de época.", "docs": []}, "historia": ["Irmã de Joaquim Francisco de Sousa, do povoado Cedro. Depois de casar, estabeleceu-se no Junco.", "Sobre as datas: Estimado pela mesma conta."], "fatos": [], "duvidas": [], "anos": "c.1840–c.1915", "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 80, "nome": "José dos Santos Lessa", "sexo": "M", "vivo": false, "anos": "c.1765–c.1830", "nivel": "pista", "passo": {"filho_pos": 40, "por_que": "O livro diz que Pedro dos Santos Fonseca é um dos três filhos homens de José dos Santos Lessa com Francisca Maria.", "contra": "Nenhum documento foi mostrado ligando Pedro do Santo a este casal. Ligar um retirante que se fixou em Valença à família mais rica de Quixeramobim é o tipo de salto que a tradição oral dá e o papel raramente confirma.", "falta": "O batismo de Pedro dos Santos Fonseca em Quixeramobim, entre 1793 e 1820. Os registros católicos do Ceará estão digitalizados.", "docs": []}, "historia": ["Casou com Francisca Maria de Paula Alves da Fonseca em 30 de outubro de 1792, na Matriz de Quixeramobim.", "Herdou a fazenda Canafístula do pai e, pela mulher, as terras do sogro. Tornou-se capitão-mor e o homem mais rico e poderoso de Quixeramobim.", "Livro Histórias de Família, de Manelito Sousa, 2017, citando a obra À Margem de Dona Guidinha do Poço, 2004."], "fatos": [{"ano": 1792, "data": "30/10/1792", "texto": "Casa na Matriz de Quixeramobim.", "lugar": "quixeramobim", "docs": []}], "duvidas": ["Este é o degrau mais frágil de toda a pesquisa. Se cair, cai tudo o que está acima dele."], "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 81, "nome": "Francisca Maria de Paula Alves da Fonseca", "sexo": "F", "vivo": false, "anos": "c.1775–?", "nivel": "pista", "passo": {"filho_pos": 40, "por_que": "Mesma fonte.", "contra": "O mesmo.", "falta": "O mesmo batismo.", "docs": []}, "historia": ["É dela que vem o sobrenome Fonseca dos três irmãos que desceram para o Piauí comprando gado.", "Teve quatro filhos: Pedro, Manoel e Antônio dos Santos Fonseca, e Maria Francisca, a Marica Lessa, de história trágica em toda a região.", "Livro Histórias de Família, de Manelito Sousa, 2017, citando a obra À Margem de Dona Guidinha do Poço, 2004."], "fatos": [], "duvidas": [], "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 160, "nome": "José Lobo dos Santos", "sexo": "M", "vivo": false, "anos": "?–1792", "nivel": "pista", "passo": {"filho_pos": 80, "por_que": "O livro diz que José dos Santos Lessa herdou a fazenda Canafístula do pai, José Lobo dos Santos.", "contra": "Vem de obra publicada, sem documento mostrado.", "falta": "O inventário dele, de 1792, em Quixeramobim.", "docs": []}, "historia": ["NATURAL DO PORTO, EM PORTUGAL. Morreu em 28 de julho de 1792. Dono da fazenda Canafístula.", "É o ponto mais antigo e mais distante a que esta pesquisa chegou — e o mais frágil.", "Livro Histórias de Família, de Manelito Sousa, 2017, citando a obra À Margem de Dona Guidinha do Poço, 2004."], "fatos": [{"ano": 1792, "data": "28/07/1792", "texto": "Morre, deixando a fazenda Canafístula ao filho.", "lugar": null, "docs": []}], "duvidas": ["Se a ligação com Pedro do Santo se confirmar, é por ele que a família chega a Portugal."], "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 162, "nome": "Vicente Alves da Fonseca", "sexo": "M", "vivo": false, "anos": "?–1791", "nivel": "pista", "passo": {"filho_pos": 81, "por_que": "O livro diz que Francisca Maria é filha do general Vicente Alves da Fonseca.", "contra": "O próprio livro se contradiz: o texto o chama de português e a nota de rodapé o diz natural de Olinda. Uma das duas está errada.", "falta": "O casamento de 1792 em Quixeramobim, que nomeia os pais da noiva.", "docs": []}, "historia": ["Tenente-general da Guarda Nacional. Veio para o Ceará na segunda metade do século XVIII, a convite do capitão-mor João Baptista de Azevedo Coutinho de Montauri, com a missão de pacificar os índios Canindé.", "Construiu o primeiro açude público do Ceará, em terras de sesmaria do riacho Pirabibu, e fundou a fazenda Canafístula. Casado com Maria Francisca do Espírito Santo.", "Morreu em 29 de agosto de 1791, um ano e dois meses antes do casamento da filha.", "Livro Histórias de Família, de Manelito Sousa, 2017, citando a obra À Margem de Dona Guidinha do Poço, 2004."], "fatos": [{"ano": 1791, "data": "29/08/1791", "texto": "Morre.", "lugar": "quixeramobim", "docs": []}], "duvidas": [], "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 16, "nome": "Candido Pinto de Melo", "sexo": "M", "vivo": false, "anos": "1842 ou 1857–?", "nivel": "pista", "passo": {"filho_pos": 8, "por_que": "O índice do óbito nº 1084, de 05/12/1979, de um Ângelo Pinto de Melo de 82 anos, agricultor, dá o pai como Cândido.", "contra": "Ninguém leu a imagem, que está restrita. O índice se contradiz na idade: 82 anos em 1979 dá 1897, mas o mesmo índice diz nascimento em 1891. E o nome da mãe vem ilegível, 'Lamardo Severo'.", "falta": "A certidão em inteiro teor do assento nº 1084, pedida ao Cartório de Inhuçu em 28/12/2026, ou a imagem DGS 008162409, item 23, imagem 92, num Centro FamilySearch.", "docs": []}, "historia": ["Nascido em 1857, morador de Inhuçu, São Benedito. O casamento do filho João de Farias Melo, em 22/06/1923, o nomeia e diz onde morava.", "O filho Conrado nasceu em 1899 no sítio Buriti — o mesmo sítio onde o bisavô Angelo tinha raízes e onde o meio-irmão do avô, Francisco, viveu e morreu.", "No inventário de Francisco Pinto de Mello, em 1887, ele estava presente e assinou a rogo pela viúva, que não sabia escrever. Quem assina a rogo é gente de confiança, e em sítio é quase sempre parente.", "No censo de 1920 aparece como proprietário no Muricituba, sob o nº 228, ao lado de Joaquim e Antonio Pinto de Mello."], "fatos": [], "duvidas": ["Os filhos conhecidos de Cândido aparecem com a mãe Francisca Rodrigues; o índice do óbito de Ângelo dá outra mãe. Ou houve dois casamentos, ou uma das leituras está errada.", "Um índice dá o nascimento dele em 1857 e outro em 1842. Ou são dois homônimos, ou um erra.", "O casamento dele com Francisca Rodrigues não está indexado — é o que daria os pais dele, e é o que falta."], "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}, {"pos": 17, "nome": "Francisca Rodrigues", "sexo": "F", "vivo": false, "anos": "?–?", "nivel": "pista", "passo": {"filho_pos": 8, "por_que": "Mulher de Cândido no óbito do filho Conrado, de 1989.", "contra": "O índice do óbito de Ângelo dá outro nome de mãe.", "falta": "O mesmo assento nº 1084.", "docs": []}, "historia": ["Mãe de Conrado José de Melo, nascido em 1899 no sítio Buriti.", "Com Cândido teve pelo menos seis filhos nos registros: João de Farias (1888), Conrado (1899), Jovita Maria, Anna Rosa, José e Francisco. O bisavô Angelo seria o sétimo."], "fatos": [], "duvidas": [], "nasc": null, "morte": null, "outros_nomes": [], "irmaos": [], "pares": [], "irmaos_e_filhos": []}]};
+</script>
+<script>
+'use strict';
+const D = window.DADOS;
+const A = window.ARVORE_DADOS || { familia: { titulo: 'Família Carvalho de Melo' }, pessoas: [] };
+const APES = new Map(A.pessoas.map(p => [p.pos, p]));
+const app = document.getElementById('app');
+document.getElementById('dt').textContent = D.atualizado;
+
+const LS = 'arquivo-vivo-v1';
+const loadState = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS) || '{}');
+    return {
+      eu: typeof raw.eu === 'string' ? raw.eu : '',
+      dono: raw.dono && typeof raw.dono === 'object' ? raw.dono : {},
+      feito: raw.feito && typeof raw.feito === 'object' ? raw.feito : {},
+      notas: raw.notas && typeof raw.notas === 'object' ? raw.notas : {}
+    };
+  } catch { return { eu: '', dono: {}, feito: {}, notas: {} }; }
+};
+let estado = loadState();
+const salva = () => { try { localStorage.setItem(LS, JSON.stringify(estado)); } catch {} };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isMobile = () => window.innerWidth < 900;
+
+/* Glifo + texto para nunca depender apenas de cor */
+const NIVEL_INFO = {
+  provado:  { g: '●', t: 'provado'  },
+  certo:    { g: '◕', t: 'certo'    },
+  provavel: { g: '◐', t: 'provável' },
+  familia:  { g: '○', t: 'família'  },
+  pista:    { g: '◌', t: 'pista'    },
+  vivo:     { g: '◇', t: 'vivo'     }
+};
+const badgeNivel = nv => {
+  const info = NIVEL_INFO[nv] || NIVEL_INFO.pista;
+  return `<span class="badge b-${esc(nv)}"><span class="glyph" aria-hidden="true">${info.g}</span>${esc(info.t)}</span>`;
+};
+const badgeLado = l => `<span class="badge ${l === 'melo' ? 'b-lado-melo' : 'b-lado-carv'}">${l === 'melo' ? 'Melo' : 'Carvalho'}</span>`;
+const prioHtml = n => {
+  const dots = [1,2,3,4,5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
+  return `<span class="prio" aria-label="Prioridade ${n} de 5">Prioridade ${n}/5 <span class="prio-dots" aria-hidden="true">${dots}</span></span>`;
+};
+
+const rotas = [
+  ['#/', 'Árvore & Início', ''],
+  ['#/melo', 'Melo', 'melo'],
+  ['#/carvalho', 'Carvalho', 'carvalho'],
+  ['#/docs', 'Documentos', ''],
+  ['#/mapa', 'Mapa', ''],
+  ['#/linha', 'Linha do tempo', ''],
+  ['#/metodo', 'Método', ''],
+  ['#/agente', 'Para agentes', '']
+];
+document.getElementById('deskNav').innerHTML = rotas.map(r =>
+  `<a href="${r[0]}" data-h="${r[0]}" class="${r[2]}">${r[1]}</a>`
+).join('');
+
+/* Estado de UI local (filtros, foco, árvore unificada, lightbox) */
+let utree = {
+  mode: 'arvore', // 'arvore' | 'foco' | 'leque'
+  showIrm: true,
+  showPistas: true,
+  hideVivos: false,
+  collapsed: new Set(),
+  zoom: isMobile() ? 0.56 : 0.72,
+  focoPos: 4,
+  query: ''
+};
+let leadFiltro = { melo: 'todas', carvalho: 'todas' };
+let docFiltro = { lado: 'todos', img: 'todos', ordem: 'asc' };
+let tlFiltro = { lado: 'todos', soProvado: false };
+let mapFiltro = 'todos';
+let mapMode = 'svg'; // 'svg' padrão (limpo e offline) | 'leaflet' (OpenStreetMap)
+let treeView = { melo: isMobile() ? 'foco' : 'grade', carvalho: isMobile() ? 'foco' : 'grade' };
+let treeFocus = { melo: 4, carvalho: 7 };
+let mapInstance = null;
+let selectedPlace = null;
+
+/* Cor por ramo dos 4 avós (sem tons quentes!) */
+function branchInfo(pos) {
+  if (pos === 1) return { key: 'raiz', nome: 'Você', stroke: '#0f1b2a', fill: '#0f1b2a', soft: '#edf1f6', lado: 'melo' };
+  let x = pos;
+  while (x > 7) x = Math.floor(x / 2);
+  if (x === 2 || x === 4) return { key: 'b4', nome: 'Pinto de Melo', stroke: '#1d4ed8', fill: '#1d4ed8', soft: '#eff4ff', lado: 'melo' };
+  if (x === 5) return { key: 'b5', nome: 'Pereira dos Santos', stroke: '#3b5998', fill: '#3b5998', soft: '#eef2f9', lado: 'melo' };
+  if (x === 3 || x === 6) return { key: 'b6', nome: 'Paiva de Carvalho', stroke: '#0f766e', fill: '#0f766e', soft: '#edf7f6', lado: 'carvalho' };
+  return { key: 'b7', nome: 'Alves dos Santos', stroke: '#1e5f74', fill: '#1e5f74', soft: '#eaf3f6', lado: 'carvalho' };
+}
+const sideOfPos = pos => branchInfo(pos).lado;
+const shortName = (p, hide) => {
+  if (hide && p.vivo) return 'Pessoa viva';
+  const sc = A.familia?.nomes_curtos?.[String(p.pos)];
+  if (sc) return p.nome.length > 26 ? `${sc} (${p.nome.split(' ').slice(-1)[0]})` : p.nome;
+  return p.nome;
+};
+
+/* Helper seguro para renderizar passo (objeto {por_que, contra, falta}) sem [object Object] */
+function renderPassoHtml(passo) {
+  if (!passo) return '';
+  if (typeof passo === 'string') return `<div class="pd-sec"><h3>Como este passo está sustentado</h3><p>${esc(passo)}</p></div>`;
+  if (typeof passo !== 'object') return '';
+  const rows = [
+    ['Por que vale', passo.por_que],
+    ['O que pesa contra', passo.contra],
+    ['O que falta para fechar', passo.falta]
+  ].filter(([, v]) => v);
+  if (!rows.length) return '';
+  return `<div class="pd-sec"><h3>Como este passo está sustentado</h3>${rows.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}</div>`;
+}
+function passoResumo(passo) {
+  if (!passo) return '';
+  if (typeof passo === 'string') return passo;
+  return [passo.por_que, passo.falta ? 'Falta: ' + passo.falta : ''].filter(Boolean).join(' ');
+}
+
+/* ---------- Gaveta de detalhes da pessoa (Árvore unificada) ---------- */
+const pDrawer = document.getElementById('pDrawer');
+function openPersonDrawer(pos) {
+  const p = APES.get(pos); if (!p) return;
+  const br = branchInfo(pos);
+  const oculto = utree.hideVivos && p.vivo;
+  const nomeShow = oculto ? 'Pessoa viva' : p.nome;
+  const pai = APES.get(pos * 2);
+  const mae = APES.get(pos * 2 + 1);
+  const filho = pos > 1 ? APES.get(Math.floor(pos / 2)) : null;
+  const irms = (p.irmaos || []).filter(i => (!utree.hideVivos || !i.vivo) && (utree.showPistas || i.nivel !== 'pista'));
+
+  const relBtn = (lbl, target) => {
+    if (!target || (!utree.showPistas && target.nivel === 'pista')) {
+      return `<div class="pd-rel empty"><span>${lbl}</span><b>Ainda sem registro</b></div>`;
+    }
+    const tName = (utree.hideVivos && target.vivo) ? 'Pessoa viva' : target.nome;
+    return `<button type="button" class="pd-rel" data-drawer-pos="${target.pos}">
+      <span>${lbl}</span>
+      <b>${esc(tName)}</b>
+      <span style="margin-top:2px">${badgeNivel(target.vivo ? 'vivo' : (target.nivel || 'pista'))}</span>
+    </button>`;
+  };
+
+  const hist = !oculto && p.historia ? (Array.isArray(p.historia) ? p.historia : [p.historia]) : [];
+  const duv = !oculto && Array.isArray(p.duvidas) ? p.duvidas : [];
+  const anosTxt = !oculto ? (p.anos || (p.vivo ? 'vivo(a)' : '')) : '';
+
+  pDrawer.innerHTML = `
+    <div class="pd-head ${br.lado === 'carvalho' ? 'carv' : ''} ${pos === 1 ? 'raiz' : ''}">
+      <div>
+        <div class="row" style="gap:6px">${badgeNivel(p.vivo ? 'vivo' : (p.nivel || 'pista'))}<span class="badge b-aberta">${esc(br.nome)}</span><span class="mono">#${pos}</span></div>
+        <h2>${esc(nomeShow)}</h2>
+        ${anosTxt ? `<div class="pd-yrs">${esc(anosTxt)}</div>` : ''}
+      </div>
+      <button type="button" class="btn btn-sm" id="pdClose" aria-label="Fechar ficha">Fechar</button>
+    </div>
+    <div class="pd-body">
+      ${!oculto && p.alerta ? `<div class="pd-alert"><b>Atenção:</b> ${esc(p.alerta)}</div>` : ''}
+      ${!oculto && p.passo ? renderPassoHtml(p.passo) : ''}
+      ${hist.length ? `<div class="pd-sec"><h3>História e registros</h3>${hist.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
+      ${duv.length ? `<div class="pd-sec"><h3>Em aberto</h3><ul>${duv.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+      <div class="pd-sec">
+        <h3>Parentesco direto</h3>
+        <div class="pd-rel-grid">
+          ${relBtn('↑ Pai', pai)}
+          ${relBtn('↑ Mãe', mae)}
+        </div>
+        ${filho ? `<div style="margin-top:8px">${relBtn('↓ Filho(a)', filho)}</div>` : ''}
+      </div>
+      ${irms.length ? `<div class="pd-sec"><h3>Irmãos / parentes de lado (${irms.length})</h3>
+        ${irms.map(i => `<div class="pd-sib"><b>${esc(i.nome)}</b><small>${esc([i.anos, i.nivel].filter(Boolean).join(' · '))}${i.nota ? ' — ' + esc(i.nota) : ''}</small></div>`).join('')}
+      </div>` : ''}
+    </div>
+    <div class="pd-foot">
+      <a class="btn ${br.lado === 'melo' ? 'btn-melo' : 'btn-carv'}" href="#/${br.lado}" data-pd-close>Ver pistas do lado ${br.lado === 'melo' ? 'Melo' : 'Carvalho'} →</a>
+    </div>`;
+
+  if (!pDrawer.open) pDrawer.showModal();
+  document.getElementById('pdClose').onclick = () => pDrawer.close();
+}
+pDrawer.addEventListener('click', e => {
+  if (e.target === pDrawer) { pDrawer.close(); return; }
+  const go = e.target.closest('[data-drawer-pos]');
+  if (go) { openPersonDrawer(+go.dataset.drawerPos); return; }
+  if (e.target.closest('[data-pd-close]')) pDrawer.close();
+});
+
+/* ---------- SVG da Árvore Completa (Alexandre embaixo, subindo gerações!) ---------- */
+function renderUnifiedTreeSVG() {
+  const CW = 172, CH = 54, GX = 16, GY = 54, PADX = 82, PADR = 26, PADY = 26;
+  const IRMW = 148, IRMH = 26, IRMGAP = 4;
+  const isVis = pos => {
+    const p = APES.get(pos);
+    if (!p) return false;
+    if (!utree.showPistas && p.nivel === 'pista') return false;
+    return true;
+  };
+  const visParents = pos => {
+    if (utree.collapsed.has(pos)) return [];
+    return [pos * 2, pos * 2 + 1].filter(isVis);
+  };
+  const visIrms = p => {
+    if (!utree.showIrm) return [];
+    return (p.irmaos || []).filter(i => (!utree.hideVivos || !i.vivo) && (utree.showPistas || i.nivel !== 'pista'));
+  };
+
+  /* Altura extra de cada nível (caso algum irmão empilhe mais alto que CH) */
+  const depthMaxH = new Map();
+  let maxDepth = 0;
+  function scanDepth(pos, d) {
+    maxDepth = Math.max(maxDepth, d);
+    const p = APES.get(pos);
+    const nIrm = visIrms(p).length;
+    const h = Math.max(CH, nIrm ? nIrm * (IRMH + IRMGAP) - IRMGAP : CH);
+    depthMaxH.set(d, Math.max(depthMaxH.get(d) || CH, h));
+    visParents(pos).forEach(c => scanDepth(c, d + 1));
+  }
+  scanDepth(1, 0);
+
+  /* Y de cada geração: maxDepth no topo, 0 (Você/Alexandre) embaixo! */
+  const depthY = new Map();
+  let curY = PADY;
+  for (let d = maxDepth; d >= 0; d--) {
+    depthY.set(d, curY);
+    curY += (depthMaxH.get(d) || CH) + GY;
+  }
+  const H = curY - GY + PADY;
+
+  /* Largura da subárvore de cada nó (inclui irmãos tracejados à direita da própria caixa) */
+  const widths = new Map();
+  const selfWidth = p => CW + (visIrms(p).length ? 10 + IRMW : 0);
+  function measureW(pos) {
+    const p = APES.get(pos);
+    const sw = selfWidth(p);
+    const ps = visParents(pos);
+    if (!ps.length) { widths.set(pos, sw); return sw; }
+    let sum = 0;
+    ps.forEach((c, i) => { sum += measureW(c) + (i ? GX : 0); });
+    const w = Math.max(sw, sum);
+    widths.set(pos, w);
+    return w;
+  }
+  const totalW = measureW(1);
+
+  /* Posiciona cada pessoa centralizada em cima/baixo de sua subárvore */
+  const nodes = [];
+  function place(pos, d, xLeft) {
+    const p = APES.get(pos);
+    const w = widths.get(pos);
+    const sw = selfWidth(p);
+    const ps = visParents(pos);
+
+    /* Centraliza os pais dentro do bloco */
+    let parentMidX = null;
+    if (ps.length) {
+      let sum = 0;
+      ps.forEach((c, i) => { sum += widths.get(c) + (i ? GX : 0); });
+      let px = xLeft + (w - sum) / 2;
+      const mids = [];
+      ps.forEach(c => {
+        place(c, d + 1, px);
+        const cn = nodes.find(nn => nn.pos === c);
+        if (cn) mids.push(cn.x + CW / 2);
+        px += widths.get(c) + GX;
+      });
+      if (mids.length) parentMidX = (mids[0] + mids[mids.length - 1]) / 2;
+    }
+
+    const rowH = depthMaxH.get(d) || CH;
+    const baseY = depthY.get(d) + (rowH - CH) / 2;
+    const x = parentMidX !== null
+      ? Math.max(xLeft, Math.min(xLeft + w - sw, parentMidX - CW / 2))
+      : xLeft + (w - sw) / 2;
+    nodes.push({ pos, p, d, x, y: baseY, parents: ps });
+  }
+  place(1, 0, PADX);
+
+  const byPos = new Map(nodes.map(n => [n.pos, n]));
+  const W = PADX + totalW + PADR;
+  const genNames = ['Você', 'Pais', 'Avós', 'Bisavós', 'Trisavós', 'Tetravós'];
+
+  /* Rótulos de geração à esquerda + guias horizontais super discretas */
+  let hdr = '';
+  for (let d = maxDepth; d >= 0; d--) {
+    const yMid = depthY.get(d) + (depthMaxH.get(d) || CH) / 2;
+    hdr += `<line x1="${PADX - 10}" y1="${yMid}" x2="${W - PADR}" y2="${yMid}" stroke="#e8edf3" stroke-width="1"/>
+      <text x="${PADX - 16}" y="${yMid + 4}" text-anchor="end" style="font:700 11px ui-sans-serif,-apple-system,sans-serif;fill:#64748b">${genNames[d] || ('Ger. ' + (d + 1))}</text>`;
+  }
+
+  /* Padrão listrado para pista sem documento */
+  const defs = `<defs>
+    <pattern id="hatch-b4" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#dbeafe" stroke-width="3"/></pattern>
+    <pattern id="hatch-b5" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#dce5f2" stroke-width="3"/></pattern>
+    <pattern id="hatch-b6" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#d1ebe7" stroke-width="3"/></pattern>
+    <pattern id="hatch-b7" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#d5e6ed" stroke-width="3"/></pattern>
+  </defs>`;
+
+  /* Linhas subindo do filho (topo) para os pais (base), com ⌄ no encontro */
+  let edges = '';
+  nodes.forEach(n => {
+    const hasVisParents = [n.pos * 2, n.pos * 2 + 1].some(isVis);
+    if (!hasVisParents) return;
+    const cx = n.x + CW / 2;
+    const yTop = n.y;
+    const midY = yTop - GY / 2;
+    const isCol = utree.collapsed.has(n.pos);
+
+    if (!isCol) {
+      n.parents.forEach(pid => {
+        const pn = byPos.get(pid);
+        if (!pn) return;
+        const px = pn.x + CW / 2;
+        const pyBot = pn.y + CH;
+        const pb = branchInfo(pid);
+        const dash = pn.p.nivel === 'pista' ? 'stroke-dasharray="5 4"' : '';
+        edges += `<path d="M${cx},${yTop} L${cx},${midY} L${px},${midY} L${px},${pyBot}" fill="none" stroke="${pb.stroke}" stroke-width="${pn.p.nivel === 'pista' ? 1.5 : 2.1}" opacity=".8" ${dash}/>`;
+      });
+    } else {
+      edges += `<line x1="${cx}" y1="${yTop}" x2="${cx}" y2="${midY + 8}" stroke="#475569" stroke-width="1.6"/>`;
+    }
+
+    const arrow = isCol
+      ? `M${cx - 4},${midY + 2} L${cx},${midY - 3} L${cx + 4},${midY + 2}`
+      : `M${cx - 4},${midY - 2} L${cx},${midY + 3} L${cx + 4},${midY - 2}`;
+    edges += `<g class="utree-toggle" data-utog-col="${n.pos}" role="button" tabindex="0" aria-label="${isCol ? 'Abrir pais' : 'Fechar pais'} de ${esc(shortName(n.p, utree.hideVivos))}">
+      <circle cx="${cx}" cy="${midY}" r="10"/>
+      <path d="${arrow}" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>`;
+  });
+
+  /* Cartões de pessoa + irmãos tracejados à direita da pessoa */
+  let cards = '';
+  const clip = (s, max) => s.length > max ? s.slice(0, max - 1) + '…' : s;
+  nodes.forEach(n => {
+    const { p, x, y } = n;
+    const br = branchInfo(p.pos);
+    const oculto = utree.hideVivos && p.vivo;
+    const nm = shortName(p, utree.hideVivos);
+    const nv = p.vivo ? 'vivo' : (p.nivel || 'pista');
+    const isDarkFill = (nv === 'provado' || nv === 'certo' || p.pos === 1) && !oculto && !p.vivo;
+    const fill = p.pos === 1 ? '#0f1b2a'
+      : (p.vivo ? '#edf1f6'
+      : (nv === 'provado' || nv === 'certo' ? br.fill
+      : (nv === 'provavel' ? br.soft
+      : (nv === 'pista' ? `url(#hatch-${br.key})` : '#ffffff'))));
+    const txtColor = (isDarkFill || p.pos === 1) ? '#ffffff' : '#0f1b2a';
+    const subColor = (isDarkFill || p.pos === 1) ? 'rgba(255,255,255,.84)' : '#526277';
+    const dash = nv === 'pista' ? 'stroke-dasharray="5 3"' : '';
+    const stroke = p.vivo ? '#94a3b8' : br.stroke;
+    const gl = (NIVEL_INFO[nv] || NIVEL_INFO.pista).g;
+    const sub = (oculto || p.vivo) ? '◇ vivo(a)' : [gl + ' ' + (NIVEL_INFO[nv]?.t || nv), p.anos || ''].filter(Boolean).join(' · ');
+
+    cards += `<g class="utree-node" data-open-person="${p.pos}" role="button" tabindex="0" aria-label="${esc(nm)} — ${esc(sub)}">
+      <rect class="box" x="${x}" y="${y}" width="${CW}" height="${CH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${nv === 'certo' ? 2.4 : 1.5}" ${dash}/>
+      <text x="${x + 10}" y="${y + 22}" style="font:700 12px ui-sans-serif,-apple-system,sans-serif;fill:${txtColor}">${esc(clip(nm, 25))}</text>
+      <text x="${x + 10}" y="${y + 40}" style="font:500 10.5px ui-sans-serif,-apple-system,sans-serif;fill:${subColor}">${esc(clip(sub, 28))}</text>
+    </g>`;
+
+    const irms = visIrms(p);
+    if (irms.length) {
+      const stackH = irms.length * (IRMH + IRMGAP) - IRMGAP;
+      const topIY = y + (CH - stackH) / 2;
+      const ix = x + CW + 10;
+      const midPY = y + CH / 2;
+      cards += `<line x1="${x + CW}" y1="${midPY}" x2="${ix - 4}" y2="${midPY}" stroke="${br.stroke}" stroke-width="1.1" stroke-dasharray="3 3" opacity=".65"/>`;
+      irms.forEach((im, idx) => {
+        const iy = topIY + idx * (IRMH + IRMGAP);
+        cards += `<line x1="${ix - 4}" y1="${midPY}" x2="${ix - 4}" y2="${iy + IRMH / 2}" stroke="${br.stroke}" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+          <line x1="${ix - 4}" y1="${iy + IRMH / 2}" x2="${ix}" y2="${iy + IRMH / 2}" stroke="${br.stroke}" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+          <g class="utree-node" data-open-person="${p.pos}" role="button" tabindex="0" aria-label="Irmão(ã): ${esc(im.nome)}">
+            <rect class="box" x="${ix}" y="${iy}" width="${IRMW}" height="${IRMH}" rx="5" fill="#ffffff" stroke="${br.stroke}" stroke-width="1.15" stroke-dasharray="4 3"/>
+            <text x="${ix + 7}" y="${iy + 17}" style="font:600 11px ui-sans-serif,-apple-system,sans-serif;fill:#0f1b2a">${esc(clip(im.nome, 20))}</text>
+          </g>`;
+      });
+    }
+  });
+
+  const sw = Math.round(W * utree.zoom), sh = Math.round(H * utree.zoom);
+  return `<svg class="utree-svg" data-nat-w="${W}" data-nat-h="${H}" viewBox="0 0 ${W} ${H}" style="width:${sw}px;height:${sh}px;display:block;margin:0 auto" role="img" aria-label="Árvore genealógica vertical com Alexandre embaixo e antepassados subindo">
+    ${defs}${hdr}${edges}${cards}
+  </svg>`;
+}
+
+function renderUnifiedFoco() {
+  let pos = utree.focoPos;
+  if (!APES.has(pos)) pos = 4;
+  const p = APES.get(pos);
+  const br = branchInfo(pos);
+  const oculto = utree.hideVivos && p.vivo;
+  const nm = shortName(p, utree.hideVivos);
+  const pai = APES.get(pos * 2);
+  const mae = APES.get(pos * 2 + 1);
+  const filho = pos > 1 ? APES.get(Math.floor(pos / 2)) : null;
+  const irms = (p.irmaos || []).filter(i => (!utree.hideVivos || !i.vivo) && (utree.showPistas || i.nivel !== 'pista'));
+
+  const pBtn = (lbl, obj) => {
+    if (!obj || (!utree.showPistas && obj.nivel === 'pista')) {
+      return `<div class="tf-pbtn empty"><span>${lbl}</span><b>Ainda sem registro</b></div>`;
+    }
+    return `<button type="button" class="tf-pbtn" data-ufoco-pos="${obj.pos}">
+      <span>↑ Subir para ${lbl}</span>
+      <b>${esc(shortName(obj, utree.hideVivos))}</b>
+      <span style="margin-top:2px">${badgeNivel(obj.vivo ? 'vivo' : (obj.nivel || 'pista'))}</span>
+    </button>`;
+  };
+  const pills = [...APES.keys()].sort((a, b) => a - b)
+    .filter(k => utree.showPistas || APES.get(k).nivel !== 'pista')
+    .map(k => {
+      const x = APES.get(k);
+      const lbl = (utree.hideVivos && x.vivo) ? '#' + k : x.nome.split(' ')[0];
+      return `<button type="button" class="ftab" aria-pressed="${k === pos}" data-ufoco-pos="${k}">${esc(lbl)} <span class="cnt">#${k}</span></button>`;
+    }).join('');
+
+  return `<div class="utree-foco-pad"><div class="tfocus">
+    <div class="tf-crumbs" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px">${pills}</div>
+    <div class="tf-card ${br.lado === 'carvalho' ? 'carv' : ''}">
+      <div class="row" style="justify-content:space-between">
+        <div class="row">${badgeNivel(p.vivo ? 'vivo' : (p.nivel || 'pista'))}<span class="badge b-aberta">${esc(br.nome)}</span></div>
+        <span class="per-yrs">${esc(!oculto ? (p.anos || (p.vivo ? 'vivo(a)' : '')) : '')}</span>
+      </div>
+      <h3>${esc(nm)}</h3>
+      <p>${esc(!oculto ? (passoResumo(p.passo) || (Array.isArray(p.historia) ? p.historia[0] : p.historia) || 'Toque abaixo para subir aos pais ou ver irmãos.') : 'Nome e detalhes ocultados pelo botão Esconder vivos.')}</p>
+      <div class="row" style="margin-top:12px">
+        ${filho ? `<button type="button" class="btn btn-sm" data-ufoco-pos="${filho.pos}">↓ Descer para ${esc(shortName(filho, utree.hideVivos).split(' ')[0])}</button>` : ''}
+        <button type="button" class="btn btn-sm" data-open-person="${pos}">Ver ficha completa</button>
+      </div>
+    </div>
+    <div class="tf-parents">${pBtn('o pai', pai)}${pBtn('a mãe', mae)}</div>
+    ${irms.length ? `<div style="font-size:13px;font-weight:700;color:var(--ink-3)">Irmãos / parentes de lado (${irms.length})</div>` +
+      irms.map(i => `<div class="pd-sib"><b>${esc(i.nome)}</b><small>${esc([i.anos, i.nivel].filter(Boolean).join(' · '))}${i.nota ? ' — ' + esc(i.nota) : ''}</small></div>`).join('') : ''}
+  </div></div>`;
+}
+
+function renderUnifiedTreeHero() {
+  const inner = utree.mode === 'leque'
+    ? `<div class="utree-iframe-wrap"><iframe src="arvore-completa.html?embed=1" title="Leque, Datas e Mapa completo da família"></iframe></div>`
+    : utree.mode === 'foco'
+      ? renderUnifiedFoco()
+      : `<div class="utree-viewport">
+          <div class="utree-stage-wrap" id="utreeStage">${renderUnifiedTreeSVG()}</div>
+          <div class="utree-zoom" role="group" aria-label="Zoom da árvore">
+            <button type="button" data-uz="-1" aria-label="Diminuir zoom">−</button>
+            <span id="uzLbl">${Math.round(utree.zoom * 100)}%</span>
+            <button type="button" data-uz="1" aria-label="Aumentar zoom">+</button>
+            <button type="button" data-uz="fit" aria-label="Ajustar árvore">Ajustar</button>
+          </div>
+        </div>
+        <div class="utree-leg">
+          <span class="lg-item"><i class="lg-dot" style="background:#1d4ed8"></i>Pinto de Melo</span>
+          <span class="lg-item"><i class="lg-dot" style="background:#3b5998"></i>Pereira dos Santos</span>
+          <span class="lg-item"><i class="lg-dot" style="background:#0f766e"></i>Paiva de Carvalho</span>
+          <span class="lg-item"><i class="lg-dot" style="background:#1e5f74"></i>Alves dos Santos</span>
+          <span class="lg-item"><i class="lg-dot" style="border:1.5px dashed #475569;background:#fff"></i>Tracejado = irmão(ã)</span>
+          <span class="lg-item"><i class="lg-dot" style="border:1.5px dashed #475569;background:repeating-linear-gradient(45deg,#fff 0 3px,#dce5f2 3px 6px)"></i>Listrado = pista</span>
+          <span class="lg-item" style="margin-left:auto">Clique em qualquer pessoa ou no <b>⌄</b></span>
+        </div>`;
+
+  return `<section class="utree-card" aria-label="Árvore genealógica">
+    <div class="utree-head">
+      <div class="utree-title">
+        <h1>${esc(A.familia?.titulo || 'Família Carvalho de Melo')}</h1>
+        <p>${A.pessoas.length} pessoas mapeadas · lados Melo e Carvalho juntos. Role para baixo para ver pistas e progresso.</p>
+      </div>
+      <div class="utree-modes" role="group" aria-label="Modo de visualização da árvore">
+        <button type="button" data-umode="arvore" aria-pressed="${utree.mode === 'arvore'}">Árvore</button>
+        <button type="button" data-umode="foco" aria-pressed="${utree.mode === 'foco'}">Fichas</button>
+        <button type="button" data-umode="leque" aria-pressed="${utree.mode === 'leque'}">Leque &amp; Datas</button>
+      </div>
+    </div>
+    ${utree.mode === 'leque' ? '' : `<div class="utree-bar">
+      <div class="utree-toggles">
+        <button type="button" class="utog" data-utog="irm" aria-pressed="${utree.showIrm}">Irmãos</button>
+        <button type="button" class="utog" data-utog="pistas" aria-pressed="${utree.showPistas}">Pistas</button>
+        <button type="button" class="utog" data-utog="vivos" aria-pressed="${utree.hideVivos}">Esconder vivos</button>
+        ${utree.mode === 'arvore' ? `<button type="button" class="utog" data-uexpand="all">Abrir tudo</button><button type="button" class="utog" data-uexpand="min">Compactar</button>` : ''}
+      </div>
+      <div class="utree-search">
+        <input id="uSearch" type="text" placeholder="Buscar na árvore…" aria-label="Buscar pessoa na árvore" value="${esc(utree.query)}">
+        <div class="utree-sres" id="uSres" hidden></div>
+      </div>
+    </div>`}
+    ${inner}
+  </section>`;
+}
+
+/* Toast */
+let toastT = 0;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('on'), 2600);
+}
+
+/* Status de uma pista */
+const statusLead = l => {
+  if (estado.feito[l.id]) return 'resolvida';
+  if ((estado.dono[l.id] || '').trim()) return 'pega';
+  return 'aberta';
+};
+const allLeads = () => [
+  ...D.leads.melo.map(l => ({ ...l, lado: 'melo' })),
+  ...D.leads.carvalho.map(l => ({ ...l, lado: 'carvalho' }))
+];
+const allDocsSorted = () => D.documentos.map((d, i) => ({ ...d, _i: i }));
+
+/* Sheet "Mais" no celular */
+const moreSheet = document.getElementById('moreSheet');
+document.getElementById('bMore').addEventListener('click', () => {
+  const h = location.hash || '#/';
+  const itens = [
+    ['#/mapa', 'Mapa dos lugares'],
+    ['#/linha', 'Linha do tempo (1761–2020)'],
+    ['#/metodo', 'Método e arquivos'],
+    ['#/agente', 'Passagem de bastão (agentes)']
+  ];
+  document.getElementById('moreList').innerHTML =
+    itens.map(([href, lbl]) => `<a class="sheet-item ${h === href ? 'on' : ''}" href="${href}" data-close-sheet>${lbl}</a>`).join('') +
+    `<div class="sheet-sep"></div>
+     <button type="button" class="sheet-item" data-act="open-leque">Abrir Leque, Datas e Histórias</button>
+     <button type="button" class="sheet-item" data-act="export">Exportar progresso (JSON)</button>
+     <button type="button" class="sheet-item" data-act="import">Importar de alguém (JSON)</button>`;
+  moreSheet.showModal();
+});
+moreSheet.addEventListener('click', e => {
+  if (e.target === moreSheet || e.target.closest('[data-close-sheet]')) moreSheet.close();
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'open-leque') { moreSheet.close(); utree.mode = 'leque'; location.hash = '#/'; render(); }
+  if (act === 'export') { moreSheet.close(); exportar(); }
+  if (act === 'import') { moreSheet.close(); document.getElementById('impFile').click(); }
+});
+
+/* Exportar / importar */
+function exportar() {
+  const b = new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'arquivo-vivo-progresso.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Progresso exportado em arquivo-vivo-progresso.json');
+}
+document.getElementById('impFile').addEventListener('change', function() {
+  const f = this.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const v = JSON.parse(r.result);
+      if (typeof v !== 'object' || !v) throw new Error();
+      if (v.eu && !estado.eu) estado.eu = String(v.eu);
+      estado.dono = { ...estado.dono, ...(v.dono || {}) };
+      estado.feito = { ...estado.feito, ...(v.feito || {}) };
+      for (const k in (v.notas || {})) {
+        const cur = (estado.notas[k] || '').trim();
+        const inc = String(v.notas[k] || '').trim();
+        if (!inc || cur === inc || cur.includes(inc)) continue;
+        estado.notas[k] = cur ? `${cur}\n———\n${inc}` : inc;
+      }
+      salva(); render();
+      toast('Anotações importadas e somadas com sucesso.');
+    } catch { toast('Arquivo JSON não reconhecido.'); }
+    this.value = '';
+  };
+  r.readAsText(f);
+});
+
+/* ---------- Início ---------- */
+function viewInicio() {
+  const todosP = [...D.pessoas.melo, ...D.pessoas.carvalho];
+  const uniq = [...new Map(todosP.filter(p => p.nivel !== 'vivo').map(p => [p.pos, p])).values()];
+  const cnt = nv => uniq.filter(p => p.nivel === nv).length;
+  const nProv = cnt('provado'), nCerto = cnt('certo'), nProb = cnt('provavel'), nPista = cnt('pista');
+  const totP = uniq.length || 1;
+
+  const ls = allLeads();
+  const nRes = ls.filter(l => statusLead(l) === 'resolvida').length;
+  const nPeg = ls.filter(l => statusLead(l) === 'pega').length;
+  const nAb = ls.filter(l => statusLead(l) === 'aberta').length;
+
+  const prox = ls
+    .filter(l => !estado.feito[l.id])
+    .sort((a, b) => (statusLead(a) === 'aberta' ? 0 : 1) - (statusLead(b) === 'aberta' ? 0 : 1) || b.peso - a.peso)[0];
+
+  const resumoLado = l => {
+    const ps = D.pessoas[l].filter(p => p.nivel !== 'vivo');
+    const prov = ps.filter(p => p.nivel === 'provado' || p.nivel === 'certo').length;
+    const ab = D.leads[l].filter(x => !estado.feito[x.id]).length;
+    const dc = D.documentos.filter(d => d.lado === l).length;
+    return { prov, ab, dc };
+  };
+  const rm = resumoLado('melo'), rc = resumoLado('carvalho');
+  const e = D.esforco;
+
+  const proxHtml = prox ? `
+    <section class="next-lead" aria-label="Próxima pista prioritária">
+      <div>
+        <div class="nl-meta">
+          <span class="badge b-pega"><span class="glyph" aria-hidden="true">▸</span>Próxima pista</span>
+          ${badgeLado(prox.lado)}
+          ${prioHtml(prox.peso)}
+        </div>
+        <h2>${esc(prox.titulo)}</h2>
+        <p>${esc(prox.porque)}</p>
+        <div class="nl-where"><b>Onde:</b> ${esc(prox.onde)} · <b>Situação:</b> ${esc(prox.estado)}</div>
+      </div>
+      <div class="nl-actions">
+        <a class="btn ${prox.lado === 'melo' ? 'btn-melo' : 'btn-carv'}" href="#/${prox.lado}">Ir para lado ${prox.lado === 'melo' ? 'Melo' : 'Carvalho'} →</a>
+        ${statusLead(prox) === 'aberta'
+          ? `<button type="button" class="btn" data-quick-claim="${esc(prox.id)}" data-lado="${prox.lado}">Pegar esta pista</button>`
+          : `<span class="badge b-pega" style="justify-content:center;padding:8px 10px">Com ${esc(estado.dono[prox.id])}</span>`}
+      </div>
+    </section>` : '';
+
+  return `
+  ${renderUnifiedTreeHero()}
+
+  <div class="home-divider">
+    <h2>Resumo da pesquisa</h2>
+    <span class="sec-meta" style="font-size:13.5px;color:var(--ink-3)">O que já está provado e o que falta fechar</span>
+  </div>
+
+  <section class="progress-strip" aria-label="Resumo das provas">
+    <div class="progress-top">
+      <div class="progress-nums">
+        <div class="pnum ok"><strong>${nProv + nCerto}</strong><span>com prova/certeza</span></div>
+        <div class="pnum mid"><strong>${nProb + nPista}</strong><span>em dúvida</span></div>
+        <div class="pnum open"><strong>${nRes}/${ls.length}</strong><span>pistas resolvidas</span></div>
+      </div>
+      <span class="badge b-aberta">${nAb} aberta${nAb === 1 ? '' : 's'} · ${nPeg} em andamento</span>
+    </div>
+    <div class="segbar" role="img" aria-label="${nProv} provados, ${nCerto} certos, ${nProb} prováveis e ${nPista} pistas">
+      <i class="seg-prov" style="width:${(nProv/totP*100).toFixed(1)}%"></i>
+      <i class="seg-certo" style="width:${(nCerto/totP*100).toFixed(1)}%"></i>
+      <i class="seg-duv" style="width:${(nProb/totP*100).toFixed(1)}%"></i>
+      <i class="seg-pista" style="width:${(nPista/totP*100).toFixed(1)}%"></i>
+    </div>
+    <div class="seg-leg">
+      <span><i class="sq seg-prov"></i><b>${nProv}</b> provado(s)</span>
+      <span><i class="sq seg-certo"></i><b>${nCerto}</b> certo(s)</span>
+      <span><i class="sq seg-duv"></i><b>${nProb}</b> provável(eis)</span>
+      <span><i class="sq seg-pista"></i><b>${nPista}</b> pista(s)</span>
+    </div>
+  </section>
+
+  ${proxHtml}
+
+  <div class="grid g2">
+    <a class="door m" href="#/melo">
+      <div class="door-head"><h3>Lado Melo</h3><span class="door-count">${rm.ab} aberta${rm.ab === 1 ? '' : 's'}</span></div>
+      <p>Sítio Muricituba, Inhuçu e São Benedito (Serra da Ibiapaba), descendo para Regeneração e Teresina.</p>
+      <div class="door-stats">
+        <span><b>${rm.prov}</b> com prova</span>
+        <span><b>${rm.dc}</b> documentos</span>
+      </div>
+      <span class="door-go">Abrir lado Melo →</span>
+    </a>
+    <a class="door c" href="#/carvalho">
+      <div class="door-head"><h3>Lado Carvalho</h3><span class="door-count">${rc.ab} aberta${rc.ab === 1 ? '' : 's'}</span></div>
+      <p>Crateús, Tauá e Tamboril, descendo para o povoado Boquinha, em Teresina.</p>
+      <div class="door-stats">
+        <span><b>${rc.prov}</b> com prova</span>
+        <span><b>${rc.dc}</b> documentos</span>
+      </div>
+      <span class="door-go">Abrir lado Carvalho →</span>
+    </a>
+  </div>
+
+  <div class="sec-head">
+    <h2>Perguntas que movem a pesquisa</h2>
+    <span class="sec-meta">${D.perguntas.length} em aberto</span>
+  </div>
+  <ol class="q-list">
+    ${D.perguntas.map((q, i) => `<li><span class="q-num">${i + 1}</span><span>${esc(q)}</span></li>`).join('')}
+  </ol>
+
+  <div class="sec-head">
+    <h2>O que já foi varrido</h2>
+    <span class="sec-meta">Atualizado em ${esc(D.atualizado)}</span>
+  </div>
+  <div class="effort-bar">
+    <div><strong>${e.paginas.toLocaleString('pt-BR')}</strong> páginas</div>
+    <div><strong>${e.buscas}</strong> buscas de índice</div>
+    <div><strong>${D.documentos.length}</strong> documentos</div>
+    <div><strong>${e.cartas}</strong> pedidos enviados</div>
+    <div><strong>${e.derrubadas}</strong> hipóteses derrubadas</div>
+  </div>
+  <p class="effort-note">${esc(e.texto)}</p>
+
+  <div class="sec-head">
+    <h2>Dividir o trabalho</h2>
+  </div>
+  <div class="share-box">
+    <p>Pegue uma pista em <b>Melo</b> ou <b>Carvalho</b>, anote o que encontrar e mande o arquivo JSON pelo WhatsApp. Quem juntar usa <b>Importar</b> — as anotações se somam sem apagar nada.</p>
+    <div class="row">
+      <button type="button" class="btn btn-pri" data-act="export">Exportar progresso</button>
+      <button type="button" class="btn" data-act="import">Importar arquivo</button>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Caminhos já fechados</h2>
+    <span class="sec-meta">Não precisa refazer</span>
+  </div>
+  <details class="fold">
+    <summary>Ver ${D.derrubados.length} hipóteses descartadas com documento</summary>
+    <div class="fold-body">
+      <div class="grid g2">
+        ${D.derrubados.map(d => `<div class="panel-muted"><h3 style="font-size:15.5px;margin-bottom:4px">${esc(d.nome)}</h3><p style="font-size:14px;color:var(--ink-2)">${esc(d.porque)}</p></div>`).join('')}
+      </div>
+    </div>
+  </details>`;
+}
+
+/* ---------- Árvore de cada lado (Grade desktop + Foco mobile) ---------- */
+function renderTreeGrade(l) {
+  const ps = D.pessoas[l];
+  const g = p => Math.floor(Math.log2(p.pos));
+  const rot = ['eu', 'pais', 'avós', 'bisavós', 'trisavós', 'tetravós', 'pentavós'];
+  const gs = [...new Set(ps.map(g))].sort((a, b) => a - b);
+  const cols = gs.map(gi => {
+    const arr = ps.filter(p => g(p) === gi).sort((a, b) => a.pos - b.pos);
+    return `<div class="tcol"><div class="ch">${rot[gi] || ('geração ' + gi)}</div>` +
+      arr.map(p => {
+        const info = NIVEL_INFO[p.nivel] || NIVEL_INFO.pista;
+        return `<button type="button" class="tnode nv-${esc(p.nivel)}" id="n${l}${p.pos}" data-focus-pos="${p.pos}" data-lado="${l}" title="${esc(p.nota || p.nome)}">
+          <div class="tnode-top"><span>#${p.pos}</span><span aria-hidden="true">${info.g} ${info.t}</span></div>
+          <b>${esc(p.nome)}</b><small>${esc(p.anos)}</small></button>`;
+      }).join('') + `</div>`;
+  }).join('');
+  return `<div class="panel" style="padding:12px">
+    <div class="tree-scroll" id="tree-${l}">
+      <div class="tcols"><svg class="wires" id="wires-${l}" aria-hidden="true"></svg>${cols}</div>
+    </div>
+    <div class="legend">
+      ${['provado','certo','provavel','pista','vivo'].map(k => badgeNivel(k)).join('')}
+      <span style="margin-left:auto">Toque em uma pessoa para focar</span>
+    </div>
+  </div>`;
+}
+
+function renderTreeFoco(l) {
+  const ps = D.pessoas[l];
+  const byPos = new Map(ps.map(p => [p.pos, p]));
+  let curPos = treeFocus[l];
+  if (!byPos.has(curPos)) curPos = ps[0]?.pos;
+  const p = byPos.get(curPos);
+  if (!p) return '';
+  const pai = byPos.get(p.pos * 2);
+  const mae = byPos.get(p.pos * 2 + 1);
+  const filho = byPos.get(Math.floor(p.pos / 2));
+
+  const parentBtn = (rel, target) => target
+    ? `<button type="button" class="tf-pbtn" data-focus-pos="${target.pos}" data-lado="${l}">
+         <span>↑ Subir para ${rel}</span>
+         <b>${esc(target.nome)}</b>
+         <span style="margin-top:2px">${badgeNivel(target.nivel)}</span>
+       </button>`
+    : `<div class="tf-pbtn empty"><span>${rel}</span><b>Ainda não identificado</b></div>`;
+
+  const pills = ps.slice().sort((a, b) => a.pos - b.pos).map(x =>
+    `<button type="button" class="ftab" aria-pressed="${x.pos === p.pos}" data-focus-pos="${x.pos}" data-lado="${l}">${esc(x.nome.split(' ')[0])} <span class="cnt">#${x.pos}</span></button>`
+  ).join('');
+
+  return `<div class="tfocus">
+    <div class="tf-crumbs">${pills}</div>
+    <div class="tf-card ${l === 'carvalho' ? 'carv' : ''}">
+      <div class="row" style="justify-content:space-between">
+        <div class="row">${badgeNivel(p.nivel)}<span class="mono">#${p.pos} · ${esc(p.ger)}</span></div>
+        <span class="per-yrs">${esc(p.anos)}</span>
+      </div>
+      <h3>${esc(p.nome)}</h3>
+      <p>${esc(p.nota || 'Sem nota adicional registrada.')}</p>
+      ${filho ? `<div style="margin-top:12px"><button type="button" class="btn btn-sm" data-focus-pos="${filho.pos}" data-lado="${l}">↓ Voltar para ${esc(filho.nome)}</button></div>` : ''}
+    </div>
+    <div class="tf-parents">
+      ${parentBtn('o pai', pai)}
+      ${parentBtn('a mãe', mae)}
+    </div>
+  </div>`;
+}
+
+function desenhaFios(l) {
+  const svg = document.getElementById('wires-' + l);
+  if (!svg) return;
+  const base = svg.parentElement.getBoundingClientRect();
+  if (!base.width || !base.height) return;
+  svg.setAttribute('width', base.width);
+  svg.setAttribute('height', base.height);
+  svg.style.width = base.width + 'px';
+  svg.style.height = base.height + 'px';
+  let d = '';
+  D.pessoas[l].forEach(p => {
+    const a = document.getElementById('n' + l + p.pos);
+    if (!a) return;
+    [p.pos * 2, p.pos * 2 + 1].forEach(pp => {
+      const b = document.getElementById('n' + l + pp);
+      if (!b) return;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      const x1 = ra.right - base.left, y1 = ra.top - base.top + ra.height / 2;
+      const x2 = rb.left - base.left, y2 = rb.top - base.top + rb.height / 2;
+      const mx = (x1 + x2) / 2;
+      d += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="#94a3b8" stroke-width="1.6"/>`;
+    });
+  });
+  svg.innerHTML = d;
+}
+
+/* ---------- Cartões de Pista (Leads) ---------- */
+function renderLeadsBlock(l) {
+  const all = D.leads[l];
+  const counts = {
+    todas: all.length,
+    aberta: all.filter(x => statusLead(x) === 'aberta').length,
+    pega: all.filter(x => statusLead(x) === 'pega').length,
+    resolvida: all.filter(x => statusLead(x) === 'resolvida').length
+  };
+  const f = leadFiltro[l];
+  const list = all
+    .filter(x => f === 'todas' || statusLead(x) === f)
+    .sort((a, b) => {
+      const ord = { aberta: 0, pega: 1, resolvida: 2 };
+      return ord[statusLead(a)] - ord[statusLead(b)] || b.peso - a.peso;
+    });
+
+  const tabs = [
+    ['todas', 'Todas'],
+    ['aberta', 'Abertas'],
+    ['pega', 'Em andamento'],
+    ['resolvida', 'Resolvidas']
+  ].map(([k, lbl]) =>
+    `<button type="button" class="ftab" data-lfilt="${k}" data-lado="${l}" aria-pressed="${f === k}">${lbl} <span class="cnt">${counts[k]}</span></button>`
+  ).join('');
+
+  const cards = list.length ? list.map(x => {
+    const st = statusLead(x);
+    const dono = (estado.dono[x.id] || '').trim();
+    const stBadge = st === 'resolvida'
+      ? `<span class="badge b-resolvida"><span class="glyph" aria-hidden="true">●</span>Resolvida</span>`
+      : st === 'pega'
+        ? `<span class="badge b-pega"><span class="glyph" aria-hidden="true">◐</span>Com ${esc(dono)}</span>`
+        : `<span class="badge b-aberta"><span class="glyph" aria-hidden="true">○</span>Aberta</span>`;
+    return `<article class="lead-card st-${st}" id="lc-${esc(x.id)}">
+      <div class="lead-top">
+        <div class="lead-badges">${stBadge}${prioHtml(x.peso)}</div>
+        <span style="font-size:12.5px;color:var(--ink-3)">${esc(x.estado)}</span>
+      </div>
+      <h3>${esc(x.titulo)}</h3>
+      <p class="lead-why">${esc(x.porque)}</p>
+      <div class="lead-where"><span><b>Onde:</b> ${esc(x.onde)}</span></div>
+      <div class="lead-actions">
+        ${st === 'aberta' ? `
+          <button type="button" class="btn btn-acc btn-sm" data-claim-btn="${esc(x.id)}" data-lado="${l}">Pegar pista</button>
+          <button type="button" class="btn btn-sm" data-toggle-done="${esc(x.id)}" data-lado="${l}">Marcar resolvida</button>
+        ` : st === 'pega' ? `
+          <button type="button" class="btn btn-ok btn-sm" data-toggle-done="${esc(x.id)}" data-lado="${l}">Marcar resolvida</button>
+          <button type="button" class="btn btn-sm" data-release="${esc(x.id)}" data-lado="${l}">Liberar pista</button>
+        ` : `
+          <button type="button" class="btn btn-sm" data-toggle-done="${esc(x.id)}" data-lado="${l}">Reabrir pista</button>
+          ${dono ? `<span style="font-size:13px;color:var(--ink-3)">Feita por ${esc(dono)}</span>` : ''}
+        `}
+      </div>
+      <div class="lead-claim-inline" id="claim-box-${esc(x.id)}" hidden>
+        <input type="text" placeholder="Seu nome (ex.: Maria, Pedro…)" aria-label="Seu nome para assumir a pista" data-claim-input="${esc(x.id)}">
+        <button type="button" class="btn btn-acc btn-sm" data-claim-save="${esc(x.id)}" data-lado="${l}">Confirmar</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-claim-cancel="${esc(x.id)}">Cancelar</button>
+      </div>
+      <div class="lead-notes">
+        <label for="nt-${esc(x.id)}"><span>Anotações / resposta do cartório</span><span class="save-ind" id="sv-${esc(x.id)}">Salvo neste navegador</span></label>
+        <textarea id="nt-${esc(x.id)}" data-note-id="${esc(x.id)}" placeholder="Cole aqui a resposta do cartório, data, número do livro ou o que achou…">${esc(estado.notas[x.id] || '')}</textarea>
+      </div>
+    </article>`;
+  }).join('') : `<div class="lead-empty">Nenhuma pista nesta categoria.</div>`;
+
+  return `<div class="leads-toolbar">
+    <div class="filter-tabs" role="group" aria-label="Filtrar pistas">${tabs}</div>
+    <div class="me-box">
+      <label for="meName">Seu nome:</label>
+      <input id="meName" type="text" placeholder="Para pegar com 1 clique" value="${esc(estado.eu)}">
+    </div>
+  </div><div id="leadsList-${l}">${cards}</div>`;
+}
+
+/* ---------- Cartão de Documento ---------- */
+function renderDocCard(d) {
+  const alt = `${d.titulo} (${d.ano}) — ${d.onde}, lido na ${d.lido}`;
+  const media = d.foto
+    ? `<button type="button" class="doc-media" data-open-doc="${d._i}" aria-label="Ampliar documento: ${esc(alt)}">
+         <img src="${esc(d.foto)}" alt="${esc(alt)}" loading="lazy" decoding="async">
+         <span class="doc-zoom-hint" aria-hidden="true">Ampliar</span>
+       </button>`
+    : `<div class="doc-media noimg" aria-label="Documento sem imagem guardada">Lido sem imagem guardada</div>`;
+  return `<article class="doc-card">
+    ${media}
+    <div class="doc-body">
+      <div class="doc-meta-top">
+        <span class="doc-yr">${d.ano}</span>
+        <div class="row" style="gap:5px">
+          ${badgeLado(d.lado)}
+          <span class="badge b-aberta">${esc(d.lido)}</span>
+        </div>
+      </div>
+      <h3>${esc(d.titulo)}</h3>
+      <div class="doc-onde">${esc(d.onde)}</div>
+      <p class="doc-chave">${esc(d.chave)}</p>
+      <div class="doc-foot">
+        ${d.foto ? `<button type="button" class="btn btn-sm" data-open-doc="${d._i}">Ver e ampliar</button>` : `<button type="button" class="btn btn-sm" data-open-doc="${d._i}">Ler detalhes</button>`}
+      </div>
+    </div>
+  </article>`;
+}
+
+function wireDocImages() {
+  document.querySelectorAll('.doc-media img').forEach(img => {
+    const box = img.parentElement;
+    const ok = () => box.classList.add('loaded');
+    const bad = () => {
+      box.classList.add('err');
+      img.remove();
+      const sp = document.createElement('span');
+      sp.style.cssText = 'font-size:13px;color:var(--ink-3);text-align:center;padding:14px';
+      sp.textContent = 'Não foi possível carregar a imagem.';
+      box.appendChild(sp);
+    };
+    if (img.complete) img.naturalWidth ? ok() : bad();
+    else {
+      img.addEventListener('load', ok, { once: true });
+      img.addEventListener('error', bad, { once: true });
+    }
+  });
+}
+
+/* ---------- Mapa (SVG interativo offline + Leaflet opcional) ---------- */
+function mapaSVG(filtro) {
+  const L = D.lugares, W = 880, H = 540;
+  const lons = L.map(p => p.lon), lats = L.map(p => p.lat);
+  const x0 = Math.min(...lons) - .85, x1 = Math.max(...lons) + .95;
+  const y0 = Math.min(...lats) - .85, y1 = Math.max(...lats) + .55;
+  const X = l => (l - x0) / (x1 - x0) * W;
+  const Y = l => (y1 - l) / (y1 - y0) * H;
+  const by = Object.fromEntries(L.map(p => [p.id, p]));
+
+  const gr = [];
+  for (let g = Math.ceil(x0); g <= Math.floor(x1); g++) {
+    gr.push(`<line x1="${X(g)}" y1="0" x2="${X(g)}" y2="${H}" stroke="#dbe4ee" stroke-width="1"/>
+             <text x="${X(g)+5}" y="${H-8}" style="font:11px ui-monospace,monospace;fill:#64748b">${g}°</text>`);
+  }
+  for (let g = Math.ceil(y0); g <= Math.floor(y1); g++) {
+    gr.push(`<line x1="0" y1="${Y(g)}" x2="${W}" y2="${Y(g)}" stroke="#dbe4ee" stroke-width="1"/>
+             <text x="8" y="${Y(g)-6}" style="font:11px ui-monospace,monospace;fill:#64748b">${g}°</text>`);
+  }
+
+  const rs = D.rotas.filter(r => !filtro || filtro === 'todos' || r.lado === filtro);
+  const paths = rs.map(r => {
+    const a = by[r.de], b = by[r.para]; if (!a || !b) return '';
+    const mx = (X(a.lon) + X(b.lon)) / 2, my = (Y(a.lat) + Y(b.lat)) / 2 - 42;
+    const c = r.lado === 'melo' ? '#1d4ed8' : '#0f766e';
+    return `<path d="M${X(a.lon)},${Y(a.lat)} Q${mx},${my} ${X(b.lon)},${Y(b.lat)}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="7 7" opacity=".88"/>`;
+  }).join('');
+
+  /* Deslocamentos calibrados para evitar sobreposição em Ibiapaba */
+  const off = {
+    'sao-benedito': [14, -22, 'start'],
+    'muricituba':   [-14, -2, 'end'],
+    'inhucu':       [14, 6, 'start'],
+    'carnaubal':    [14, 24, 'start'],
+    'vicosa':       [12, 4, 'start'],
+    'ipueiras':     [12, 4, 'start'],
+    'tamboril':     [12, 4, 'start'],
+    'crateus':      [-12, 4, 'end'],
+    'taua':         [12, 4, 'start'],
+    'valenca':      [12, -10, 'start'],
+    'barra':        [12, 18, 'start'],
+    'regeneracao':  [-12, 4, 'end'],
+    'teresina':     [12, 4, 'start']
+  };
+  const pts = L.map(p => {
+    const [dx, dy, anc] = off[p.id] || [12, 4, 'start'];
+    const c = p.uf === 'CE' ? '#1d4ed8' : '#0f766e';
+    const isSel = selectedPlace === p.id;
+    return `<g class="map-pt" tabindex="0" role="button" data-place-id="${esc(p.id)}" aria-label="${esc(p.nome)} (${p.uf}): ${esc(p.nota)}">
+      <circle class="ring" cx="${X(p.lon)}" cy="${Y(p.lat)}" r="${isSel ? 18 : 13}" fill="${c}" opacity="${isSel ? .26 : .12}"/>
+      <circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="${isSel ? 7 : 5.5}" fill="#fff" stroke="${c}" stroke-width="${isSel ? 3 : 2.5}"/>
+      <text x="${X(p.lon)+dx}" y="${Y(p.lat)+dy}" text-anchor="${anc}" style="font:600 12.5px ${'ui-sans-serif,-apple-system,sans-serif'};fill:#0f1b2a;paint-order:stroke;stroke:#eef2f7;stroke-width:4px">${esc(p.nome)}</text>
+    </g>`;
+  }).join('');
+
+  return `<svg class="map-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa vetorial dos municípios do Ceará e do Piauí ligados à pesquisa">
+    ${gr.join('')}
+    <text x="16" y="24" style="font:600 12px ui-sans-serif,-apple-system,sans-serif;fill:#526277">Serra da Ibiapaba · Crateús · Vale do Parnaíba (CE / PI)</text>
+    ${paths}${pts}
+  </svg>`;
+}
+
+function mapaHTML(fixedSide) {
+  const f = fixedSide || mapFiltro;
+  const place = D.lugares.find(p => p.id === selectedPlace) || D.lugares[0];
+  return `<div class="map-wrap">
+    <div class="map-toolbar">
+      <div class="filter-tabs" role="group" aria-label="Filtrar rotas no mapa">
+        ${fixedSide ? '' : ['todos','melo','carvalho'].map(k =>
+          `<button type="button" class="ftab" data-mfilt="${k}" aria-pressed="${f === k}">${k === 'todos' ? 'Todos' : k === 'melo' ? 'Melo' : 'Carvalho'}</button>`
+        ).join('')}
+      </div>
+      <div class="filter-tabs" role="group" aria-label="Modo do mapa">
+        <button type="button" class="ftab" data-mmode="svg" aria-pressed="${mapMode === 'svg' || (mapMode === 'auto' && !window.L)}">Offline (vetorial)</button>
+        <button type="button" class="ftab" data-mmode="leaflet" aria-pressed="${mapMode === 'leaflet' || (mapMode === 'auto' && !!window.L)}">Mapa de ruas</button>
+      </div>
+    </div>
+    <div id="map"></div>
+    <div class="map-detail" id="mapDetail">
+      <span><b>${esc(place.nome)} (${place.uf})</b> — ${esc(place.nota)}</span>
+      <span style="font-size:12.5px;color:var(--ink-3)">Toque em um ponto para detalhes</span>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--melo)"></i>Ceará / Melo</span>
+      <span><i class="sw" style="background:var(--carv)"></i>Piauí / Carvalho</span>
+    </div>
+  </div>`;
+}
+
+function montaMapa(filtro) {
+  const el = document.getElementById('map'); if (!el) return;
+  if (mapInstance) { try { mapInstance.remove(); } catch {} mapInstance = null; }
+  const useLeaflet = (mapMode === 'leaflet' || (mapMode === 'auto' && !!window.L)) && !!window.L;
+  if (!useLeaflet) {
+    el.style.height = 'auto';
+    el.style.border = '0';
+    el.innerHTML = mapaSVG(filtro);
+    return;
+  }
+  el.style.height = isMobile() ? '340px' : '470px';
+  el.style.border = '';
+  el.innerHTML = '';
+  const by = Object.fromEntries(D.lugares.map(p => [p.id, p]));
+  const map = L.map(el, { scrollWheelZoom: false }).setView([-5.1, -41.6], 7);
+  mapInstance = map;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 15, attribution: '© OpenStreetMap'
+  }).addTo(map);
+  const pts = [];
+  D.lugares.forEach(p => {
+    const m = L.marker([p.lat, p.lon], {
+      icon: L.divIcon({
+        className: '',
+        html: `<div class="mk" style="background:${p.uf === 'CE' ? '#1d4ed8' : '#0f766e'}"></div>`,
+        iconSize: [16, 16]
+      })
+    }).addTo(map);
+    m.bindPopup(`<b>${esc(p.nome)} (${p.uf})</b><br>${esc(p.nota)}`);
+    m.on('click', () => {
+      selectedPlace = p.id;
+      const d = document.getElementById('mapDetail');
+      if (d) d.innerHTML = `<span><b>${esc(p.nome)} (${p.uf})</b> — ${esc(p.nota)}</span>`;
+    });
+    pts.push([p.lat, p.lon]);
+  });
+  D.rotas.filter(r => !filtro || filtro === 'todos' || r.lado === filtro).forEach(r => {
+    const a = by[r.de], b = by[r.para]; if (!a || !b) return;
+    L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
+      color: r.lado === 'melo' ? '#1d4ed8' : '#0f766e',
+      weight: 3, opacity: .82, dashArray: '7 7'
+    }).addTo(map).bindPopup(`<b>${esc(r.quando)}</b><br>${esc(r.texto)}`);
+  });
+  map.fitBounds(pts, { padding: [28, 28] });
+  setTimeout(() => map.invalidateSize(), 180);
+}
+
+/* ---------- Views ---------- */
+function viewLado(l) {
+  const ps = D.pessoas[l];
+  const ld = D.leads[l];
+  const prov = ps.filter(p => p.nivel === 'provado' || p.nivel === 'certo').length;
+  const duv = ps.filter(p => p.nivel === 'pista' || p.nivel === 'provavel').length;
+  const ab = ld.filter(x => !estado.feito[x.id]).length;
+  const docs = allDocsSorted().filter(d => d.lado === l).sort((a, b) => a.ano - b.ano);
+  const rot = ['eu', 'pais', 'avós', 'bisavós', 'trisavós', 'tetravós', 'pentavós'];
+  const gs = [...new Set(ps.map(p => Math.floor(Math.log2(p.pos))))].sort((a, b) => a - b);
+
+  return `
+  <div class="page-head">
+    <h1 class="${l === 'melo' ? 'melo' : 'carv'}">Lado ${l === 'melo' ? 'Melo' : 'Carvalho'}</h1>
+    <p class="lead-copy">${l === 'melo' ? 'Do sítio Muricituba, na serra da Ibiapaba, até o Parque Piauí, em Teresina.' : 'De Crateús e Tauá até o povoado Boquinha, em Teresina.'}</p>
+  </div>
+
+  <div class="side-summary">
+    <div class="sstat ok"><b>${prov}</b><span>com documento</span></div>
+    <div class="sstat duv"><b>${duv}</b><span>em dúvida</span></div>
+    <div class="sstat"><b>${ab}/${ld.length}</b><span>pistas abertas</span></div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Pistas para pegar</h2>
+    <span class="sec-meta">${ld.length - ab} de ${ld.length} resolvidas</span>
+  </div>
+  ${renderLeadsBlock(l)}
+
+  <div class="sec-head">
+    <h2>Árvore deste lado</h2>
+    <div class="filter-tabs" role="group" aria-label="Modo da árvore">
+      <button type="button" class="ftab" data-tview="foco" data-lado="${l}" aria-pressed="${treeView[l] === 'foco'}">Pessoa em foco</button>
+      <button type="button" class="ftab" data-tview="grade" data-lado="${l}" aria-pressed="${treeView[l] === 'grade'}">Grade completa</button>
+    </div>
+  </div>
+  ${treeView[l] === 'foco' ? renderTreeFoco(l) : renderTreeGrade(l)}
+  <p style="margin-top:10px;font-size:14px"><a href="#/" style="color:var(--melo);font-weight:600">← Ver a árvore completa (Melo e Carvalho juntos)</a></p>
+
+  <div class="sec-head">
+    <h2>Documentos deste lado</h2>
+    <span class="sec-meta">${docs.length} registro(s)</span>
+  </div>
+  <div class="doc-grid">${docs.map(renderDocCard).join('')}</div>
+
+  <div class="sec-head"><h2>Onde isso aconteceu</h2></div>
+  ${mapaHTML(l)}
+  <div class="grid g2" style="margin-top:12px">
+    ${D.rotas.filter(r => r.lado === l).map(r => `<div class="panel"><div style="font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:3px;font-variant-numeric:tabular-nums">${esc(r.quando)}</div><div style="font-size:14.5px;color:var(--ink-2)">${esc(r.texto)}</div></div>`).join('')}
+  </div>
+
+  <div class="sec-head"><h2>Linha do tempo</h2></div>
+  <div class="tl">
+    ${D.linha.filter(i => i.lado === l).map(i => `<div class="tl-it ${i.lado}"><div class="tl-head"><span class="tl-yr">${i.ano}</span>${badgeNivel(i.nivel)}</div><p>${esc(i.texto)}</p></div>`).join('')}
+  </div>
+
+  <div class="sec-head"><h2>Ficha de cada pessoa</h2></div>
+  ${gs.map(gi => `<h3 style="font-size:15px;color:var(--ink-3);margin:18px 0 8px">${rot[gi] || ('geração ' + gi)}</h3>` +
+    ps.filter(p => Math.floor(Math.log2(p.pos)) === gi).map(p => `<div class="per-card">
+      <div class="per-pos">#${p.pos}</div>
+      <div>
+        <div class="per-head"><h3>${esc(p.nome)}</h3>${badgeNivel(p.nivel)}<span class="per-yrs">${esc(p.anos)}</span></div>
+        ${p.nota ? `<div class="per-nota">${esc(p.nota)}</div>` : ''}
+      </div>
+    </div>`).join('')).join('')}`;
+}
+
+function viewDocs() {
+  const all = allDocsSorted();
+  const list = all
+    .filter(d => docFiltro.lado === 'todos' || d.lado === docFiltro.lado)
+    .filter(d => docFiltro.img === 'todos' || (docFiltro.img === 'com' ? !!d.foto : !d.foto))
+    .sort((a, b) => docFiltro.ordem === 'asc' ? a.ano - b.ano : b.ano - a.ano);
+
+  return `
+  <div class="page-head">
+    <h1>Documentos</h1>
+    <p class="lead-copy">Os papéis originais lidos nesta pesquisa. As miniaturas mostram o documento inteiro, sem cortar margens — clique para abrir com zoom, arrastar e transcrição ao lado.</p>
+  </div>
+  <div class="leads-toolbar">
+    <div class="filter-tabs" role="group" aria-label="Filtrar por lado">
+      ${[['todos','Todos'],['melo','Melo'],['carvalho','Carvalho']].map(([k,lbl]) =>
+        `<button type="button" class="ftab" data-dlado="${k}" aria-pressed="${docFiltro.lado === k}">${lbl}</button>`
+      ).join('')}
+    </div>
+    <div class="row" style="gap:8px">
+      <select id="docImgSel" aria-label="Filtrar por imagem">
+        <option value="todos" ${docFiltro.img === 'todos' ? 'selected' : ''}>Com e sem imagem</option>
+        <option value="com" ${docFiltro.img === 'com' ? 'selected' : ''}>Só com imagem</option>
+        <option value="sem" ${docFiltro.img === 'sem' ? 'selected' : ''}>Só sem imagem</option>
+      </select>
+      <select id="docOrdSel" aria-label="Ordenar por ano">
+        <option value="asc" ${docFiltro.ordem === 'asc' ? 'selected' : ''}>Mais antigos primeiro</option>
+        <option value="desc" ${docFiltro.ordem === 'desc' ? 'selected' : ''}>Mais novos primeiro</option>
+      </select>
+    </div>
+  </div>
+  ${list.length ? `<div class="doc-grid">${list.map(renderDocCard).join('')}</div>` : `<div class="lead-empty">Nenhum documento com esses filtros.</div>`}`;
+}
+
+function viewMapa() {
+  const rs = D.rotas.filter(r => mapFiltro === 'todos' || r.lado === mapFiltro);
+  return `
+  <div class="page-head">
+    <h1>Por onde a família andou</h1>
+    <p class="lead-copy">Cada linha liga duas localidades que aparecem nos documentos. Funciona offline com o mapa vetorial e com mapa de ruas quando há internet.</p>
+  </div>
+  ${mapaHTML(null)}
+  <div class="sec-head"><h2>Mudanças documentadas</h2><span class="sec-meta">${rs.length} rota(s)</span></div>
+  <div class="grid g2">
+    ${rs.map(r => `<div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        ${badgeLado(r.lado)}
+        <span style="font-size:13px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums">${esc(r.quando)}</span>
+      </div>
+      <p style="font-size:14.5px;color:var(--ink-2)">${esc(r.texto)}</p>
+    </div>`).join('')}
+  </div>`;
+}
+
+function viewLinha() {
+  const list = D.linha
+    .filter(i => tlFiltro.lado === 'todos' || i.lado === tlFiltro.lado)
+    .filter(i => !tlFiltro.soProvado || i.nivel === 'provado');
+  return `
+  <div class="page-head">
+    <h1>Linha do tempo</h1>
+    <p class="lead-copy">De 1761 a 2020 — separando o que está provado do que ainda é pista.</p>
+  </div>
+  <div class="leads-toolbar">
+    <div class="filter-tabs" role="group" aria-label="Filtrar linha do tempo">
+      ${[['todos','Todos'],['melo','Melo'],['carvalho','Carvalho']].map(([k,lbl]) =>
+        `<button type="button" class="ftab" data-tllado="${k}" aria-pressed="${tlFiltro.lado === k}">${lbl}</button>`
+      ).join('')}
+    </div>
+    <button type="button" class="ftab" data-tlprov aria-pressed="${tlFiltro.soProvado}">Só provados</button>
+  </div>
+  <div class="tl">
+    ${list.map(i => `<div class="tl-it ${i.lado}"><div class="tl-head"><span class="tl-yr">${i.ano}</span>${badgeLado(i.lado)}${badgeNivel(i.nivel)}</div><p>${esc(i.texto)}</p></div>`).join('')}
+  </div>`;
+}
+
+function viewMetodo() {
+  const refs = [
+    ['Inventário de 1887', '108080954', 'Imagens 56 a 70; título de herdeiros na 64.'],
+    ['Óbitos de São Benedito', '108306901', '523 imagens: abertas, mas fora da busca por texto.'],
+    ['Dispensas do Maranhão', '3:1:939V-BY34-D', 'Livro-índice 1869–1882 do bispado.'],
+    ['Registros que nomeiam Angelo', '1:1:6K8R-GRMZ / 1:1:6KDQ-ZYYX', 'Cartório Dora Martins, Teresina, 1963 e 1964. Imagem restrita.']
+  ];
+  return `
+  <div class="page-head">
+    <h1>Método e arquivos</h1>
+    <p class="lead-copy">O que funciona, o que engana e os códigos exatos que já renderam resultado.</p>
+  </div>
+  <div class="grid g2">
+    ${D.metodo.map(m => `<div class="panel"><h3 style="font-size:16px;margin-bottom:6px">${esc(m.t)}</h3><p style="font-size:14.5px;color:var(--ink-2)">${esc(m.d)}</p></div>`).join('')}
+  </div>
+  <div class="sec-head"><h2>Códigos que já renderam</h2></div>
+  <div class="grid g2">
+    ${refs.map(([t, code, desc]) => `<div class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:15.5px">${esc(t)}</h3>
+        <button type="button" class="btn btn-sm" data-copy="${esc(code)}">Copiar código</button>
+      </div>
+      <div class="mono" style="display:inline-block;margin-bottom:6px">${esc(code)}</div>
+      <p style="font-size:14px;color:var(--ink-2)">${esc(desc)}</p>
+    </div>`).join('')}
+  </div>
+  <div class="sec-head"><h2>Pedidos enviados</h2></div>
+  <div class="grid g2">
+    <div class="panel"><b>Piauí &amp; Ibiapaba</b><p style="color:var(--ink-2);font-size:14.5px;margin-top:4px">Inhuçu · Cúria de Tianguá · Valença do Piauí (1ª Serventia) · Teresina (1ª Serventia)</p></div>
+    <div class="panel"><b>Ceará</b><p style="color:var(--ink-2);font-size:14.5px;margin-top:4px">Crateús · Carnaubal · Paróquia de São Benedito · Fórum, Registro de Imóveis e Arquivo Público do Ceará</p></div>
+  </div>`;
+}
+
+function buildBriefing() {
+  const ps = [...D.pessoas.melo, ...D.pessoas.carvalho].filter(p => p.nivel !== 'vivo');
+  const L = [];
+  L.push('BRIEFING — pesquisa genealógica Melo (CE/PI) e Carvalho (CE/PI). Atualizado em ' + D.atualizado + '.');
+  L.push('Continue de onde paramos; não comece do zero.', '', 'ÁRVORE (pai de N = 2N, mãe = 2N+1):');
+  ps.forEach(p => L.push(' ' + p.pos + ' · ' + p.nome + ' (' + p.anos + ') [' + p.nivel + '] — ' + p.nota));
+  L.push('', 'PERGUNTAS EM ABERTO:');
+  D.perguntas.forEach((q, i) => L.push(' ' + (i + 1) + '. ' + q));
+  L.push('', 'PISTAS ABERTAS, por prioridade:');
+  allLeads().filter(l => !estado.feito[l.id]).sort((a, b) => b.peso - a.peso)
+    .forEach(l => L.push(' [' + l.peso + '/5] ' + l.titulo + ' | onde: ' + l.onde + ' | situação: ' + l.estado + ' | por quê: ' + l.porque));
+  L.push('', 'JÁ DERRUBADO (não refazer):');
+  D.derrubados.forEach(x => L.push(' - ' + x.nome + ': ' + x.porque));
+  L.push('', 'MÉTODO E ARMADILHAS:');
+  D.metodo.forEach(m => L.push(' - ' + m.t + ': ' + m.d));
+  L.push('', 'DOCUMENTOS JÁ LIDOS:');
+  D.documentos.forEach(x => L.push(' - ' + x.ano + ' ' + x.titulo + ' (' + x.onde + ', lido na ' + x.lido + '): ' + x.chave));
+  L.push('', 'COMO RESPONDER: para cada achado — o que o documento diz nas palavras dele; onde está (ark ou link); como foi lido (imagem, transcrição automática, só índice); e o que pesa contra. Busca vazia também é resultado.');
+  return L.join('\n');
+}
+
+function viewAgente() {
+  const ps = [...D.pessoas.melo, ...D.pessoas.carvalho].filter(p => p.nivel !== 'vivo');
+  const abertas = allLeads().filter(l => !estado.feito[l.id]).sort((a, b) => b.peso - a.peso);
+  const txt = buildBriefing();
+  return `
+  <div class="page-head">
+    <h1>Para quem assumir</h1>
+    <p class="lead-copy">Passagem de bastão pronta para outro pesquisador ou agente continuar sem repetir caminho.</p>
+  </div>
+  <div class="row" style="margin-bottom:20px">
+    <button type="button" class="btn btn-pri" data-copy-briefing>Copiar briefing inteiro</button>
+    <button type="button" class="btn" data-dl-briefing>Baixar como .txt</button>
+  </div>
+  <div class="sec-head"><h2>1 · Estado da árvore</h2></div>
+  <div class="tbl-wrap">
+    <table class="clean">
+      <thead><tr><th>Posição</th><th>Nome</th><th>Anos</th><th>Nível</th></tr></thead>
+      <tbody>
+        ${ps.map(p => `<tr>
+          <td data-k="Posição" class="mono" style="border:0;background:transparent">#${p.pos}</td>
+          <td data-k="Nome"><b>${esc(p.nome)}</b></td>
+          <td data-k="Anos" style="color:var(--ink-2);font-variant-numeric:tabular-nums">${esc(p.anos)}</td>
+          <td data-k="Nível">${badgeNivel(p.nivel)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="sec-head"><h2>2 · Próximas pistas em ordem</h2></div>
+  <div class="panel">
+    <ol style="padding-left:20px;display:grid;gap:8px;color:var(--ink-2);font-size:14.5px">
+      ${abertas.map(l => `<li><b style="color:var(--ink)">[${l.peso}/5] ${esc(l.titulo)}</b> — ${esc(l.onde)}. ${esc(l.porque)}</li>`).join('')}
+    </ol>
+  </div>
+  <div class="sec-head"><h2>3 · Texto completo do briefing</h2></div>
+  <div class="panel"><pre class="briefing">${esc(txt)}</pre></div>`;
+}
+
+/* ---------- Lightbox com Zoom, Arrastar e Transcrição ao lado ---------- */
+const lb = document.getElementById('lb');
+const lbStage = document.getElementById('lbStage');
+const lbImg = document.getElementById('lbImg');
+const lbSide = document.getElementById('lbSide');
+const lbTitle = document.getElementById('lbTitle');
+const lbRaw = document.getElementById('lbRaw');
+const zLbl = document.getElementById('zLbl');
+let lbIdx = -1, lbLastFocus = null;
+let pan = { s: 1, fit: 1, x: 0, y: 0, drag: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+
+function applyPan() {
+  lbImg.style.transform = `translate(${pan.x}px, ${pan.y}px) scale(${pan.s})`;
+  zLbl.textContent = Math.round((pan.s / pan.fit) * 100) + '%';
+}
+function fitImage() {
+  if (!lbImg.naturalWidth || !lbStage.clientWidth) return;
+  const sw = lbStage.clientWidth, sh = lbStage.clientHeight;
+  const iw = lbImg.naturalWidth, ih = lbImg.naturalHeight;
+  const s = Math.min((sw - 24) / iw, (sh - 24) / ih, 1.5);
+  pan.fit = pan.s = s > 0 ? s : 1;
+  pan.x = (sw - iw * s) / 2;
+  pan.y = (sh - ih * s) / 2;
+  applyPan();
+}
+function zoomBy(factor, cx, cy) {
+  const sw = lbStage.clientWidth, sh = lbStage.clientHeight;
+  const px = cx ?? sw / 2, py = cy ?? sh / 2;
+  const next = Math.max(pan.fit * 0.6, Math.min(pan.fit * 6, pan.s * factor));
+  const ratio = next / pan.s;
+  pan.x = px - (px - pan.x) * ratio;
+  pan.y = py - (py - pan.y) * ratio;
+  pan.s = next;
+  applyPan();
+}
+function openDoc(idx) {
+  const docs = allDocsSorted();
+  const d = docs[idx]; if (!d) return;
+  if (!lb.open) lbLastFocus = document.activeElement;
+  lbIdx = idx;
+  lbTitle.textContent = `${d.ano} · ${d.titulo}`;
+  if (d.foto) {
+    lbImg.hidden = false;
+    lbImg.alt = `${d.titulo} (${d.ano}) — ${d.onde}`;
+    lbImg.src = d.foto;
+    lbRaw.href = d.foto;
+    lbRaw.hidden = false;
+    if (lbImg.complete && lbImg.naturalWidth) requestAnimationFrame(fitImage);
+    else lbImg.onload = () => requestAnimationFrame(fitImage);
+  } else {
+    lbImg.hidden = true;
+    lbImg.removeAttribute('src');
+    lbRaw.hidden = true;
+  }
+  lbSide.innerHTML = `
+    <div class="row" style="gap:6px">${badgeLado(d.lado)}<span class="badge b-aberta">Lido na ${esc(d.lido)}</span></div>
+    <h3 style="font-size:20px;line-height:1.25">${esc(d.titulo)}</h3>
+    <dl>
+      <div><dt>Ano</dt><dd style="font-variant-numeric:tabular-nums">${d.ano}</dd></div>
+      <div><dt>Onde está</dt><dd>${esc(d.onde)}</dd></div>
+      <div><dt>Forma de leitura</dt><dd>${esc(d.lido)}</dd></div>
+    </dl>
+    <div class="lb-transcript">
+      <h3>O que este documento registra</h3>
+      <p>${esc(d.chave)}</p>
+    </div>
+    ${d.foto ? `<p style="font-size:13px;color:var(--ink-3)">Dica: arraste para mover, use a roda do mouse ou os botões de zoom para ler a letra de perto. Use as setas ← e → para trocar de documento.</p>` : `<p style="font-size:13.5px;color:var(--ink-3)">Este registro foi consultado e resumido, mas não há cópia da imagem salva nesta pasta.</p>`}
+    <div class="lb-nav-row">
+      <button type="button" class="btn" id="lbPrev" ${idx <= 0 ? 'disabled' : ''}>← Anterior</button>
+      <button type="button" class="btn" id="lbNext" ${idx >= docs.length - 1 ? 'disabled' : ''}>Próximo →</button>
+    </div>`;
+  document.getElementById('lbPrev').onclick = () => { if (lbIdx > 0) openDoc(lbIdx - 1); };
+  document.getElementById('lbNext').onclick = () => { if (lbIdx < docs.length - 1) openDoc(lbIdx + 1); };
+  if (!lb.open) lb.showModal();
+  if (d.foto && lbImg.complete && lbImg.naturalWidth) requestAnimationFrame(fitImage);
+}
+
+document.getElementById('lbClose').addEventListener('click', () => lb.close());
+lb.addEventListener('close', () => { if (lbLastFocus?.focus) lbLastFocus.focus(); });
+document.getElementById('zIn').addEventListener('click', () => zoomBy(1.35));
+document.getElementById('zOut').addEventListener('click', () => zoomBy(1 / 1.35));
+document.getElementById('zFit').addEventListener('click', fitImage);
+lbStage.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = lbStage.getBoundingClientRect();
+  zoomBy(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+lbStage.addEventListener('dblclick', e => {
+  const r = lbStage.getBoundingClientRect();
+  if (pan.s > pan.fit * 1.15) fitImage(); else zoomBy(2.2, e.clientX - r.left, e.clientY - r.top);
+});
+lbStage.addEventListener('pointerdown', e => {
+  if (lbImg.hidden) return;
+  pan.drag = true; pan.sx = e.clientX; pan.sy = e.clientY; pan.ox = pan.x; pan.oy = pan.y;
+  lbStage.classList.add('dragging');
+  lbStage.setPointerCapture(e.pointerId);
+});
+lbStage.addEventListener('pointermove', e => {
+  if (!pan.drag) return;
+  pan.x = pan.ox + (e.clientX - pan.sx);
+  pan.y = pan.oy + (e.clientY - pan.sy);
+  applyPan();
+});
+const endDrag = () => { pan.drag = false; lbStage.classList.remove('dragging'); };
+lbStage.addEventListener('pointerup', endDrag);
+lbStage.addEventListener('pointercancel', endDrag);
+addEventListener('keydown', e => {
+  if (!lb.open) return;
+  if (e.key === 'ArrowRight' && lbIdx < D.documentos.length - 1) openDoc(lbIdx + 1);
+  if (e.key === 'ArrowLeft' && lbIdx > 0) openDoc(lbIdx - 1);
+});
+
+/* ---------- Eventos delegados ---------- */
+app.addEventListener('click', e => {
+  const t = e.target;
+  const um = t.closest('[data-umode]');
+  if (um) { utree.mode = um.dataset.umode; render(); return; }
+  const ut = t.closest('[data-utog]');
+  if (ut) {
+    const k = ut.dataset.utog;
+    if (k === 'irm') utree.showIrm = !utree.showIrm;
+    if (k === 'pistas') utree.showPistas = !utree.showPistas;
+    if (k === 'vivos') utree.hideVivos = !utree.hideVivos;
+    render(); return;
+  }
+  const ue = t.closest('[data-uexpand]');
+  if (ue) {
+    if (ue.dataset.uexpand === 'all') utree.collapsed.clear();
+    else { utree.collapsed = new Set([4, 5, 6, 7]); }
+    render(); return;
+  }
+  const utc = t.closest('[data-utog-col]');
+  if (utc) {
+    e.stopPropagation();
+    const pos = +utc.dataset.utogCol;
+    if (utree.collapsed.has(pos)) utree.collapsed.delete(pos); else utree.collapsed.add(pos);
+    render(); return;
+  }
+  const uz = t.closest('[data-uz]');
+  if (uz) {
+    const v = uz.dataset.uz;
+    const svg = document.querySelector('.utree-svg');
+    const st = document.getElementById('utreeStage');
+    const natW = +(svg?.dataset.natW || 1600);
+    if (v === 'fit' && st) {
+      const fitZ = (st.clientWidth - 20) / natW;
+      utree.zoom = Math.max(0.32, Math.min(1.15, +fitZ.toFixed(2)));
+    } else {
+      utree.zoom = Math.max(0.32, Math.min(1.6, +(utree.zoom + (v === '1' ? 0.14 : -0.14)).toFixed(2)));
+    }
+    const lbl = document.getElementById('uzLbl');
+    if (svg) {
+      const vb = svg.viewBox.baseVal;
+      svg.style.width = Math.round(vb.width * utree.zoom) + 'px';
+      svg.style.height = Math.round(vb.height * utree.zoom) + 'px';
+    }
+    if (lbl) lbl.textContent = Math.round(utree.zoom * 100) + '%';
+    if (v === 'fit' && st) {
+      centerOnAlexandre(st);
+    }
+    return;
+  }
+  const ufp = t.closest('[data-ufoco-pos]');
+  if (ufp) { utree.focoPos = +ufp.dataset.ufocoPos; render(); return; }
+  const op = t.closest('[data-open-person]');
+  if (op) { openPersonDrawer(+op.dataset.openPerson); return; }
+
+  if (t.closest('[data-act="export"]')) { exportar(); return; }
+  if (t.closest('[data-act="import"]')) { document.getElementById('impFile').click(); return; }
+
+  const qc = t.closest('[data-quick-claim]');
+  if (qc) {
+    const id = qc.dataset.quickClaim, l = qc.dataset.lado;
+    if (estado.eu.trim()) {
+      estado.dono[id] = estado.eu.trim(); salva(); render();
+      toast(`Pista atribuída a ${estado.eu.trim()}.`);
+    } else {
+      location.hash = '#/' + l;
+      setTimeout(() => {
+        const box = document.getElementById('claim-box-' + id);
+        if (box) { box.hidden = false; box.querySelector('input')?.focus(); }
+      }, 60);
+    }
+    return;
+  }
+
+  const cb = t.closest('[data-claim-btn]');
+  if (cb) {
+    const id = cb.dataset.claimBtn;
+    if (estado.eu.trim()) {
+      estado.dono[id] = estado.eu.trim(); salva(); render();
+      const card = document.getElementById('lc-' + id);
+      card?.classList.add('just-updated');
+      toast(`Pista pega por ${estado.eu.trim()}!`);
+    } else {
+      const box = document.getElementById('claim-box-' + id);
+      if (box) { box.hidden = false; box.querySelector('input')?.focus(); }
+    }
+    return;
+  }
+
+  const cc = t.closest('[data-claim-cancel]');
+  if (cc) {
+    const box = document.getElementById('claim-box-' + cc.dataset.claimCancel);
+    if (box) box.hidden = true;
+    return;
+  }
+
+  const cs = t.closest('[data-claim-save]');
+  if (cs) {
+    const id = cs.dataset.claimSave;
+    const inp = document.querySelector(`[data-claim-input="${id}"]`);
+    const name = (inp?.value || '').trim();
+    if (!name) { inp?.focus(); toast('Escreva seu nome para pegar a pista.'); return; }
+    estado.dono[id] = name;
+    if (!estado.eu) estado.eu = name;
+    salva(); render();
+    const card = document.getElementById('lc-' + id);
+    card?.classList.add('just-updated');
+    toast(`Pista pega por ${name}!`);
+    return;
+  }
+
+  const rel = t.closest('[data-release]');
+  if (rel) {
+    delete estado.dono[rel.dataset.release]; salva(); render();
+    toast('Pista devolvida para abertas.');
+    return;
+  }
+
+  const td = t.closest('[data-toggle-done]');
+  if (td) {
+    const id = td.dataset.toggleDone;
+    estado.feito[id] = !estado.feito[id];
+    salva(); render();
+    toast(estado.feito[id] ? 'Pista marcada como resolvida!' : 'Pista reaberta.');
+    return;
+  }
+
+  const lf = t.closest('[data-lfilt]');
+  if (lf) { leadFiltro[lf.dataset.lado] = lf.dataset.lfilt; render(); return; }
+
+  const tv = t.closest('[data-tview]');
+  if (tv) { treeView[tv.dataset.lado] = tv.dataset.tview; render(); return; }
+
+  const fp = t.closest('[data-focus-pos]');
+  if (fp) {
+    const l = fp.dataset.lado;
+    treeFocus[l] = +fp.dataset.focusPos;
+    treeView[l] = 'foco';
+    render();
+    return;
+  }
+
+  const od = t.closest('[data-open-doc]');
+  if (od) { openDoc(+od.dataset.openDoc); return; }
+
+  const dl = t.closest('[data-dlado]');
+  if (dl) { docFiltro.lado = dl.dataset.dlado; render(); return; }
+
+  const tl = t.closest('[data-tllado]');
+  if (tl) { tlFiltro.lado = tl.dataset.tllado; render(); return; }
+  if (t.closest('[data-tlprov]')) { tlFiltro.soProvado = !tlFiltro.soProvado; render(); return; }
+
+  const mf = t.closest('[data-mfilt]');
+  if (mf) { mapFiltro = mf.dataset.mfilt; render(); return; }
+  const mm = t.closest('[data-mmode]');
+  if (mm) { mapMode = mm.dataset.mmode; render(); return; }
+
+  const mp = t.closest('[data-place-id]');
+  if (mp) {
+    selectedPlace = mp.dataset.placeId;
+    const p = D.lugares.find(x => x.id === selectedPlace);
+    if (p) {
+      const h = location.hash || '#/';
+      montaMapa(h === '#/melo' || h === '#/carvalho' ? h.slice(2) : mapFiltro);
+      const det = document.getElementById('mapDetail');
+      if (det) det.innerHTML = `<span><b>${esc(p.nome)} (${p.uf})</b> — ${esc(p.nota)}</span>`;
+    }
+    return;
+  }
+
+  const cp = t.closest('[data-copy]');
+  if (cp) {
+    navigator.clipboard?.writeText(cp.dataset.copy).then(() => toast('Código copiado.')).catch(() => toast('Selecione e copie manualmente.'));
+    return;
+  }
+  if (t.closest('[data-copy-briefing]')) {
+    navigator.clipboard?.writeText(buildBriefing()).then(() => toast('Briefing copiado para a área de transferência.')).catch(() => toast('Falha ao copiar. Use Baixar .txt.'));
+    return;
+  }
+  if (t.closest('[data-dl-briefing]')) {
+    const b = new Blob([buildBriefing()], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'briefing-arquivo-vivo.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Briefing baixado.');
+  }
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.utree-search')) {
+    const b = document.getElementById('uSres');
+    if (b) b.hidden = true;
+  }
+});
+let noteTimers = {};
+app.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'uSearch') {
+    utree.query = t.value;
+    const box = document.getElementById('uSres');
+    if (!box) return;
+    const q = t.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (!q) { box.hidden = true; return; }
+    const hits = A.pessoas.filter(p => !(utree.hideVivos && p.vivo))
+      .filter(p => p.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q))
+      .slice(0, 8);
+    box.innerHTML = hits.length
+      ? hits.map(p => `<button type="button" data-open-person="${p.pos}"><span>${esc(p.nome)}</span>${badgeNivel(p.vivo ? 'vivo' : (p.nivel || 'pista'))}</button>`).join('')
+      : `<div style="padding:8px 10px;font-size:13px;color:var(--ink-3)">Ninguém encontrado.</div>`;
+    box.hidden = false;
+    return;
+  }
+  if (t.id === 'meName') {
+    estado.eu = t.value;
+    salva();
+    return;
+  }
+  const nid = t.dataset?.noteId;
+  if (nid) {
+    estado.notas[nid] = t.value;
+    salva();
+    const ind = document.getElementById('sv-' + nid);
+    if (ind) {
+      ind.classList.add('on');
+      clearTimeout(noteTimers[nid]);
+      noteTimers[nid] = setTimeout(() => ind.classList.remove('on'), 1800);
+    }
+  }
+});
+app.addEventListener('change', e => {
+  if (e.target.id === 'docImgSel') { docFiltro.img = e.target.value; render(); }
+  if (e.target.id === 'docOrdSel') { docFiltro.ordem = e.target.value; render(); }
+});
+app.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.dataset?.claimInput) {
+    e.preventDefault();
+    const id = e.target.dataset.claimInput;
+    document.querySelector(`[data-claim-save="${id}"]`)?.click();
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.placeId) {
+    e.preventDefault();
+    e.target.click();
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && (e.target.dataset?.openPerson || e.target.dataset?.utogCol)) {
+    e.preventDefault();
+    e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  }
+});
+
+function centerOnAlexandre(st) {
+  if (!st) return;
+  const root = st.querySelector('[data-open-person="1"]');
+  if (root) {
+    const sr = st.getBoundingClientRect();
+    const rr = root.getBoundingClientRect();
+    st.scrollLeft += (rr.left + rr.width / 2) - (sr.left + sr.width / 2);
+    st.scrollTop = Math.max(0, st.scrollHeight - st.clientHeight);
+  } else {
+    st.scrollLeft = Math.max(0, (st.scrollWidth - st.clientWidth) / 2);
+    st.scrollTop = Math.max(0, st.scrollHeight - st.clientHeight);
+  }
+}
+let lastHash = null;
+/* ---------- Roteador ---------- */
+function render() {
+  const h = location.hash || '#/';
+  if (lastHash !== null && lastHash !== h) {
+    window.scrollTo(0, 0);
+  }
+  lastHash = h;
+  document.querySelectorAll('#deskNav a').forEach(a => a.classList.toggle('on', a.dataset.h === h));
+  const mobMoreActive = ['#/mapa','#/linha','#/metodo','#/agente'].includes(h);
+  document.querySelectorAll('#bnav a').forEach(a => a.classList.toggle('on', a.dataset.h === h));
+  document.getElementById('bMore').classList.toggle('on', mobMoreActive);
+
+  app.innerHTML =
+    h === '#/melo' ? viewLado('melo') :
+    h === '#/carvalho' ? viewLado('carvalho') :
+    h === '#/docs' ? viewDocs() :
+    h === '#/mapa' ? viewMapa() :
+    h === '#/linha' ? viewLinha() :
+    h === '#/metodo' ? viewMetodo() :
+    h === '#/agente' ? viewAgente() :
+    viewInicio();
+
+  wireDocImages();
+  if ((h === '#/' || h === '') && utree.mode === 'arvore') {
+    const doCenter = () => {
+      const st = document.getElementById('utreeStage');
+      if (st && !st.dataset.scrolled) {
+        centerOnAlexandre(st);
+        st.dataset.scrolled = '1';
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(doCenter));
+    setTimeout(doCenter, 90);
+  }
+  if (h === '#/melo' || h === '#/carvalho') {
+    const l = h.slice(2);
+    requestAnimationFrame(() => {
+      if (treeView[l] === 'grade') desenhaFios(l);
+      montaMapa(l);
+    });
+  }
+  if (h === '#/mapa') requestAnimationFrame(() => montaMapa(mapFiltro));
+}
+
+addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });
+addEventListener('resize', () => {
+  const h = location.hash;
+  if (h === '#/melo' || h === '#/carvalho') {
+    const l = h.slice(2);
+    if (treeView[l] === 'grade') desenhaFios(l);
+  }
+  if (lb.open && !lbImg.hidden) fitImage();
+});
+window.addEventListener('load', () => {
+  const h = location.hash;
+  if ((h === '#/mapa' || h === '#/melo' || h === '#/carvalho') && mapMode === 'auto' && window.L) {
+    montaMapa(h === '#/mapa' ? mapFiltro : h.slice(2));
+  }
+});
+
+render();
+</script>
+</body>
+</html>
