@@ -109,3 +109,47 @@ cada ficha dessa linha carrega o aviso.
 
 O ponto fraco é sempre o mesmo: **Gracia Alvares**. Toda a reivindicação depende de ela ser mesmo
 filha do Caramuru. É nesse degrau que se deve atacar, não nos de cima.
+
+---
+
+# O buraco na digitalização de Paço de Sousa
+
+Em 30/12/2026 fui atrás do batismo de **Domingos Coelho, 1683**, e do de **Águeda Rodrigues,
+1680**, para provar o degrau acima de Valério. Eles estariam no livro anterior: *Registos de
+baptismos de Paço de Sousa, 9 de novembro de 1642 a 11 de maio de 1686*, Digitarq
+`00ca26f0a4664628ad8ff448fb798cd1`.
+
+**Não estão lá. O livro está incompleto no Digitarq.**
+
+As imagens têm nome `..._mNNNNN.jpg`. Listando as 178 que o acervo serve, a numeração salta:
+
+| De | Para | Imagens que faltam |
+|---|---|---|
+| m00596 | m00681 | 84 |
+| **m00690** | **m00713** | **22** |
+
+Conferi lendo as imagens das bordas do segundo salto:
+
+- **m00687** traz *"Nasceo João filho de Manoel Dias e de sua molher Maria Antonia, da aldeia de
+  Aluite, em vinte e seis de Março de seiscentos e sessenta e quatro"* — **1664**
+- **m00715** traz *"Baptizei a João filho de Christovão Dias e de sua molher ... do Lugar da
+  Ponte em 24 de Junho de 685"* — **1685**
+
+**O buraco cobre de 1665 a 1684** — e é exatamente onde caem os dois batismos que eu queria.
+
+## O que isso quer dizer
+
+**Não é que o assento não exista.** A associação transcreve os dois, com padre e padrinhos, o
+que indica que alguém os teve na mão. O que falta é a imagem no Digitarq.
+
+## Por onde atacar
+
+1. **FamilySearch.** A paróquia de Paço de Sousa também foi microfilmada por lá, e o filme
+   costuma ser completo onde o Digitarq tem falha. É a tentativa mais barata.
+2. **Pedir ao Arquivo Distrital do Porto** a digitalização das imagens que faltam, ou uma
+   certidão. O formulário de contato está em `adporto.dglab.gov.pt`.
+3. **Perguntar à associação** de onde tiraram essas transcrições. Mesma porta que resolveu a
+   Genoveva.
+
+O que já está provado acima de Valério não muda: o batismo dele, de 1713, **nomeia os pais** e
+está lido. O que falta é subir mais um degrau, de Domingos para Francisco Coelho.
