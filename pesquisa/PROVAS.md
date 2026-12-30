@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 15:54.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:35.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -9,7 +9,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 15:54.
 | **família** | a família conta, sem papel |
 | **pista** | uma linha de índice, uma genealogia publicada, um palpite |
 
-**22 passos** fechados: 18 provados e 4 certos.
+**24 passos** fechados: 20 provados e 4 certos.
 
 ---
 
@@ -303,6 +303,30 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 15:54.
 
 ---
 
+## José Rodrigues Coelho  ·  PROVADO
+**O passo:** Genoveva Coelho de Macedo (Genoveva do Fidalgo) → José Rodrigues Coelho  ·  posição 173 → 346, 9ª geração
+**Anos:** c.1751–?
+
+**Por que:** Lido na imagem 68 do filme 107076439 (Livro 9 de batismos da Paróquia de Nossa Senhora da Vitória, Oeiras, 8 set 1797 a 1800), em 30/12/2026. A nota de margem diz Genoveva. O assento diz: aos dezoito dias do mês de Outubro de mil setecentos e noventa e sete annos, na fazenda das Carnaíbas, freguezia de Nossa Senhora da Vitória da cidade de Oeiras do Piauhy, Bispado de São Luiz do Maranhão, baptizei solenemente com os Santos Óleos a párvula Genoveva filha legítima de José Rodrigues [Coelho] e sua mulher Christina Maria de Jesus; assina F. Cosme Damião da Costa. A data bate exatamente com a que a associação publica, 18-10-1797, Fazenda Carnaíbas. O assento seguinte na mesma folha é de 24 de outubro de 1797, logo o livro está em ordem de data.
+
+**O que pesa contra:** O sobrenome Coelho depois de José Rodrigues está encoberto por um borrão de tinta. Lê-se José Rodrigues com clareza; Coelho fica por inferência. Pesam a favor: o lugar é a fazenda das Carnaíbas, que era dele; a mulher nomeada é Christina Maria de Jesus; e o mesmo par aparece nomeado por extenso no batismo do filho Valério, de 29/06/1798, no filme 107076258. Leitura feita na imagem, por mim, com filtro de contraste.
+
+**Documentos:** nenhum ligado a este passo na ficha. Corrigir.
+
+---
+
+## Cristina Maria de Jesus  ·  PROVADO
+**O passo:** Genoveva Coelho de Macedo (Genoveva do Fidalgo) → Cristina Maria de Jesus  ·  posição 173 → 347, 9ª geração
+**Anos:** ?–?
+
+**Por que:** Lido na imagem 68 do filme 107076439 (Livro 9 de batismos da Paróquia de Nossa Senhora da Vitória, Oeiras, 8 set 1797 a 1800), em 30/12/2026. A nota de margem diz Genoveva. O assento diz: aos dezoito dias do mês de Outubro de mil setecentos e noventa e sete annos, na fazenda das Carnaíbas, freguezia de Nossa Senhora da Vitória da cidade de Oeiras do Piauhy, Bispado de São Luiz do Maranhão, baptizei solenemente com os Santos Óleos a párvula Genoveva filha legítima de José Rodrigues [Coelho] e sua mulher Christina Maria de Jesus; assina F. Cosme Damião da Costa. A data bate exatamente com a que a associação publica, 18-10-1797, Fazenda Carnaíbas. O assento seguinte na mesma folha é de 24 de outubro de 1797, logo o livro está em ordem de data.
+
+**O que pesa contra:** O sobrenome Coelho depois de José Rodrigues está encoberto por um borrão de tinta. Lê-se José Rodrigues com clareza; Coelho fica por inferência. Pesam a favor: o lugar é a fazenda das Carnaíbas, que era dele; a mulher nomeada é Christina Maria de Jesus; e o mesmo par aparece nomeado por extenso no batismo do filho Valério, de 29/06/1798, no filme 107076258. Leitura feita na imagem, por mim, com filtro de contraste.
+
+**Documentos:** nenhum ligado a este passo na ficha. Corrigir.
+
+---
+
 ## Valério Coelho Rodrigues  ·  PROVADO
 **O passo:** José Rodrigues Coelho → Valério Coelho Rodrigues  ·  posição 346 → 692, 10ª geração
 **Anos:** 1713 a 1783
@@ -425,7 +449,5 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 15:54.
 | 121 | Maria Constantina de Carvalho | PISTA |  |
 | 122 | Damasceno | PISTA |  |
 | 172 | Raimundo Marques de Sousa | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. |
-| 346 | José Rodrigues Coelho | PISTA | O batismo de Genoveva, de 1797, em Oeiras, que nomearia os pais dela. Os irmãos dela já apareceram — Tereza, batizada em setembro de 1796, e Valério,  |
-| 347 | Cristina Maria de Jesus | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
 | 1384 | Domingos Coelho | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
 | 1385 | Águeda Rodrigues | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
