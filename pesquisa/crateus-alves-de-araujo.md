@@ -121,3 +121,68 @@ de que o uso excede a licença geral da aplicação web.
 
 **A regra que fica:** usar essa API com parcimônia, poucas páginas por vez, com
 pausa entre elas. Não é um raspador. Bloqueio não se contorna: espera-se.
+
+---
+
+# CORREÇÃO: Alexandre É filho deles, e está provado
+
+Mandaram-me conferir direito, e ainda bem. **O que escrevi acima, de que o elo de
+Alexandre estava enfraquecido, está errado.** Eu tinha lido rápido demais.
+
+Vasculhando o texto cru que já estava na memória da varredura, achei o documento
+que faltava: **o casamento do próprio Alexandre.**
+
+> *"Ao primeiro dia de Novembro de mil novecentos e dezoito, na Matriz desta
+> Parochia, compareceram perante mim os contrahentes **Alexandre de Araujo Chaves
+> e Raymunda Maria da Conceição**, naturaes e residentes nesta Parochia; **filho
+> legítimo, elle, de João Alves de Araújo Chaves e Marcolina Izabel**; foram
+> testimunhas **Francisco Mello Lima** e Amadeu Catunda da Silva; **ella, de
+> Florencio Rodrigues da Silva, fallecido, e Anna Maria da Conceição, fallecida**;
+> em tudo habelitados segundo o direito canonico e constituição sinodal, se
+> receberam por marido e mulher com palavras de presente"*
+
+**1º de novembro de 1918, Igreja Matriz de Crateús.**
+
+## O que isso resolve de uma vez
+
+**O passo Alexandre → João e Marcionília sobe de pista a provado.** Não é mais
+padrinho nem nome repetido: é o assento de casamento dele dizendo com todas as
+letras de quem era filho legítimo.
+
+**E o sobrenome deixa de ser confusão.** Alves de Araújo, Araújo Chaves e Alves
+de Araújo Chaves são a mesma família. Era por isso que o batismo de 1922 escrevia
+"Alexandre Araújo Chaves": é ele mesmo.
+
+## Dois ancestrais novos, de graça
+
+O assento nomeia também os pais da noiva:
+
+- **Florêncio Rodrigues da Silva**, já falecido em 1918
+- **Anna Maria da Conceição**, já falecida em 1918
+
+São os pais de **Raimunda**, a sua trisavó. Entram como **provados**, pelo mesmo
+documento. E explicam o sobrenome dela: Rodrigues da Silva vem do pai; Maria da
+Conceição, da mãe. Por isso ela aparece ora de um jeito, ora de outro.
+
+## E mais um Melo
+
+**Francisco Mello Lima** foi testemunha do casamento. **É o segundo Melo a
+aparecer no lado da sua mãe**, vinte e um anos antes do casamento de 1939.
+
+Testemunha de casamento, no sertão, raramente é estranho.
+
+## A lição, pela quarta vez hoje
+
+**Eu tinha a resposta na mão e não li.** O texto do casamento de 1918 já estava na
+memória da varredura quando escrevi que o elo estava enfraquecido. Conclui pela
+ausência sem ter esgotado o que já tinha coletado.
+
+**Antes de enfraquecer um degrau, reler tudo o que já foi recolhido.**
+
+## O que fica em aberto
+
+A contradição das datas continua: **Marcionília em 06/06/1921 e Antonia em
+27/09/1921**. Mas agora desconfio da transcrição, não dos papéis: o trecho do
+batismo de Antonia vem com lixo de nota de margem no meio —
+*"nascida aos vinte e sete to = Ju = Chi = A. Maria M. A. Cy = = = P. Anno de
+Casan Teniro de Setembro"*. **A data verdadeira só sai na imagem.**

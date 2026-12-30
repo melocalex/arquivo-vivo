@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 17:30.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 18:34.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -9,7 +9,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 17:30.
 | **família** | a família conta, sem papel |
 | **pista** | uma linha de índice, uma genealogia publicada, um palpite |
 
-**24 passos** fechados: 20 provados e 4 certos.
+**28 passos** fechados: 24 provados e 4 certos.
 
 ---
 
@@ -248,6 +248,71 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 17:30.
 
 ---
 
+## João Alves de Araújo  ·  PROVADO
+**O passo:** Alexandre Alves de Araújo → João Alves de Araújo  ·  posição 30 → 60, 6ª geração
+
+**Por que:** O casamento do próprio Alexandre, em 1º de novembro de 1918, na Igreja Matriz de Crateús. O assento o nomeia filho legítimo de João Alves de Araújo Chaves e Marcolina Izabel, que é a Marcionília Izabel da Silva. Lido na transcrição do acervo em 30/12/2026. Ao primeiro dia de Novembro de mil novecentos e dezoito, na Matriz desta Parochia, compareceram perante mim os contrahentes Alexandre de Araujo Chaves e Raymunda Maria da Conceição, naturaes e residentes nesta Parochia; filho legítimo, elle, de João Alves de Araújo Chaves e Marcolina [Marcionília] Izabel [da Silva]; foram testimunhas Francisco Mello Lima e Amadeu Catunda da Silva; ella, de Florencio Rodrigues da Silva, fallecido, e Anna Maria da Conceição, fallecida; em tudo habelitados segundo o direito canonico e constituição sinodal, se receberam por marido e mulher com palavras de presente.
+
+**O que pesa contra:** Lido na transcrição automática do acervo, não na imagem. A máquina escreve Marcolina onde se espera Marcionília, e o sobrenome dele aparece ora como Alves de Araújo, ora como Araújo Chaves, ora como Alves de Araújo Chaves: são a mesma família, mas convém conferir na imagem. A favor, e é forte: os mesmos João e Marcionília são padrinhos do batismo da filha dele em 1922.
+
+**O que ainda falta:** Conferir o assento na imagem, e subir daqui para os pais de João e de Marcionília.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Antonia, em Crateús | 02/1922 | foto |
+| Casamento em Tauá, de um filho de João Alves de Araújo | 29/11/1929 | transcrição |
+
+---
+
+## Marcionília Izabel da Silva  ·  PROVADO
+**O passo:** Alexandre Alves de Araújo → Marcionília Izabel da Silva  ·  posição 30 → 61, 6ª geração
+**Anos:** 1869 a 1959
+
+**Por que:** O casamento do próprio Alexandre, em 1º de novembro de 1918, na Igreja Matriz de Crateús. O assento o nomeia filho legítimo de João Alves de Araújo Chaves e Marcolina Izabel, que é a Marcionília Izabel da Silva. Lido na transcrição do acervo em 30/12/2026. Ao primeiro dia de Novembro de mil novecentos e dezoito, na Matriz desta Parochia, compareceram perante mim os contrahentes Alexandre de Araujo Chaves e Raymunda Maria da Conceição, naturaes e residentes nesta Parochia; filho legítimo, elle, de João Alves de Araújo Chaves e Marcolina [Marcionília] Izabel [da Silva]; foram testimunhas Francisco Mello Lima e Amadeu Catunda da Silva; ella, de Florencio Rodrigues da Silva, fallecido, e Anna Maria da Conceição, fallecida; em tudo habelitados segundo o direito canonico e constituição sinodal, se receberam por marido e mulher com palavras de presente.
+
+**O que pesa contra:** Lido na transcrição automática do acervo, não na imagem. A máquina escreve Marcolina onde se espera Marcionília, e o sobrenome dele aparece ora como Alves de Araújo, ora como Araújo Chaves, ora como Alves de Araújo Chaves: são a mesma família, mas convém conferir na imagem. A favor, e é forte: os mesmos João e Marcionília são padrinhos do batismo da filha dele em 1922.
+
+**O que ainda falta:** Conferir o assento na imagem, e subir daqui para os pais de João e de Marcionília.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Antonia, em Crateús | 02/1922 | foto |
+| Casamento em Tauá, de um filho de João Alves de Araújo | 29/11/1929 | transcrição |
+
+---
+
+## Florêncio Rodrigues da Silva  ·  PROVADO
+**O passo:** Raimunda Rodrigues da Silva → Florêncio Rodrigues da Silva  ·  posição 31 → 62, 6ª geração
+**Anos:** ?–antes de 1918
+
+**Por que:** O casamento da filha Raimunda, em 1º de novembro de 1918, na Matriz de Crateús, a nomeia filha de Florêncio Rodrigues da Silva, falecido, e Anna Maria da Conceição, falecida. Ao primeiro dia de Novembro de mil novecentos e dezoito, na Matriz desta Parochia, compareceram perante mim os contrahentes Alexandre de Araujo Chaves e Raymunda Maria da Conceição, naturaes e residentes nesta Parochia; filho legítimo, elle, de João Alves de Araújo Chaves e Marcolina [Marcionília] Izabel [da Silva]; foram testimunhas Francisco Mello Lima e Amadeu Catunda da Silva; ella, de Florencio Rodrigues da Silva, fallecido, e Anna Maria da Conceição, fallecida; em tudo habelitados segundo o direito canonico e constituição sinodal, se receberam por marido e mulher com palavras de presente.
+
+**O que pesa contra:** Lido na transcrição automática do acervo, não na imagem. A máquina escreve Marcolina onde se espera Marcionília, e o sobrenome dele aparece ora como Alves de Araújo, ora como Araújo Chaves, ora como Alves de Araújo Chaves: são a mesma família, mas convém conferir na imagem. A favor, e é forte: os mesmos João e Marcionília são padrinhos do batismo da filha dele em 1922.
+
+**O que ainda falta:** Conferir na imagem e procurar o casamento deles em Crateús.
+
+**Documentos:** nenhum ligado a este passo na ficha. Corrigir.
+
+---
+
+## Anna Maria da Conceição  ·  PROVADO
+**O passo:** Raimunda Rodrigues da Silva → Anna Maria da Conceição  ·  posição 31 → 63, 6ª geração
+**Anos:** ?–antes de 1918
+
+**Por que:** O casamento da filha Raimunda, em 1º de novembro de 1918, na Matriz de Crateús, a nomeia filha de Florêncio Rodrigues da Silva, falecido, e Anna Maria da Conceição, falecida. Ao primeiro dia de Novembro de mil novecentos e dezoito, na Matriz desta Parochia, compareceram perante mim os contrahentes Alexandre de Araujo Chaves e Raymunda Maria da Conceição, naturaes e residentes nesta Parochia; filho legítimo, elle, de João Alves de Araújo Chaves e Marcolina [Marcionília] Izabel [da Silva]; foram testimunhas Francisco Mello Lima e Amadeu Catunda da Silva; ella, de Florencio Rodrigues da Silva, fallecido, e Anna Maria da Conceição, fallecida; em tudo habelitados segundo o direito canonico e constituição sinodal, se receberam por marido e mulher com palavras de presente.
+
+**O que pesa contra:** Lido na transcrição automática do acervo, não na imagem. A máquina escreve Marcolina onde se espera Marcionília, e o sobrenome dele aparece ora como Alves de Araújo, ora como Araújo Chaves, ora como Alves de Araújo Chaves: são a mesma família, mas convém conferir na imagem. A favor, e é forte: os mesmos João e Marcionília são padrinhos do batismo da filha dele em 1922.
+
+**O que ainda falta:** Conferir na imagem e procurar o casamento deles em Crateús.
+
+**Documentos:** nenhum ligado a este passo na ficha. Corrigir.
+
+---
+
 ## José Francisco de Sousa  ·  PROVADO
 **O passo:** Maria Joaquina de Sousa → José Francisco de Sousa  ·  posição 43 → 86, 7ª geração
 **Anos:** ?–?
@@ -447,12 +512,10 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 17:30.
 | pos | pessoa | nível | o que falta |
 |---|---|---|---|
 | 14 | Veríssimo Bezerra dos Santos | PROVÁVEL | A certidão de Graça. O óbito dela é posterior a 2015, fim da coleção do Piauí no FamilySearch, mas o nascimento e o casamento dela caem dentro da cole |
-| 16 | Candido Pinto de Melo | PISTA | A certidão em inteiro teor do assento nº 1084, pedida ao Cartório de Inhuçu em 28/12/2026, ou a imagem DGS 008162409, item 23, imagem 92, num Centro F |
+| 16 | Candido Pinto de Melo | PISTA | O casamento de Cândido, em São Benedito, 1876-1877: achado pela busca de texto completo em 30/12/2026 (ark 3:1:3Q9M-CSKR-7QB4-B), com o nome dele dent |
 | 17 | Francisca Rodrigues de Farias | PISTA | O mesmo assento nº 1084. |
 | 22 | José Gonçalves Alves dos Santos | PISTA | O casamento de Raimundo e Izabel, em Valença. |
 | 23 | Raimunda Maria da Conceição | PISTA | O casamento de Raimundo e Izabel, em Valença. |
-| 60 | João Alves de Araújo | PISTA | O casamento de Alexandre e Raimunda, que nomeia os pais dos dois. |
-| 61 | Marcionília Izabel da Silva | PISTA | O casamento de Alexandre e Raimunda, que nomeia os pais dos dois. |
 | 120 | João Vieira | PISTA |  |
 | 121 | Maria Constantina de Carvalho | PISTA |  |
 | 122 | Damasceno | PISTA |  |
