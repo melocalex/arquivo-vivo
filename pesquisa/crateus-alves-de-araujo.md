@@ -186,3 +186,75 @@ A contradição das datas continua: **Marcionília em 06/06/1921 e Antonia em
 batismo de Antonia vem com lixo de nota de margem no meio —
 *"nascida aos vinte e sete to = Ju = Chi = A. Maria M. A. Cy = = = P. Anno de
 Casan Teniro de Setembro"*. **A data verdadeira só sai na imagem.**
+
+---
+
+# A família é de IPU. E são seis filhos.
+
+Minerando o texto já capturado, sem tocar na API bloqueada, achei o assento que
+dá a origem da família.
+
+**Fevereiro de 1924, Igreja Matriz de Crateús:**
+
+> *"compareceram perante mim os contrahentes **José Gregorio da Silva e Izabel
+> Araújo Chaves**; elle com vinte e seis annos, filho legítimo de **Gregorio da
+> Silva Pedro e Briolanda Ribeiro Lima**; ella com vinte e sete annos, filha
+> legítima de **João Alves de Araújo e Marcimilia Izabel da Silva**, são
+> **naturaes da freguezia de Ipú** e residentes nesta Parochia"*
+
+## Duas coisas de peso
+
+**1. Izabel Araújo Chaves é a quinta filha**, nascida por volta de 1897. E ela
+assina **Araújo Chaves**, igual ao irmão Alexandre. O sobrenome da casa é esse.
+
+**2. "Naturaes da freguezia de Ipú."** A família **não é originária de Crateús**.
+Veio de **Ipu**.
+
+## Os seis filhos de João e Marcionília
+
+| Nasc. aprox. | Quem | Casou |
+|---|---|---|
+| ~1890s | **Alexandre de Araújo Chaves** | 01/11/1918, c/ Raymunda Maria da Conceição |
+| ~1897 | **Izabel Araújo Chaves** | fev/1924, c/ José Gregorio da Silva |
+| ~1901 | **Tereza Alves Rodrigues** | 05/07/1935, c/ Julio Rodrigues de Paiva |
+| ~1903 | **Francisco Alves da Silva** | 27/09/1934, c/ Roza Antonia de Vasconcelles |
+| ~1907 | **Maria Alves da Silva** | 27/11/1928, c/ José da Silva Pedro |
+| — | **Raimundo Alves da Silva** | 26/07/1939, c/ **Maria de Melo Vieira** |
+
+Repare que os filhos assinam de três jeitos — **Araújo Chaves**, **Alves da
+Silva**, **Alves Rodrigues** — e são todos da mesma casa. No sertão o sobrenome
+era escolha, não herança fixa.
+
+## Duas irmãs entraram na mesma família
+
+**Izabel** casou com filho de **Gregório da Silva Pedro** em 1924.
+**Maria** casou com filho de **João da Silva Pedro** em 1928, **com dispensa de
+consanguinidade em terceiro grau colateral**.
+
+Duas casas trocando filhos, e já aparentadas antes. O mesmo padrão dos Coelho no
+Piauí, em escala menor.
+
+## E agora o que liga os dois lados da sua família
+
+**Ipu fica colado em Ipueiras.** E Ipueiras é onde está a família **Pinto de
+Mello** do lado do seu pai — Gonçalo, Ângelo, Cândido.
+
+Mais: na busca por *"Angelo Pinto de Mello"*, um dos 23 resultados é
+**"Registros de casamentos paroquiais: Ipu, Ceará, 1884-1889"**.
+
+Então:
+
+- o lado da sua **mãe** vem de **Ipu**
+- o lado do seu **pai** aparece em **Ipueiras** e, pelo menos uma vez, em **Ipu**
+- as duas freguesias são vizinhas, na mesma serra
+
+**Pela primeira vez os dois lados da sua família estão no mesmo pedaço de mapa,
+na mesma época.** Não é prova de parentesco. É o lugar onde procurar.
+
+## O caminho, quando a API liberar
+
+1. **Casamentos paroquiais de Ipu, 1884-1889** — procurar os Alves de Araújo e
+   os Pinto de Mello no mesmo livro.
+2. O casamento de **João Alves de Araújo com Marcionília Izabel da Silva**, que
+   deve ser em **Ipu**, por volta de 1890, e nomeia os pais dos dois.
+3. Seguir **Maria de Melo Vieira** e os **Vieira da Macena**.
