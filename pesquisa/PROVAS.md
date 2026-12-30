@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:44.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:53.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -9,7 +9,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:44.
 | **família** | a família conta, sem papel |
 | **pista** | uma linha de índice, uma genealogia publicada, um palpite |
 
-**24 passos** fechados: 20 provados e 4 certos.
+**26 passos** fechados: 22 provados e 4 certos.
 
 ---
 
@@ -350,6 +350,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:44.
 | documento | data | como foi lido |
 |---|---|---|
 | Batismo de Valério, neto, em Oeiras | 29/06/1798 | foto |
+| Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
 
 ---
 
@@ -368,6 +369,42 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:44.
 | documento | data | como foi lido |
 |---|---|---|
 | Batismo de Valério, neto, em Oeiras | 29/06/1798 | foto |
+
+---
+
+## Domingos Coelho  ·  PROVADO
+**O passo:** Valério Coelho Rodrigues → Domingos Coelho  ·  posição 692 → 1384, 11ª geração
+**Anos:** ?–?
+
+**Por que:** O batismo do próprio Valério, lido por mim na imagem em 30/12/2026. O assento o nomeia filho de Domingos Coelho e de sua mulher Águeda Rodrigues, moradores no lugar do Assento, freguesia de São Salvador do Paço de Sousa. Vallerio filho de Domingos Coelho e de sua molher Agueda Rodrigues, do lugar do Assento, nasceo aos tres dias do mes de Setembro do anno de mil sete centos e treze, foi baptizado nesta Igreja Parochial de seus pays aos sinco dias do dito mes por mim Manoel Pinto Rebello, Coadjutor desta Igreja. Forão padrinhos o Licenciado Manoel de Souza e Maria, filha-família de João Martins e de sua molher Catharina de Souza, freguezes desta Igreja e moradores no lugar do Assento; testemunhas Luis da Sylva e Thereza Solteira.
+
+**O que pesa contra:** A letra é boa e a linha da filiação está limpa, sem borrão. O nome do batizando aparece como Vallerio, com dois L. O dia exato do batismo, aos cinco, e parte do nome do padrinho ficam na dobra da página e eu os li com menos segurança; a filiação, não. A data de nascimento, 3 de setembro de 1713, bate exatamente com a que a associação publica.
+
+**O que ainda falta:** Subir daqui: o batismo do próprio Domingos, de 1683, e o de Águeda, de 1680, estão no livro anterior da mesma paróquia, Registos de baptismos de Paço de Sousa, 9 de novembro de 1642 a 11 de maio de 1686, também aberto no Digitarq.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
+
+---
+
+## Águeda Rodrigues  ·  PROVADO
+**O passo:** Valério Coelho Rodrigues → Águeda Rodrigues  ·  posição 692 → 1385, 11ª geração
+**Anos:** ?–?
+
+**Por que:** O batismo do próprio Valério, lido por mim na imagem em 30/12/2026. O assento o nomeia filho de Domingos Coelho e de sua mulher Águeda Rodrigues, moradores no lugar do Assento, freguesia de São Salvador do Paço de Sousa. Vallerio filho de Domingos Coelho e de sua molher Agueda Rodrigues, do lugar do Assento, nasceo aos tres dias do mes de Setembro do anno de mil sete centos e treze, foi baptizado nesta Igreja Parochial de seus pays aos sinco dias do dito mes por mim Manoel Pinto Rebello, Coadjutor desta Igreja. Forão padrinhos o Licenciado Manoel de Souza e Maria, filha-família de João Martins e de sua molher Catharina de Souza, freguezes desta Igreja e moradores no lugar do Assento; testemunhas Luis da Sylva e Thereza Solteira.
+
+**O que pesa contra:** A letra é boa e a linha da filiação está limpa, sem borrão. O nome do batizando aparece como Vallerio, com dois L. O dia exato do batismo, aos cinco, e parte do nome do padrinho ficam na dobra da página e eu os li com menos segurança; a filiação, não. A data de nascimento, 3 de setembro de 1713, bate exatamente com a que a associação publica.
+
+**O que ainda falta:** Subir daqui: o batismo do próprio Domingos, de 1683, e o de Águeda, de 1680, estão no livro anterior da mesma paróquia, Registos de baptismos de Paço de Sousa, 9 de novembro de 1642 a 11 de maio de 1686, também aberto no Digitarq.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
 
 ---
 
@@ -457,8 +494,6 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:44.
 | 121 | Maria Constantina de Carvalho | PISTA |  |
 | 122 | Damasceno | PISTA |  |
 | 172 | Raimundo Marques de Sousa | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. |
-| 1384 | Domingos Coelho | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
-| 1385 | Águeda Rodrigues | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
 | 1386 | Hilário Vieira de Carvalho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 1387 | Maria do Rego Monteiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2768 | Francisco Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
