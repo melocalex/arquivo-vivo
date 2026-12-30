@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 18:42.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:06.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -9,7 +9,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 18:42.
 | **família** | a família conta, sem papel |
 | **pista** | uma linha de índice, uma genealogia publicada, um palpite |
 
-**28 passos** fechados: 24 provados e 4 certos.
+**30 passos** fechados: 24 provados e 6 certos.
 
 ---
 
@@ -507,6 +507,42 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 18:42.
 
 ---
 
+## Domingos Coelho  ·  CERTO
+**O passo:** Valério Coelho Rodrigues → Domingos Coelho  ·  posição 692 → 1384, 11ª geração
+**Anos:** 1683 a 1721
+
+**Por que:** O batismo do próprio Valério, lido por mim na imagem em 30/12/2026. O assento o nomeia filho de Domingos Coelho e de sua mulher Águeda Rodrigues, moradores no lugar do Assento, freguesia de São Salvador do Paço de Sousa. Vallerio filho de Domingos Coelho e de sua molher Agueda Rodrigues, do lugar do Assento, nasceo aos tres dias do mes de Setembro do anno de mil sete centos e treze, foi baptizado nesta Igreja Parochial de seus pays aos sinco dias do dito mes por mim Manoel Pinto Rebello, Coadjutor desta Igreja. Forão padrinhos o Licenciado Manoel de Souza e Maria, filha-família de João Martins e de sua molher Catharina de Souza, freguezes desta Igreja e moradores no lugar do Assento; testemunhas Luis da Sylva e Thereza Solteira. A PONTE APARECEU. O processo de genere de 1793, dos cinco netos de Valério pelo lado dos Sousa Machado, corrido em Oeiras, diz em três lugares que Valério Coelho Rodrigues era natural da FREGUESIA DE PENAFIEL, BISPADO DO PORTO. Primeiro na carta requisitória vinda da Bahia, que é o instrumento oficial do processo: 'avós maternos de Valério Coelho Rodrigues da Freguesia de Penafiel Bispado de Porto e sua mulher Domiciana Vieira de Carvalho'. Depois na testemunha Caetano de Cea de Figueredo, 65 anos, capitão graduado, que o conhecia havia mais de trinta anos: 'homem branco e natural segundo ouviu dizer da freguesia de Penafiel Bispado de Porto'. E na testemunha Francisco Vieira de Sá, 30 anos, que o conhecia havia vinte e quatro: 'natural da freguesia de Penafiel Bispado digo da freguesia de Penafiel, Bispado de Porto'. Paço de Sousa é freguesia do concelho de Penafiel, bispado do Porto. Some-se a isso que o nome dele é a soma dos dois pais: COELHO de Domingos Coelho, RODRIGUES de Águeda Rodrigues. E que o assento de 1713 o dá nascido no lugar do ASSENTO, que é onde Domingos Coelho morava. Lido por mim na transcrição publicada em 30/12/2026, conferida linha a linha no PDF de 2024 da associação, páginas 15 a 19. A pista veio de outro agente; a conferência é minha.
+
+**O que pesa contra:** Três coisas pesam contra, e nenhuma é pequena. PRIMEIRA: nenhuma testemunha diz Paço de Sousa. Dizem Penafiel, que é o concelho, não a freguesia. Penafiel tem dezenas de freguesias, e outro Valério nascido em outra delas é possível. SEGUNDA: a testemunha Caetano diz expressamente 'segundo ouviu dizer', ou seja, é de ouvir falar, não de ciência própria. Só Francisco Vieira de Sá afirma direto. TERCEIRA: li a transcrição publicada, não a imagem do original, que está no Arquivo Público do Maranhão. Por isso o passo sobe a certo e não a provado. O que o fecharia: a imagem do processo de 1793 no APEM, ou qualquer papel brasileiro que escreva Paço de Sousa com todas as letras.
+
+**O que ainda falta:** A imagem do processo de genere de 1793 no Arquivo Público do Maranhão, ou um documento brasileiro que diga Paço de Sousa por extenso. Contato do APEM: apem@cultura.ma.gov.br, Rua de Nazaré 218, São Luís.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
+
+---
+
+## Águeda Rodrigues  ·  CERTO
+**O passo:** Valério Coelho Rodrigues → Águeda Rodrigues  ·  posição 692 → 1385, 11ª geração
+**Anos:** 1680–?
+
+**Por que:** O batismo do próprio Valério, lido por mim na imagem em 30/12/2026. O assento o nomeia filho de Domingos Coelho e de sua mulher Águeda Rodrigues, moradores no lugar do Assento, freguesia de São Salvador do Paço de Sousa. Vallerio filho de Domingos Coelho e de sua molher Agueda Rodrigues, do lugar do Assento, nasceo aos tres dias do mes de Setembro do anno de mil sete centos e treze, foi baptizado nesta Igreja Parochial de seus pays aos sinco dias do dito mes por mim Manoel Pinto Rebello, Coadjutor desta Igreja. Forão padrinhos o Licenciado Manoel de Souza e Maria, filha-família de João Martins e de sua molher Catharina de Souza, freguezes desta Igreja e moradores no lugar do Assento; testemunhas Luis da Sylva e Thereza Solteira. A PONTE APARECEU. O processo de genere de 1793, dos cinco netos de Valério pelo lado dos Sousa Machado, corrido em Oeiras, diz em três lugares que Valério Coelho Rodrigues era natural da FREGUESIA DE PENAFIEL, BISPADO DO PORTO. Primeiro na carta requisitória vinda da Bahia, que é o instrumento oficial do processo: 'avós maternos de Valério Coelho Rodrigues da Freguesia de Penafiel Bispado de Porto e sua mulher Domiciana Vieira de Carvalho'. Depois na testemunha Caetano de Cea de Figueredo, 65 anos, capitão graduado, que o conhecia havia mais de trinta anos: 'homem branco e natural segundo ouviu dizer da freguesia de Penafiel Bispado de Porto'. E na testemunha Francisco Vieira de Sá, 30 anos, que o conhecia havia vinte e quatro: 'natural da freguesia de Penafiel Bispado digo da freguesia de Penafiel, Bispado de Porto'. Paço de Sousa é freguesia do concelho de Penafiel, bispado do Porto. Some-se a isso que o nome dele é a soma dos dois pais: COELHO de Domingos Coelho, RODRIGUES de Águeda Rodrigues. E que o assento de 1713 o dá nascido no lugar do ASSENTO, que é onde Domingos Coelho morava. Lido por mim na transcrição publicada em 30/12/2026, conferida linha a linha no PDF de 2024 da associação, páginas 15 a 19. A pista veio de outro agente; a conferência é minha.
+
+**O que pesa contra:** Três coisas pesam contra, e nenhuma é pequena. PRIMEIRA: nenhuma testemunha diz Paço de Sousa. Dizem Penafiel, que é o concelho, não a freguesia. Penafiel tem dezenas de freguesias, e outro Valério nascido em outra delas é possível. SEGUNDA: a testemunha Caetano diz expressamente 'segundo ouviu dizer', ou seja, é de ouvir falar, não de ciência própria. Só Francisco Vieira de Sá afirma direto. TERCEIRA: li a transcrição publicada, não a imagem do original, que está no Arquivo Público do Maranhão. Por isso o passo sobe a certo e não a provado. O que o fecharia: a imagem do processo de 1793 no APEM, ou qualquer papel brasileiro que escreva Paço de Sousa com todas as letras.
+
+**O que ainda falta:** A imagem do processo de genere de 1793 no Arquivo Público do Maranhão, ou um documento brasileiro que diga Paço de Sousa por extenso. Contato do APEM: apem@cultura.ma.gov.br, Rua de Nazaré 218, São Luís.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
+
+---
+
 # O que continua em aberto
 
 | pos | pessoa | nível | o que falta |
@@ -519,8 +555,6 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 18:42.
 | 172 | Raimundo Marques de Sousa | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. |
 | 694 | Eugenio de Macedo Silva | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 695 | Joana Maria do Nascimento | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
-| 1384 | Domingos Coelho | PROVÁVEL | Achar o documento brasileiro que diga Valério natural de Paço de Sousa. FALTA A PONTE. O assento de 1713 prova que um Vallerio, filho de Domingos Coel |
-| 1385 | Águeda Rodrigues | PROVÁVEL | Achar o documento brasileiro que diga Valério natural de Paço de Sousa. FALTA A PONTE. O assento de 1713 prova que um Vallerio, filho de Domingos Coel |
 | 1386 | Hilário Vieira de Carvalho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 1387 | Maria do Rego Monteiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 1388 | Antônio Rabelo de Macedo | PISTA | Achar o assento. A associação não cita fonte para este degrau. |

@@ -154,3 +154,110 @@ imagem. É trabalho de uma sessão e deve dar certo.
 2. **Eu declarei uma ausência a partir de quatro imagens.** É o mesmo erro que já tinha
    cometido em Oeiras, quando dei o batismo de Genoveva por inexistente sem ter aberto o
    livro 9. "Não achei" não é "não está", e só vale depois de varrer de ponta a ponta.
+
+---
+
+# A PONTE APARECEU, e estava dentro de casa
+
+30/12/2026, à noite. Outro agente apontou o lugar; a conferência abaixo é minha,
+linha a linha, no PDF de 2024 que já estava no nosso disco desde o começo.
+
+**Eu tinha escrito que faltava um documento brasileiro dizendo Valério natural de
+Portugal. Ele existe, e é de 1793.**
+
+## O processo de genere de 1793
+
+Cinco netos de Valério pelo lado dos **Sousa Machado** — Valério, Francisco,
+Manoel, José e Antônio — correram processo de genere em Oeiras, em agosto de
+1793. O processo diz, em **três lugares**, de onde o avô materno era:
+
+**Na carta requisitória, que é o instrumento oficial vindo da Bahia:**
+
+> *"...e [avós] maternos de **Valério Coelho Rodrigues da Freguesia de Penafiel
+> Bispado de Porto** e sua mulher Domiciana Vieira de Carvalho natural da
+> sobredita freguesia e cidade de Oeiras Piauí, para refazerem diligencias de
+> genere..."*
+
+**Na testemunha Caetano de Cea de Figueredo**, 65 anos, capitão graduado do Terço
+de Infantaria, da governança da cidade, que o conhecia havia mais de trinta anos:
+
+> *"...conheceu Valério Coelho Rodrigues, avô materno dos habilitandos exercendo
+> o **cargo de Juiz ordinário nesta cidade**, vivendo das suas fazendas que
+> possuía, homem branco e **natural segundo ouviu dizer da freguesia de Penafiel
+> Bispado de Porto**"*
+
+**Na testemunha Francisco Vieira de Sá**, 30 anos, que o conhecia havia 24:
+
+> *"...Valério Coelho Rodrigues avô materno dos habilitandos foi pessoa bem
+> conhecida dele testemunha por ter servido nas ocupações... nesta capitania,
+> homem branco e vivia de suas fazendas de gados que possuía, **natural da
+> freguesia de Penafiel Bispado digo da freguesia de Penafiel, Bispado de
+> Porto**"*
+
+## Por que isso fecha, quase
+
+**Paço de Sousa é freguesia do concelho de Penafiel, bispado do Porto.**
+
+E há duas coincidências que não são coincidência:
+
+**O nome dele é a soma dos dois pais.** Coelho vem de Domingos **Coelho**;
+Rodrigues vem de Águeda **Rodrigues**. É assim que se formava nome no Minho.
+
+**O assento de 1713 o dá nascido no lugar do ASSENTO** — que é exatamente onde
+Domingos Coelho morava, conforme o registro de casamento de 1708.
+
+## O que ainda pesa contra, e não é pouco
+
+**Nenhuma testemunha diz Paço de Sousa.** Dizem **Penafiel**, que é o concelho.
+Penafiel tem dezenas de freguesias, e outro Valério nascido noutra delas é
+possível.
+
+**Caetano diz expressamente "segundo ouviu dizer".** É de ouvir falar. Só
+Francisco Vieira de Sá afirma direto.
+
+**Li a transcrição publicada, não a imagem**, que está no Arquivo Público do
+Maranhão.
+
+**Por isso o passo sobe de provável a CERTO, e não a provado.**
+
+## O que fecharia
+
+A imagem do processo de 1793 no APEM — `apem@cultura.ma.gov.br`, Rua de Nazaré
+218, São Luís — ou qualquer papel brasileiro que escreva **Paço de Sousa** por
+extenso.
+
+## E de quebra, a vida dele
+
+Valério não era um colono qualquer. Pelo processo de 1793 ele foi **Juiz
+Ordinário de Oeiras**, capital da capitania, e homem **"dos da governança"**.
+Vivia das fazendas de gado que possuía.
+
+E nenhuma das testemunhas disse ter ouvido **"fama ou rumor que possa servir de
+prejuízo aos habilitandos"** — fórmula que, num processo de genere, atesta limpeza
+de sangue e bom nome diante da Igreja.
+
+## A casa de onde ele saiu
+
+**Domingos Coelho**, o pai, nasceu em **7 de setembro de 1683** no lugar do
+Assento, batizado no dia 14 na Igreja do Salvador; padrinhos Manoel Ferreira e
+Maria, filha de Jerônimo Coelho.
+
+**Águeda Rodrigues**, a mãe, nasceu em **18 de fevereiro de 1680** no lugar
+Covello, batizada no dia 23 pelo Frei André da Cruz; padrinhos Bento Miguel e sua
+mulher Domingas Cardoso, de São Martinho.
+
+Casaram em **17 de setembro de 1708**, na Igreja do Salvador. Tiveram **cinco
+filhos**, três mulheres e dois homens.
+
+**Domingos morreu em 17 de fevereiro de 1721, com apenas 37 anos. No registro de
+óbito consta que era POBRE.**
+
+**Valério ficou órfão de pai aos sete anos.** Saiu de uma casa pobre de Paço de
+Sousa e morreu Juiz Ordinário em Oeiras, dono de fazendas de gado no Canindé.
+
+## Duas divergências de data para resolver na imagem
+
+- Domingos: o site da associação dá **14/02/1683**; o livro da mesma associação
+  dá **7 de setembro de 1683**, batizado no dia 14.
+- Valério: a página 15 do livro dá a morte em **6 de outubro de 1782**, com 69
+  anos; a árvore do mesmo livro dá **1783**.
