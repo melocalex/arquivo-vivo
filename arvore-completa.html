@@ -992,6 +992,7 @@ body[data-modo=mapa] .legenda{background:#fff;border:1px solid #9fb3d9;border-ra
       <div class="ctlV" id="ctlMapa" data-ctl="mapa" hidden></div>
       <button type="button" class="chave" id="bIrmaos" role="switch" aria-checked="true" hidden><i aria-hidden="true"></i><span class="lg">Mostrar irmãos</span><span class="cu">Irmãos</span></button>
       <button type="button" class="chave" id="bPistas" role="switch" aria-checked="true"><i aria-hidden="true"></i><span class="lg">Mostrar pistas</span><span class="cu">Pistas</span></button>
+      <button type="button" class="chave" id="bFundo" role="switch" aria-checked="false" title="Acima do nono avô quase tudo é genealogia publicada, sem assento lido."><i aria-hidden="true"></i><span class="lg">Mostrar além do nono avô</span><span class="cu">Nono avô</span></button>
     </div>
     <details class="legenda" id="legenda" open><summary>Legenda</summary><div id="legendaCorpo"></div></details>
     <div class="mapinha" id="mapinha" hidden><svg id="svgMapinha" role="img" aria-label="Mapinha. Clique para pular para outra parte da árvore."></svg></div>
@@ -1051,12 +1052,19 @@ const estado = {
   aba: 'arvore',
   modo: ['leque', 'arvore', 'datas', 'mapa'].includes(guarda.le('modo')) ? guarda.le('modo') : 'leque',
   pistas: true, esconder: !!FAM.sem_vivos, geracoes: 10, sel: null, fechados: new Set(),
-  irmaos: guarda.le('irmaos') !== 'nao', irmX: new Set(), irm: null // irmX: as pessoas que fogem da regra geral
+  irmaos: guarda.le('irmaos') !== 'nao', irmX: new Set(), irm: null, // irmX: as pessoas que fogem da regra geral
+  fundo: guarda.le('fundo') === 'sim' // acima do nono avô só com o botão ligado
 };
 
 const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
 const ger = pos => 32 - Math.clz32(pos);
 const MAXG = Math.max(...[...PES.keys()].map(ger));
+/* O nono avô é a geração 11: pai 2, avô 3, bisavô 4, e assim por diante.
+   Acima dele quase tudo é pista de genealogia publicada, sem assento lido,
+   então fica escondido até alguém pedir. */
+const GER_NONO = 11;
+const teto = () => estado.fundo ? MAXG : Math.min(MAXG, GER_NONO);
+const alemDoNono = pos => !estado.fundo && ger(pos) > GER_NONO; // true = está escondido agora
 const ramo = pos => ger(pos) < 3 ? 0 : pos >> (ger(pos) - 3);
 const eMulher = pos => { const p = PES.get(pos); return p && p.sexo ? p.sexo === 'F' : pos % 2 === 1; };
 /* Um ramo por avô ou avó. O nome vem do familia.json ou dos sobrenomes. */
@@ -1517,8 +1525,8 @@ const leque = {
   /* ---- Medidas: em que posição o leque abre e a grossura de cada anel ---- */
   rel(pos) { return ger(pos) - ger(this.raiz) + 1; },
   dentro(pos, r = this.raiz) { return ger(pos) >= ger(r) && pos >> (ger(pos) - ger(r)) === r; },
-  temPais: pos => [2 * pos, 2 * pos + 1].some(q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q))),
-  fundo(r) { let m = 1; for (const c of casas(MAXG, estado.pistas).values()) if (c.tipo === 'pessoa' && this.dentro(c.pos, r)) m = Math.max(m, ger(c.pos) - ger(r) + 1); return m; },
+  temPais: pos => [2 * pos, 2 * pos + 1].some(q => PES.has(q) && !FORA.has(q) && !alemDoNono(q) && (estado.pistas || !ePista(q))),
+  fundo(r) { let m = 1; for (const c of casas(teto(), estado.pistas).values()) if (c.tipo === 'pessoa' && this.dentro(c.pos, r)) m = Math.max(m, ger(c.pos) - ger(r) + 1); return m; },
 
   medidas(G) {
     const { w, h } = this.vista.tamanho(), cel = celular();
@@ -1570,7 +1578,7 @@ const leque = {
     const fundo = this.fundo(this.raiz);
     if (!this.quer || estado.geracoes !== this.mostradas) this.quer = estado.geracoes; // foi o usuário que mudou
     const G = estado.geracoes = this.mostradas = Math.min(this.quer, fundo); this.fundoR = fundo;
-    this.C = new Map([...casas(ger(this.raiz) - 1 + G, estado.pistas)].filter(([p]) => this.dentro(p)));
+    this.C = new Map([...casas(Math.min(teto(), ger(this.raiz) - 1 + G), estado.pistas)].filter(([p]) => this.dentro(p)));
     this.medidas(G); this.apelida();
     const m = new Map(), out = new Map(), A0 = 90 - this.abre / 2, A1 = 90 + this.abre / 2, r = this.raiz, tem = q => this.C.get(q)?.tipo === 'pessoa';
     const eixo = this.eixo = 90;
@@ -2193,7 +2201,7 @@ const datas = (() => {
   /* ---------- 4. As linhas, em ordem ----------
      Cada casal fica junto, e logo abaixo vêm os pais dele e depois os pais dela: quem desce a página volta no tempo. */
   const op = { ramo: 0, irmaos: false };
-  const usa = q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q));
+  const usa = q => PES.has(q) && !FORA.has(q) && !alemDoNono(q) && (estado.pistas || !ePista(q));
   function casais(r) {
     if (!r) return [[1], [2, 3].filter(usa)].filter(c => c.length);
     const l = [[r].filter(usa)], anda = a => { const c = [2 * a, 2 * a + 1].filter(usa); if (c.length) { l.push(c); c.forEach(anda); } };
@@ -2401,7 +2409,7 @@ const datas = (() => {
   }
   let feito = null;
   function marcaAno(forca) {
-    const chave = `${ano}|${op.ramo}|${estado.pistas}|${estado.esconder}`; if (!forca && feito === chave) return; feito = chave;
+    const chave = `${ano}|${op.ramo}|${estado.pistas}|${estado.esconder}|${estado.fundo}`; if (!forca && feito === chave) return; feito = chave;
     const n = conta(ano), ct = contagem(n), a = ano, hoje = a >= HOJE;
     for (const r of linhas) { const e = r.irm && r.v.vivo ? '' : noAno(r.v, a); if (r.e !== e) { r.e = e; r.rot.classList.toggle('certo', e === 'certo'); r.rot.classList.toggle('talv', e === 'talvez'); } }
     $('b', pega).textContent = a; pega.setAttribute('aria-valuenow', a); pega.setAttribute('aria-valuetext', `Em ${a}: ${ct}`);
@@ -2654,7 +2662,7 @@ const mapa = (() => {
     for (const [s, l] of LUG) { const r = reg(regDe(l)), o = { slug: s, nome: l.nome, l, reg: r, X: l.lon, Y: my(l.lat), aprox: aprox(l), gente: [], papeis: papeis.get(s) || 0, v: 0, alvo: 0, par: null, juntos: [] }; lugs.set(s, o); r.lugs.push(o); }
     anoMin = 9999; anoMax = 0;
     for (const p of D.pessoas) {
-      if (VIVOS.has(p.pos) || (ePista(p.pos) && !estado.pistas)) continue;
+      if (VIVOS.has(p.pos) || alemDoNono(p.pos) || (ePista(p.pos) && !estado.pistas)) continue;
       const m = new Map(), paradas = [], par = lug => { if (!m.has(lug)) m.set(lug, { pos: p.pos, lug, reg: lug.reg, nasceu: null, morreu: null, viveu: [], citada: [], ano: null }); return m.get(lug); };
       const vida = (z, c) => {
         const lug = z?.lugar && lugs.get(z.lugar), s = String(z?.texto || ''); if (!lug) return;
@@ -2790,7 +2798,7 @@ const mapa = (() => {
   const visivel = q => (!est.ramo || ramo(q.pos) === est.ramo) && (est.ano == null || (q.ano != null && q.ano <= est.ano));
 
   function constroi() {
-    const ch = [estado.pistas, estado.esconder, innerWidth >= 1400, cel, W, H].join(); if (ch === feito) return; feito = ch;
+    const ch = [estado.pistas, estado.esconder, estado.fundo, innerWidth >= 1400, cel, W, H].join(); if (ch === feito) return; feito = ch;
     junta(); if (!geo) abreGeo(); svg.style.setProperty('--rN', LR() + 'px');
     G = null; svg.replaceChildren(defsPadroes('mp')); G = S('g'); svg.append(G);
     const cam = {}; for (const k of ['fios', 'halos', 'arcos', 'textos', 'pts', 'nomes', 'rots', 'anosV']) G.append(cam[k] = S('g', { class: 'm-' + k }));
@@ -3430,7 +3438,7 @@ const arvore = {
     return out;
   },
   calcula() {
-    this.C = casas(MAXG, estado.pistas); this.aperto = new Set();
+    this.C = casas(teto(), estado.pistas); this.aperto = new Set();
     let out = this.arruma();
     for (let i = 0; i < 5; i++) { const s = sobrinhosApertados(out); if (!s.size) break; s.forEach(k => this.aperto.add(k)); out = this.arruma(); }
     this.degraus = alturas(out, this.fam);
@@ -3875,7 +3883,7 @@ function htmlCaminho(pos) {
 }
 
 function htmlFamilia(pos) {
-  const p = PES.get(pos), r = [], usa = q => PES.has(q) && !FORA.has(q) && (estado.pistas || !ePista(q));
+  const p = PES.get(pos), r = [], usa = q => PES.has(q) && !FORA.has(q) && !alemDoNono(q) && (estado.pistas || !ePista(q));
   const pai = 2 * pos, mae = pai + 1, lin = [];
   if (usa(pai)) lin.push(['Pai', chipPessoa(pai)]); if (usa(mae)) lin.push(['Mãe', chipPessoa(mae)]);
   if (pos > 1) {
@@ -4301,7 +4309,7 @@ function botoes() {
   $$('[data-ctl]').forEach(e => { e.hidden = e.dataset.ctl !== estado.modo; }); $('#mapinha').hidden = estado.modo !== 'arvore'; $('#legenda').classList.toggle('baixo', estado.modo === 'arvore');
   for (const [k, v] of Object.entries(JEITOS)) palcoDe(v).toggleAttribute('hidden', estado.modo !== k);
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
-  $('#bPistas').setAttribute('aria-checked', estado.pistas);
+  $('#bPistas').setAttribute('aria-checked', estado.pistas); $('#bFundo').setAttribute('aria-checked', estado.fundo);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
   $('#bVivos').setAttribute('aria-pressed', estado.esconder); $('#bVivos span').textContent = estado.esconder ? 'Mostrar vivos' : 'Esconder vivos';
 }
@@ -4351,6 +4359,14 @@ $('#aFechar').addEventListener('click', () => arvore.tudo(false));
 $('#bPistas').addEventListener('click', () => {
   estado.pistas = !estado.pistas; botoes(); if (!estado.pistas && ePista(estado.sel)) fechaPainel();
   const v = atual(), t = v.vista.tocado; v.desenha('muda', t && v === arvore ? (estado.sel || 1) : null); if (!t) { v.cabe(); if (estado.sel) setTimeout(() => traz(v, estado.sel, false), 480); }
+});
+$('#bFundo').addEventListener('click', () => {
+  estado.fundo = !estado.fundo; guarda.poe('fundo', estado.fundo ? 'sim' : 'nao');
+  if (!estado.fundo && estado.sel && ger(estado.sel) > GER_NONO) fechaPainel();
+  botoes();
+  // os outros jeitos se refazem sozinhos: a chave de cache deles inclui estado.fundo
+  const v = atual(), t = v.vista.tocado; v.desenha('muda', t && v === arvore ? (estado.sel || 1) : null); if (!t) v.cabe();
+  avisa(estado.fundo ? 'As gerações acima do nono avô estão à mostra.' : 'As gerações acima do nono avô foram escondidas.');
 });
 $('#bIrmaos').addEventListener('click', () => {
   estado.irmaos = !estado.irmaos; estado.irmX.clear(); guarda.poe('irmaos', estado.irmaos ? 'sim' : 'nao'); botoes();
