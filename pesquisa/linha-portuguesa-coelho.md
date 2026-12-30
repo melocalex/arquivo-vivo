@@ -65,3 +65,47 @@ que estão abertos na internet.
 
 **Para subir de pista a provado basta abrir esses livros e ler.** É trabalho de uma sessão, e
 é a coisa mais barata que sobrou na árvore inteira.
+
+---
+
+# O lado da Cristina Maria de Jesus, e o Caramuru
+
+Puxado em 30/12/2026 do relatório de ancestrais da ficha **#759**. **26 ancestrais.**
+
+Cristina, mulher de José Rodrigues Coelho, é da **freguesia de Natuba, hoje Nova Soure, Bahia**,
+filha de **Eugenio de Macedo Silva** (1710-1790) e **Joana Maria do Nascimento** (1720).
+
+É ela que explica o Macedo no nome dos filhos: Maria Coelho de **Macedo**, Manoel, Eugênio e
+Josefa Rodrigues de **Macedo**, e a própria **Genoveva Coelho de Macedo**.
+
+A subida: Antônio Rabelo de Macedo e Maria de Cerqueira (1700) · Francisco Machado da Silva e
+Inácia de Serqueira · Diogo Barbosa de Castro e Isabel de Serqueira · Gaspar Pacheco de Castro e
+Águeda Moreira Dalto · Sebastião Pacheco de Castro e Brites Barbosa · Gaspar Barbosa de Araújo e
+Catharina Gil · Antão Gil e **Gracia Alvares**.
+
+E aí a associação dá Gracia Alvares como filha de **Diogo Álvares Correia, o Caramuru**
+(1475-1557), e de **Catarina Paraguaçu** (1492).
+
+## Por que isso pede desconfiança, e muita
+
+**É a ascendência mais reivindicada e mais contestada da genealogia brasileira.** Muita gente
+chega nela. Boa parte das ligações publicadas não se sustenta em documento.
+
+E há uma diferença que salta aos olhos quando se compara com o lado português:
+
+| | Lado de Valério, Paço de Sousa | Lado de Cristina, Bahia |
+|---|---|---|
+| Fonte citada | **tombo.pt, livros da paróquia, m 00811** | **nenhuma** |
+| Assentos transcritos | vários, com padre e padrinhos | nenhum |
+| Já conferido por mim | sim, o de 1713, na imagem | não |
+
+O lado português eu já comecei a provar e deu certo de primeira. **O lado da Bahia não tem uma
+única fonte citada em nenhum degrau.**
+
+**Enquanto não houver assento lido, isto é pista e nada mais.** Está na árvore marcado assim, e
+cada ficha dessa linha carrega o aviso.
+
+## O que daria para conferir
+
+O ponto fraco é sempre o mesmo: **Gracia Alvares**. Toda a reivindicação depende de ela ser mesmo
+filha do Caramuru. É nesse degrau que se deve atacar, não nos de cima.

@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:53.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:57.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -494,8 +494,14 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:53.
 | 121 | Maria Constantina de Carvalho | PISTA |  |
 | 122 | Damasceno | PISTA |  |
 | 172 | Raimundo Marques de Sousa | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. |
+| 694 | Eugenio de Macedo Silva | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 695 | Joana Maria do Nascimento | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 1386 | Hilário Vieira de Carvalho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 1387 | Maria do Rego Monteiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 1388 | Antônio Rabelo de Macedo | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 1389 | Maria de Cerqueira | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 1390 | Luis da Silva Neto | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 1391 | Feliciana de Vasconcelos | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 2768 | Francisco Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2769 | Maria Ferreira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2770 | Bento Rodrigues | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
@@ -504,6 +510,8 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:53.
 | 2773 | Maria Freire da Silva | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2774 | Manoel do Rego Monteiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2775 | Maria da Encarnação | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2778 | Francisco Machado da Silva | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 2779 | Inácia de Serqueira | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 5536 | Pero Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 5537 | Domingas de Azevedo | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 5538 | Manoel Ferreira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
@@ -512,6 +520,8 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:53.
 | 5541 | Maria Antonia | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 5542 | Antônio Gonçalves | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 5543 | Margarida Miguel | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5558 | Diogo Barbosa de Castro | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 5559 | Isabel de Serqueira | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 11072 | Antonio Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 11073 | Cesília Soares | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 11074 | Francisco Dias | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
@@ -520,8 +530,24 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:53.
 | 11077 | Maria de Sousa | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 11078 | Gaspar Vieira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 11079 | Maria Ribeiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11116 | Gaspar Pacheco de Castro | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 11117 | Agueda Moreira Dalto | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 22146 | Pero Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 22147 | Maria Leão | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 22150 | Gaspar Fernandes | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 22151 | Izabel Gaspar | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 22232 | Sebastião Pacheco de Castro | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 22233 | Brites Barbosa | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 44300 | Gaspar Fernandes | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 44466 | Gaspar Barbosa de Araújo | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 44467 | Catharina Gil | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 88932 | Pedro Álvares de Araújo | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 88933 | Brites Barbosa de Araújo | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 88934 | Antão Gil | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 88935 | Gracia Alvares | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 177870 | Diogo Álvares Correia (Caramuru) | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 177871 | Catarina Paraguaçu | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 355740 | Vasco Álvares Correia | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 355741 | Leonor Gonçalves de Souza | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 355742 | Morubixaba Taparica | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
+| 355743 | Teveran Guayana | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
