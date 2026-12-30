@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:14.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:30.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -558,6 +558,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:14.
 | documento | data | como foi lido |
 |---|---|---|
 | Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
+| Óbito de Domingos Coelho, pai de Valério, em Paço de Sousa | 17 de fevereiro de 1721 | imagem. Lido por mim em 30/12/2026 no Arquivo Distrital do Porto, acervo Digitarq, livro de óbitos de Paço de Sousa de 1687 a 1743, PT/ADPRT/PRQ/PPNF22/003/0002, arquivo m00948, fólio 225, página direita, primeiro assento. Não é transcrição automática. |
 
 ---
 
@@ -576,6 +577,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:14.
 | documento | data | como foi lido |
 |---|---|---|
 | Batismo de Valério Coelho Rodrigues, o patriarca, em Paço de Sousa | nascido em 3 de setembro de 1713, batizado em 5 de setembro | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0002, Registos de baptismos de Paço de Sousa de 13/05/1686 a 16/06/1743, imagem 93 de 288, arquivo m00811. Licença CC BY-SA 4.0. Não é transcrição automática nem índice. |
+| Óbito de Domingos Coelho, pai de Valério, em Paço de Sousa | 17 de fevereiro de 1721 | imagem. Lido por mim em 30/12/2026 no Arquivo Distrital do Porto, acervo Digitarq, livro de óbitos de Paço de Sousa de 1687 a 1743, PT/ADPRT/PRQ/PPNF22/003/0002, arquivo m00948, fólio 225, página direita, primeiro assento. Não é transcrição automática. |
 
 ---
 

@@ -86,3 +86,64 @@ Caçar página por página no visualizador do Digitarq custa uma abertura de ima
 por tentativa, e cada uma leva perto de meio minuto. Mapear o livro, como fiz
 acima, é o que torna a próxima sessão barata: **são três imagens a abrir, não
 cento e quarenta e seis.**
+
+---
+
+# ACHADO: o óbito de Domingos Coelho, lido na imagem
+
+Abri as quatro imagens. **Estava na primeira.**
+
+**Fólio 225**, página direita, primeiro assento. Arquivo `m00948`,
+`fileId 63043286`, livro de óbitos de Paço de Sousa de 1687 a 1743,
+`PT/ADPRT/PRQ/PPNF22/003/0002`.
+
+> *"Aos **dezassete dias do mes de Fevereiro de mil e sete centos e vinte e hum**
+> faleceu da vida presente **Domingos Coelho, marido de Agueda Rodrigues, do
+> lugar do Assento**, com todos os Sacramentos, freguês desta Igreja; foi
+> sepultado nesta Igreja [...] não fez testamento, **declarou herdeira a dita sua
+> molher**; e [os officiais] [...] **trezentos e vinte reis** [...] e derão de
+> offerta [...]. O Coadjutor"*
+
+## O que isso dá
+
+**Confirma o casal.** O assento diz, com todas as letras, que Domingos Coelho era
+**marido de Águeda Rodrigues**. Até agora isso vinha do registro de casamento de
+1708 citado pela associação, que ainda não lemos.
+
+**Confirma o lugar do Assento** pela terceira vez: é onde Domingos nasceu em 1683,
+onde morreu em 1721, e onde Valério nasceu em 1713. **A casa é a mesma.**
+
+**Fixa a data.** 17 de fevereiro de 1721. **Valério tinha sete anos.**
+
+E diz uma coisa humana: **não fez testamento e declarou herdeira a própria
+mulher.** Águeda ficou viúva com cinco filhos e sem papel de partilha.
+
+## A palavra "pobre" eu NÃO consegui confirmar
+
+O livro de 2024 da associação afirma que *"no seu registro de óbito consta que era
+pobre"*.
+
+**Li o assento na imagem e não acho essa palavra.** O que leio é que não fez
+testamento e declarou herdeira a mulher. **Há uma linha riscada no assento que
+não decifrei** — pode ser que esteja ali.
+
+Fica como dúvida registrada, não como fato. A oferta de **trezentos e vinte réis**
+é modesta, o que é compatível com pobreza, mas compatível não é prova.
+
+## Como achei, para a próxima vez
+
+O caminho que funcionou, e que fica como método:
+
+1. Datar pontos espaçados do livro até cercar o ano.
+2. Ler a **primeira linha** de cada página, só para pegar o mês e o ano.
+3. Quando o ano bate, descer assento por assento.
+
+Datei cinco pontos e abri seis imagens ao todo. **Sem o mapa, seriam cento e
+quarenta e seis.**
+
+## O que falta nesta frente
+
+- O **óbito de Águeda**, ainda não achado. Ela estava viva em 1721. Procurar
+  deste ponto para a frente, no mesmo livro e no seguinte, até 1774.
+- O **casamento de 17/09/1708**, que nomearia os pais dos dois.
+- Os **livros de passaporte do Porto**, para 1725-1740.
