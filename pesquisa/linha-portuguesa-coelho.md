@@ -261,3 +261,59 @@ Sousa e morreu Juiz Ordinário em Oeiras, dono de fazendas de gado no Canindé.
   dá **7 de setembro de 1683**, batizado no dia 14.
 - Valério: a página 15 do livro dá a morte em **6 de outubro de 1782**, com 69
   anos; a árvore do mesmo livro dá **1783**.
+
+---
+
+# O batismo de Domingos Coelho, lido na imagem
+
+Ainda 30/12/2026. Outro agente baixou os originais do Digitarq e apontou o lugar.
+**A leitura abaixo é minha, na imagem, com recorte ampliado.**
+
+Livro de batismos de **São Salvador do Paço de Sousa, 1642-1686**, Arquivo
+Distrital do Porto, `PT/ADPRT/PRQ/PPNF22/001/0001`, arquivo **m00682, fólio 252**,
+página direita. A nota de margem traz **D.os**.
+
+> *"Nasceo **Domingos, filho de Francisco Coelho e de sua molher Maria Ferreira,
+> do lugar do Assento**, em **sete de fevereiro de seiscentos [o]itenta e tres**,
+> foi baptizado em **14 do dito mes**; forão padrinhos **Manoel Ferreira e Maria,
+> filha de P[edr]o Coelho**, ambos solteiros desta freguesia. O Padre Augusto
+> Soares"*
+
+## O que isso fecha
+
+**O passo Domingos → Francisco Coelho e Maria Ferreira sobe de pista a provado.**
+É o décimo primeiro degrau da linha, e o primeiro do lado português provado por
+assento lido na imagem.
+
+## E o detalhe que vale ouro
+
+O padrinho é **Manoel Ferreira** — o sobrenome da **mãe**. A madrinha é **Maria,
+filha de P[edr]o Coelho** — e a nossa árvore já trazia **Pero Coelho** como pai
+de Francisco.
+
+**Pedro é Pero.** Se a leitura da abreviatura estiver certa, a madrinha é irmã do
+pai do batizando, ou seja, **tia do menino**, e o padrinho vem do lado da mãe.
+Padrinhos de dentro de casa, um de cada lado, como era costume.
+
+**É indício para o degrau seguinte, não prova dele.** A inicial está abreviada e
+pode ser J.o em vez de P.o.
+
+## Duas correções de data
+
+**Domingos nasceu em 7 de fevereiro de 1683, batizado em 14 de fevereiro.**
+
+O site da associação dava **14/02** como nascimento — era a data do batismo. O
+livro de 2024 da mesma associação dava **setembro** — estava errado. **A imagem
+resolve as duas.**
+
+## E uma ausência que o outro agente mediu
+
+O batismo de **Águeda Rodrigues em 18/02/1680 não está onde a associação diz.**
+Em `m00589`, fólio 158, a entrada daquela data é de **António, filho de Manoel
+Ribeiro e Izabel Borges, do Cristello** — não Covello.
+
+Mas em `m00687`, fólio 257, de 20/04/1684, há **Thereza, filha de Bento Roiz e
+Izabel Ant[oni]a, da aldea de Covello** — que são justamente os nomes que a nossa
+árvore traz como pais de Águeda, no lugar certo.
+
+**O casal existe e está em Covello. O batismo de Águeda é que ainda não apareceu.**

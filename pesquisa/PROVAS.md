@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:06.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:14.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -9,7 +9,7 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:06.
 | **família** | a família conta, sem papel |
 | **pista** | uma linha de índice, uma genealogia publicada, um palpite |
 
-**30 passos** fechados: 24 provados e 6 certos.
+**32 passos** fechados: 26 provados e 6 certos.
 
 ---
 
@@ -436,6 +436,42 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:06.
 
 ---
 
+## Francisco Coelho  ·  PROVADO
+**O passo:** Domingos Coelho → Francisco Coelho  ·  posição 1384 → 2768, 12ª geração
+**Anos:** 1656 a 1710
+
+**Por que:** O batismo do próprio Domingos, lido por mim na imagem em 30/12/2026, no livro de batismos de São Salvador do Paço de Sousa de 1642 a 1686, Arquivo Distrital do Porto, PT/ADPRT/PRQ/PPNF22/001/0001, arquivo m00682, fólio 252, página direita. A nota de margem traz D.os, de Domingos. Nasceo Domingos, filho de Francisco Coelho e de sua molher Maria Ferreira, do lugar do Assento, em sete de fevereiro de seiscentos [o]itenta e tres; foi baptizado em 14 do dito mes. Forão padrinhos Manoel Ferreira e Maria, filha de P[edr]o Coelho, ambos solteiros desta freguesia. O Padre Augusto Soares. O assento o nomeia filho de Francisco Coelho e Maria Ferreira, e o põe no lugar do ASSENTO, que é onde Domingos morava quando casou em 1708 e onde Valério nasceu em 1713. A pista do endereço veio de outro agente; a leitura da imagem é minha.
+
+**O que pesa contra:** A inicial do pai da madrinha está abreviada e eu li P.o, de Pedro, mas pode ser J.o. Se for Pedro, é quase certo que a madrinha seja irmã do pai do batizando, porque a nossa árvore já trazia Pero Coelho como pai de Francisco: padrinho de dentro de casa, como era costume. Mas isso é leitura minha de uma letra abreviada, não certeza. O resto do assento está limpo: Domingos, Francisco Coelho, Maria Ferreira e o lugar do Assento leem-se sem esforço.
+
+**O que ainda falta:** Subir daqui para os pais de Francisco Coelho e de Maria Ferreira, no mesmo livro.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Domingos Coelho, pai de Valério, em Paço de Sousa | nascido em 7 de fevereiro de 1683, batizado em 14 | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0001, arquivo m00682, fólio 252, página direita. Não é transcrição automática. |
+
+---
+
+## Maria Ferreira  ·  PROVADO
+**O passo:** Domingos Coelho → Maria Ferreira  ·  posição 1384 → 2769, 12ª geração
+**Anos:** 1662 a 1734
+
+**Por que:** O batismo do próprio Domingos, lido por mim na imagem em 30/12/2026, no livro de batismos de São Salvador do Paço de Sousa de 1642 a 1686, Arquivo Distrital do Porto, PT/ADPRT/PRQ/PPNF22/001/0001, arquivo m00682, fólio 252, página direita. A nota de margem traz D.os, de Domingos. Nasceo Domingos, filho de Francisco Coelho e de sua molher Maria Ferreira, do lugar do Assento, em sete de fevereiro de seiscentos [o]itenta e tres; foi baptizado em 14 do dito mes. Forão padrinhos Manoel Ferreira e Maria, filha de P[edr]o Coelho, ambos solteiros desta freguesia. O Padre Augusto Soares. O assento o nomeia filho de Francisco Coelho e Maria Ferreira, e o põe no lugar do ASSENTO, que é onde Domingos morava quando casou em 1708 e onde Valério nasceu em 1713. A pista do endereço veio de outro agente; a leitura da imagem é minha.
+
+**O que pesa contra:** A inicial do pai da madrinha está abreviada e eu li P.o, de Pedro, mas pode ser J.o. Se for Pedro, é quase certo que a madrinha seja irmã do pai do batizando, porque a nossa árvore já trazia Pero Coelho como pai de Francisco: padrinho de dentro de casa, como era costume. Mas isso é leitura minha de uma letra abreviada, não certeza. O resto do assento está limpo: Domingos, Francisco Coelho, Maria Ferreira e o lugar do Assento leem-se sem esforço.
+
+**O que ainda falta:** Subir daqui para os pais de Francisco Coelho e de Maria Ferreira, no mesmo livro.
+
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Domingos Coelho, pai de Valério, em Paço de Sousa | nascido em 7 de fevereiro de 1683, batizado em 14 | imagem. Lido por mim em 30/12/2026, no Arquivo Distrital do Porto, acervo Digitarq, livro PT/ADPRT/PRQ/PPNF22/001/0001, arquivo m00682, fólio 252, página direita. Não é transcrição automática. |
+
+---
+
 ## João Pinto de Melo  ·  CERTO
 **O passo:** Claudio Pereira de Melo → João Pinto de Melo  ·  posição 2 → 4, 3ª geração
 **Anos:** 1911 a 1995
@@ -561,8 +597,6 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 19:06.
 | 1389 | Maria de Cerqueira | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 1390 | Luis da Silva Neto | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
 | 1391 | Feliciana de Vasconcelos | PISTA | Achar o assento. A associação não cita fonte para este degrau. |
-| 2768 | Francisco Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
-| 2769 | Maria Ferreira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2770 | Bento Rodrigues | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2771 | Izabel Antonia | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
 | 2772 | José Vieira de Carvalho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
