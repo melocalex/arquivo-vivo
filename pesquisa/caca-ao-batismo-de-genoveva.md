@@ -112,3 +112,51 @@ E o padrinho ser **Ilario Vieira de Carvalho** casa com a descoberta de 2022: o 
 Genoveva casou com Raimundo Marques de Sousa por volta de 1815-1820 — **dentro do período do Bispado do Maranhão**. Se houve habilitação, há uma cópia do batismo dela dentro do processo.
 
 **É a melhor porta que sobrou**, e é a mesma que o Caminho 2 do documento `COMO-PROVAR-MARIA-JOAQUINA.md` já apontava por outro motivo.
+
+---
+
+# FECHADO em 30/12/2026. O assento estava no livro que eu não tinha aberto.
+
+**Achado. Lido na imagem.**
+
+> *"Aos dezoito dias do mês de Outubro de mil setecentos e noventa e sete annos, na fazenda das
+> Carnaíbas, freguezia de Nossa Senhora da Vitória da cidade de Oeiras do Piauhy, Bispado de São
+> Luiz do Maranhão [...] baptizei solenemente [...] com os Santos Óleos a párvula **Genoveva filha
+> legítima de José Rodrigues [Coelho] e sua mulher Christina Maria de Jesus** [...] de que mandei
+> fazer este termo que assigno. F. Cosme Damião da Costa"*
+
+**Filme 107076439** — Livro 9 de batismos da Paróquia de Nossa Senhora da Vitória de Oeiras,
+que começa em **8 de setembro de 1797**. Imagem 68, ark `3:1:3QHV-P3FH-93G5`.
+
+A nota de margem traz o nome dela. O assento seguinte na mesma folha é de 24 de outubro de 1797,
+então o livro está em ordem e a data confere com os 18-10-1797 que a associação publica.
+
+O que pesa contra: o sobrenome **Coelho**, depois de José Rodrigues, está sob um borrão. Lê-se
+José Rodrigues com clareza; Coelho fica por inferência. A favor: o lugar é a fazenda das
+Carnaíbas, que era dele, e a mulher nomeada é Christina Maria de Jesus.
+
+## Por que eu demorei tanto, e o que fica como regra
+
+Tudo o que está escrito acima nesta proposta — a varredura de 464 imagens, a conclusão de que
+"não apareceu", a lista de três portas que sobravam — **foi trabalho jogado fora por um erro de
+método meu**.
+
+Eu varri os filmes **107076433** e **107076311**. Nunca abri o **107076439**, que é o livro que
+cobre a data. Não o abri porque nunca listei, no catálogo da paróquia, **todos** os livros de
+batismo que cobrem outubro de 1797. Peguei os dois que a busca por nome me devolveu e tratei
+como se fossem o acervo inteiro.
+
+**A regra que fica: antes de varrer qualquer coisa, listar no catálogo todos os livros que
+cobrem a data, e só então decidir onde varrer.** Um livro não listado não é um livro vazio.
+
+A segunda regra, que o mesmo dia me ensinou de novo em Portugal: **"não achei" nunca é "não
+está"**, e declarar ausência é a conclusão mais cara que existe nesta pesquisa.
+
+## E a porta que eu dizia ser a melhor
+
+Eu havia escrito que a saída mais barata era perguntar à associação de onde veio a data.
+**Não foi preciso, e o motivo importa:** o site deles, que eu vinha ignorando em favor do PDF,
+tem banco pesquisável e relatórios que citam assentos com número de imagem. Foi isso que me fez
+ver que eu estava varrendo filme errado.
+
+**A fonte estava aberta o tempo todo. Eu é que estava usando a cópia pior dela.**
