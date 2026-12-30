@@ -112,44 +112,45 @@ filha do Caramuru. É nesse degrau que se deve atacar, não nos de cima.
 
 ---
 
-# O buraco na digitalização de Paço de Sousa
+# RETRATAÇÃO: o "buraco na digitalização" não existe
 
-Em 30/12/2026 fui atrás do batismo de **Domingos Coelho, 1683**, e do de **Águeda Rodrigues,
-1680**, para provar o degrau acima de Valério. Eles estariam no livro anterior: *Registos de
-baptismos de Paço de Sousa, 9 de novembro de 1642 a 11 de maio de 1686*, Digitarq
-`00ca26f0a4664628ad8ff448fb798cd1`.
+Em 30/12/2026 eu escrevi aqui, e publiquei, que o livro de batismos de Paço de Sousa de
+1642-1686 tinha um buraco de 1665 a 1684, e que por isso os batismos de Domingos Coelho e
+Águeda Rodrigues não estariam online.
 
-**Não estão lá. O livro está incompleto no Digitarq.**
+**Estava errado. Retiro.**
 
-As imagens têm nome `..._mNNNNN.jpg`. Listando as 178 que o acervo serve, a numeração salta:
+## O erro
 
-| De | Para | Imagens que faltam |
-|---|---|---|
-| m00596 | m00681 | 84 |
-| **m00690** | **m00713** | **22** |
+A letra desse escrivão faz o **e** com forma de **S**. Onde está escrito *"seis centos
+Soitenta e tres"*, eu li **"sessenta e três"**. É **"oitenta e três"**.
 
-Conferi lendo as imagens das bordas do segundo salto:
+Com isso datei de 1663 e 1664 duas imagens que são de **1683** e **1684**, e inventei um
+buraco de vinte anos onde o livro corre normal.
 
-- **m00687** traz *"Nasceo João filho de Manoel Dias e de sua molher Maria Antonia, da aldeia de
-  Aluite, em vinte e seis de Março de seiscentos e sessenta e quatro"* — **1664**
-- **m00715** traz *"Baptizei a João filho de Christovão Dias e de sua molher ... do Lugar da
-  Ponte em 24 de Junho de 685"* — **1685**
+Conferi relendo as imagens vizinhas:
 
-**O buraco cobre de 1665 a 1684** — e é exatamente onde caem os dois batismos que eu queria.
+- **m00681** traz *"Nasceo marianna filha de Manoel Coelho e de sua molher... em vinte sinco de
+  outubro de seiscentos e oitenta e dois"* — **1682**
+- **m00683** traz cinco batismos de cada lado, todos de **oitenta e três** — **1683**
 
-## O que isso quer dizer
+Os saltos na numeração `mNNNNN` são só numeração de filmagem não contígua. **Não são páginas
+que faltam.**
 
-**Não é que o assento não exista.** A associação transcreve os dois, com padre e padrinhos, o
-que indica que alguém os teve na mão. O que falta é a imagem no Digitarq.
+## O que isso muda
 
-## Por onde atacar
+**Os batismos de Domingos, de 1683, e de Águeda, de 1680, devem estar neste livro.** Eu ainda
+não os achei: li as margens de m00681, m00682 e m00683 e nenhuma traz "Domingos".
 
-1. **FamilySearch.** A paróquia de Paço de Sousa também foi microfilmada por lá, e o filme
-   costuma ser completo onde o Digitarq tem falha. É a tentativa mais barata.
-2. **Pedir ao Arquivo Distrital do Porto** a digitalização das imagens que faltam, ou uma
-   certidão. O formulário de contato está em `adporto.dglab.gov.pt`.
-3. **Perguntar à associação** de onde tiraram essas transcrições. Mesma porta que resolveu a
-   Genoveva.
+Falta varrer com calma de m00676 a m00690, margem por margem, nas duas páginas de cada
+imagem. É trabalho de uma sessão e deve dar certo.
 
-O que já está provado acima de Valério não muda: o batismo dele, de 1713, **nomeia os pais** e
-está lido. O que falta é subir mais um degrau, de Domingos para Francisco Coelho.
+## A lição
+
+**Duas lições, e a segunda é a cara.**
+
+1. Numa letra do século XVII, conferir a forma das letras antes de datar. Um **S** que é **e**
+   mudou vinte anos e me fez publicar uma retratação.
+2. **Eu declarei uma ausência a partir de quatro imagens.** É o mesmo erro que já tinha
+   cometido em Oeiras, quando dei o batismo de Genoveva por inexistente sem ter aberto o
+   livro 9. "Não achei" não é "não está", e só vale depois de varrer de ponta a ponta.
