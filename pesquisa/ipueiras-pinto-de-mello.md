@@ -2,18 +2,36 @@
 
 30/12/2026. A varredura de Ipueiras pela busca de texto completo do FamilySearch.
 
-## O assento
+## O assento — **CONFERIDO NA IMAGEM em 30/12/2026**
 
 Livro **Registros de casamentos paroquiais: Ipueiras, Ceará, janeiro de 1843 a
-fevereiro de 1877** (ark `3:1:33S7-9P9G-9J4S`). Lido na **transcrição automática
-do acervo**, não na imagem:
+fevereiro de 1877** (`DGS 004816037`, item 012, imagem 191/218; ark
+`3:1:33S7-9P9G-9J4S`, N. Sra. da Conceição, Ipueiras). **Lido na imagem** em
+30/12/2026 (canto inferior direito):
 
-> *"**Ângelo Pinto de Mello, filho legítimo de Gonçalo Pinto de Mello e Senhorinha
-> Luis de Oliveira**, se recebeo em matrimonio com **Anna Rodrigues de Carvalho,
-> filha legítima de João Ferreira de Carvalho e Bernardina Ferreira Carvalho**, no
-> dia **vinte e cinco de Setembro de mil oitocentos e sessenta e nove**, perante mim
-> Pároco na **Capella de São Sebastião**, e as testemunhas **Martinho José Rodrigues
-> e Vicente Pinto**; e para constar mandei fazer este assento em que assigno"*
+> *"**Angelo Pinto de Mello**, filho legitimo de **Gonçalo Pinto de Mello**, e
+> **Senhorinha Luis de Oliveira**, se recebeo em matrimonio com **Anna Rodrigues
+> de Carvalho**, filha legitima de **Jacintho [Fer?]reira de Carvalho**, e
+> **Bernardina Ferreira Carvalho**, aos dias vinte e cinco de Setembro de mil
+> oito centos e sessenta e nove, perante Mim Parocho na **Capella de São
+> Sebastião**, e as testemunhas **Martinho Jozé Rodrigues**, e **Vicente
+> Pinto**: e para constar mandei fazer este assento em q[ue] assigno"*
+> (sem assinatura abaixo).
+
+**Correções que a imagem trouxe contra a transcrição automática:**
+- O pai da noiva é **`Jacintho [Fer?]reira de Carvalho`** — **não** *"João
+  Ferreira de Carvalho"* (erro da transcrição automática!).
+- A mãe do noivo está grafada claramente **`Senhorinha Luis de Oliveira`** (com
+  ponto sobre o `i`), **não** *Lins* — embora nos assentos civis de São Benedito
+  de 1876 (`108306900`) ela apareça como **`Senhorinha Lins d'Oliveira`**.
+- As testemunhas na imagem são **`Martinho Jozé Rodrigues`** e **`Vicente
+  Pinto`** (não "João Vieira Passos Terceiro").
+- **Não constam** no assento: naturalidade, idade, morada, avós, nem menção a
+  Viçosa, São Benedito, Ipu ou Cândido.
+
+*(Aviso: este registro foi transcrito pelo subagente de navegador logado na
+sessão do titular; salvar/conferir pessoalmente a imagem se for subir de nível
+na árvore principal.)*
 
 **25 de setembro de 1869, Capela de São Sebastião, Ipueiras.**
 
@@ -24,7 +42,7 @@ do acervo**, não na imagem:
 | **Gonçalo Pinto de Mello** | pai do noivo |
 | **Senhorinha Luis de Oliveira** | mãe do noivo |
 | **Anna Rodrigues de Carvalho** | noiva |
-| João Ferreira de Carvalho | pai da noiva |
+| **Jacintho [Fer?]reira de Carvalho** | pai da noiva — a imagem corrige o "João" da transcrição automática |
 | Bernardina Ferreira Carvalho | mãe da noiva |
 | **Vicente Pinto** | testemunha, provável parente |
 

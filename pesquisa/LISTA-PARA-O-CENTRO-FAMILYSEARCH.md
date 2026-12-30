@@ -26,6 +26,14 @@ Mais as quatro imagens que já estavam na fila: **imagem 25** (1876-77, pais de
 Cândido), **imagem 92** (assento 1084), **imagem 105** (Jovita, 1926) e
 **imagem 116** (João de Farias, 1923), além da **imagem 77** (1929, Florismina).
 
+## Acrescentados em 30/12/2026 (noite) — Ipu e Inhuçu
+
+| Documento | ark / DGS | O que deve dizer |
+|---|---|---|
+| **Inhuçu, óbito de Raimunda Maria de Melo** (`16/03/1844`, 83 anos = n. 1761, pais Antonio de Melo e Joana de Melo, cônjuge *Emrique Alves*) | `1:1:6YGD-CHV6` · `DGS 008162409_016_M9DF-QVN`, img 81 | Confirmar se é mesmo **1844** (ou erro de século para 1944) e ler filiação completa — é a pista mais antiga de Melo no Inhuçu |
+| **Ipu, registros civis 1889–1998** (`koha:468683`) — especialmente **casamentos 1889–1930** | `DGS 8157946` (casam. 1889–1930; ób. 1889–1892) · `DGS 8157945` (nasc. 1889–1931) | **Tapa o buraco 1890–1897** dos casamentos paroquiais de Ipu (`5190635`) — procurar **João Alves de Araújo × Marcionília Izabel da Silva** (c. 1890) e qualquer **Pinto de Mello** |
+| Ipu, óbitos 1899–1915 | `DGS 8157947` | Óbitos dos pais/parentes em Ipu |
+
 ## Como achei, e por que vale a pena
 
 Busquei a frase exata **"Candido Pinto de Mello"** com o lugar filtrado. Deu
