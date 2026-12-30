@@ -72,3 +72,76 @@ Cândido, Francisca Rodrigues de Farias.
 2. **Enviar o pedido ao Cartório de Inhuçu**, que está escrito desde 28/12.
 3. Varrer o índice de casamentos e óbitos do Inhuçu atrás de outros assentos em
    que Ângelo ou Cândido apareçam como testemunha, pai ou declarante.
+
+---
+
+# RETRATAÇÃO e achado: a busca em texto completo funciona, e deu ouro
+
+Horas depois, na mesma sessão, descobri que **o que escrevi acima sobre a busca
+em texto completo está errado**. Ela não está quebrada.
+
+**Dois erros meus, juntos:**
+
+1. **Li a contagem antes da página terminar de desenhar.** O título da aba só
+   mudou para *"Page 1 of 245"* bem depois de eu ter lido "0 resultados".
+2. **Faltava campo obrigatório.** Quando a busca é só por palavra-chave entre
+   aspas, a página responde *"Inclua o sobrenome para evitar esta mensagem"*.
+   Alguns dos meus zeros eram isso, não ausência.
+
+Refeito com paciência, **`"Angelo Pinto de Mello"` dá 23 resultados**, entre eles:
+
+| Acervo | Acesso |
+|---|---|
+| **Ipueiras, Ceará. Batismos 1869-1877, 1881-1883** | **aberto** |
+| Inhuçu, São Benedito, Ceará. Casamentos 1906-1911 | só em Centro |
+| São Benedito, Ceará. Casamentos 1929-1940 | só em Centro |
+| Registros de casamentos paroquiais: Ipueiras, 1843-1877 | aberto |
+| Santa Quitéria, Ceará. Batismos 1889-1904 | aberto |
+
+## O achado
+
+Num batismo de **Ipueiras, por volta de outubro de 1873** (ark `3:1:33SQ-GP9Q-9DNP`,
+lido na transcrição automática do acervo, não na imagem):
+
+> *"...nascido a seis de fevereiro do mesmo anno, forão padrinhos **Ângelo Pinto
+> de Mello e sua molher Anna Ferreira de Carvalho**, e para constar mandei fazer
+> este assento em que me assigno."*
+
+**Este Ângelo não é o nosso.** O nosso nasceu por volta de 1888 e em 1873 não
+existia. Este é um **Ângelo Pinto de Mello mais velho, casado com Anna Ferreira
+de Carvalho**, padrinho em Ipueiras em 1873.
+
+## Por que isso importa
+
+Cândido Pinto de Melo nasceu por volta de **1842**. Um Ângelo já casado em 1873
+é da geração dele ou da anterior.
+
+Pelo costume de nomes do sertão, **neto costuma levar o nome do avô**. Se o nosso
+Ângelo, de 1888, foi batizado com esse nome, **o candidato natural a pai de
+Cândido é justamente um Ângelo Pinto de Mello**.
+
+É hipótese, não prova. Mas pela primeira vez o ramo Melo tem um nome novo e um
+lugar para procurar, em vez de só uma porta trancada.
+
+**Anna Ferreira de Carvalho** é nome novo para a lista.
+
+## Não existe associação Pinto de Melo
+
+Procurei. Não há associação de descendentes nem site de família para os Pinto de
+Melo do Ceará, como existe para os Coelho Rodrigues. O que há é material avulso
+de história local de Ipueiras e trabalhos acadêmicos sobre os Melo no sertão.
+
+Sem atalho: aqui é assento por assento.
+
+## O próximo passo, agora com alvo
+
+Varrer **Ipueiras, batismos e casamentos de 1843 a 1883**, pela busca de texto
+completo, atrás de:
+
+- **Ângelo Pinto de Mello** e **Anna Ferreira de Carvalho**, como pais
+- **Cândido Pinto de Melo** como filho batizado por volta de 1842
+- qualquer **Pinto de Mello** em Ipueiras, para montar o grupo familiar
+
+E a lição, pela terceira vez no mesmo dia: **esperar a página carregar antes de
+ler um zero, e conferir se a busca aceitou os parâmetros.** Um zero mal lido
+quase me fez abandonar a fonte que abriu o ramo.
