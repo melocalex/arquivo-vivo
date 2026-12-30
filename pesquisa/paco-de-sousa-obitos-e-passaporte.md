@@ -147,3 +147,69 @@ quarenta e seis.**
   deste ponto para a frente, no mesmo livro e no seguinte, até 1774.
 - O **casamento de 17/09/1708**, que nomearia os pais dos dois.
 - Os **livros de passaporte do Porto**, para 1725-1740.
+
+---
+
+# Águeda Rodrigues: procurada, não achada, e o mapa de onde ela fica
+
+Mesma noite, logo depois do óbito de Domingos. **Não achei.** O que segue é para
+a próxima sessão não refazer o caminho.
+
+## O que se sabe dela
+
+| | |
+|---|---|
+| Nasceu | 18/02/1680, lugar Covello, pela associação |
+| Casou | 17/09/1708, Igreja do Salvador |
+| **Viúva** | **17/02/1721**, e **declarada herdeira** no óbito do marido |
+| Filho póstumo | Manoel, 06/05/1721 |
+| Morreu | **desconhecido** |
+
+Tinha **40 anos** ao enviuvar, com cinco filhos. Se morreu entre os 60 e os 80,
+a morte cai entre **1740 e 1760**.
+
+## Os dois livros onde ela tem de estar
+
+| Livro | Digitarq | imagens | fileId |
+|---|---|---|---|
+| Óbitos 1687-1743 | `45aea1f8d8b64316b37ca26a341ba19a` | 146 | 63043236 a 63043381 |
+| **Óbitos 1743-1774** | **`f131c352ac964707aca1150e729a40d7`** | **64** | **63044056 a 63044119** |
+
+**O segundo é o mais provável**, pela idade.
+
+## O que mapeei do livro de 1743-1774
+
+- A **primeira imagem é capa em branco**. **Não há índice.**
+- A imagem de índice 25, `fileId 63044081`, arquivo `m00214`, tem **letra miúda e
+  apertada**, duas colunas cheias, com nomes na margem de cada assento.
+
+## Por que parei
+
+No livro de 1687-1743 a letra é larga e cada página tem quatro ou cinco assentos:
+dá para ler o mês na primeira linha e descer rápido. **Foi assim que achei o
+óbito de Domingos em seis aberturas de imagem.**
+
+Neste a letra é miúda e as páginas são densas. **Cada uma exige leitura cuidadosa.**
+Com 64 imagens, é trabalho de sessão dedicada, não de intervalo.
+
+Chutar páginas sem método é repetir o erro de Oeiras desta manhã.
+
+## Dois atalhos melhores do que varrer
+
+**1. O casamento de um dos filhos.** Se algum deles casou depois da morte dela, o
+assento dirá *"filho de Domingos Coelho e Águeda Rodrigues, já defuntos"* — e isso
+**cerca a data sem abrir um livro de óbito sequer**. Os livros de casamento de
+Paço de Sousa estão no mesmo acervo. Filhos conhecidos: Maria (1709), Josefa
+(1711), Valério (1713) e Manoel (1721); falta identificar o quinto.
+
+**2. O rol de confessados.** Se a paróquia tiver róis de confessados ou de
+desobriga, eles listam os moradores de cada casa, ano a ano. **O ano em que
+Águeda some da lista do lugar do Assento é o ano da morte dela.** É o atalho mais
+elegante, se existir no acervo.
+
+## E a pergunta que fica de pé
+
+**Se Águeda morreu antes de 1730, Valério embarcou órfão de pai e de mãe.** Se
+morreu depois, ela viu o filho partir para o Brasil e nunca mais o viu.
+
+**Nenhum papel que temos responde isso ainda.**
