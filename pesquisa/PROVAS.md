@@ -1,5 +1,5 @@
 # Por que cada passo está provado
-Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:35.
+Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:44.
 **A nota é do passo de filho para pai, nunca da pessoa.** Um passo fraco deixa em dúvida tudo o que está acima dele, por mais documentos que esse trecho de cima tenha.
 | nível | o que significa |
 |---|---|
@@ -311,7 +311,11 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:35.
 
 **O que pesa contra:** O sobrenome Coelho depois de José Rodrigues está encoberto por um borrão de tinta. Lê-se José Rodrigues com clareza; Coelho fica por inferência. Pesam a favor: o lugar é a fazenda das Carnaíbas, que era dele; a mulher nomeada é Christina Maria de Jesus; e o mesmo par aparece nomeado por extenso no batismo do filho Valério, de 29/06/1798, no filme 107076258. Leitura feita na imagem, por mim, com filtro de contraste.
 
-**Documentos:** nenhum ligado a este passo na ficha. Corrigir.
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Genoveva, filha de José Rodrigues Coelho e Christina Maria de Jesus | 18 de outubro de 1797 | imagem. Lido por mim em 30/12/2026, com filtro de contraste, no filme 107076439 (Livro 9 de batismos da Paróquia de Nossa Senhora da Vitória de Oeiras, a partir de 8 de setembro de 1797), imagem 68. Não é transcrição automática nem índice. |
 
 ---
 
@@ -323,7 +327,11 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:35.
 
 **O que pesa contra:** O sobrenome Coelho depois de José Rodrigues está encoberto por um borrão de tinta. Lê-se José Rodrigues com clareza; Coelho fica por inferência. Pesam a favor: o lugar é a fazenda das Carnaíbas, que era dele; a mulher nomeada é Christina Maria de Jesus; e o mesmo par aparece nomeado por extenso no batismo do filho Valério, de 29/06/1798, no filme 107076258. Leitura feita na imagem, por mim, com filtro de contraste.
 
-**Documentos:** nenhum ligado a este passo na ficha. Corrigir.
+**Documentos:**
+
+| documento | data | como foi lido |
+|---|---|---|
+| Batismo de Genoveva, filha de José Rodrigues Coelho e Christina Maria de Jesus | 18 de outubro de 1797 | imagem. Lido por mim em 30/12/2026, com filtro de contraste, no filme 107076439 (Livro 9 de batismos da Paróquia de Nossa Senhora da Vitória de Oeiras, a partir de 8 de setembro de 1797), imagem 68. Não é transcrição automática nem índice. |
 
 ---
 
@@ -451,3 +459,34 @@ Gerado automaticamente de `arvore/dados/pessoas.json` em 30/12/2026 às 16:35.
 | 172 | Raimundo Marques de Sousa | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. |
 | 1384 | Domingos Coelho | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
 | 1385 | Águeda Rodrigues | PISTA | O casamento de Maria Joaquina de Sousa com Antoninho do Junco, em Valença, que nomearia os pais dela. Valença tem freguesia própria desde 1740 (Nossa  |
+| 1386 | Hilário Vieira de Carvalho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 1387 | Maria do Rego Monteiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2768 | Francisco Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2769 | Maria Ferreira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2770 | Bento Rodrigues | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2771 | Izabel Antonia | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2772 | José Vieira de Carvalho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2773 | Maria Freire da Silva | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2774 | Manoel do Rego Monteiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 2775 | Maria da Encarnação | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5536 | Pero Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5537 | Domingas de Azevedo | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5538 | Manoel Ferreira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5539 | Catharina Ribeiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5540 | Gonçalo Gonçalves | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5541 | Maria Antonia | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5542 | Antônio Gonçalves | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 5543 | Margarida Miguel | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11072 | Antonio Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11073 | Cesília Soares | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11074 | Francisco Dias | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11075 | Izabel Gaspar | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11076 | Pero Ferreira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11077 | Maria de Sousa | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11078 | Gaspar Vieira | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 11079 | Maria Ribeiro | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 22146 | Pero Coelho | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 22147 | Maria Leão | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 22150 | Gaspar Fernandes | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 22151 | Izabel Gaspar | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
+| 44300 | Gaspar Fernandes | PISTA | Ler o assento no acervo tombo.pt, paróquia de São Salvador do Paço de Sousa. |
