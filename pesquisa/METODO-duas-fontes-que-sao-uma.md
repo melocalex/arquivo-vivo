@@ -42,3 +42,33 @@ diferentes.
 É parente próximo da lição do **"Pricto"**: lá o índice inventava variação onde
 havia um nome só; aqui a bibliografia inventa confirmação onde há uma voz só.
 **Nos dois casos, o remédio é o mesmo — ir ao papel.**
+
+---
+
+## Aplicando a regra no mesmo dia: a rede de padrinhos de Maria Joaquina
+
+Chegou um achado bom do lado de **Maria Joaquina**: dois batismos na associação
+que amarram a família de **José Francisco de Sousa** pela rede de padrinhos.
+
+| Ano | Criança | Padrinhos |
+|---|---|---|
+| 1847 | Joaquim, filho de José e Ana | **Vicente José de Sousa** e Durinda Maria de Oliveira |
+| 1852 | Carolina, filha de Alexandrina Jesuína | **Vicente José de Sousa**, por procuração de Mariano Pereira dos Santos, e **Joaquina Jesuína** |
+
+**Rede de padrinhos é argumento forte.** Padrinho não se escolhe ao acaso:
+repetir o mesmo homem em duas casas é indício real de parentesco.
+
+**Mas o achado tem duas camadas, e elas não valem igual:**
+
+| Camada | De onde vem | Peso |
+|---|---|---|
+| **Os padrinhos dos dois batismos** | transcrição de **assentos de batismo** | **boa** — é papel de época, mesmo que lido por outro |
+| **Alexandrina e Joaquina serem irmãs de José Francisco** | a **genealogia publicada** na mesma ficha | **fraca** — é a camada que pode ter vindo do Manelito |
+
+**E a conclusão depende das duas.** Sem o parentesco entre as mulheres, os
+padrinhos repetidos mostram uma **roda de compadrio**, não uma fratria.
+
+**Então: a filiação de Maria Joaquina continua provável, e por um motivo a
+menos do que parece.** O que destrava é conferir, no próprio livro de batismo,
+se os assentos de **Alexandrina** e de **Joaquina** nomeiam **José Francisco e
+Ana Antônia** como pais. **Aí deixa de ser rede e passa a ser filiação.**
