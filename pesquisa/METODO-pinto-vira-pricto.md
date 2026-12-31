@@ -64,3 +64,58 @@ pelo lugar e pela data antes de comemorar.**
 **Índice gerado por máquina não é lista de nomes: é lista de palpites da
 máquina.** Antes de concluir que alguém não está num acervo, repetir a busca com
 as grafias que a máquina erra — e medir o controle, como já aprendemos.
+
+---
+
+# As buscas refeitas, 31/12/2026
+
+Rodei as sete grafias para **Cândido** e para **Gonçalo**, com
+`q.surname.exact=on` e filtro de lugar no Ceará. **Catorze buscas.**
+
+## O resultado, e o controle que o valida
+
+**Zero** para Cândido. **Zero** para Gonçalo.
+
+Antes de aceitar esse zero, **medi o controle**: a mesma busca para
+*Antonio Pricto de Mello*, que eu sabia existir, devolve **exatamente 1**.
+
+**A ferramenta funciona. O zero é real** — nos registros indexados.
+
+**Mas só nos indexados.** Os livros de São Benedito e Inhuçu que importam, o
+casamento de Cândido de 1876-1877 entre eles, **não estão indexados nem abertos**.
+Isso continua sendo assunto do Centro FamilySearch.
+
+## O que a varredura por grafia trouxe de novo
+
+Buscando só o sobrenome, sem nome próprio, apareceu **um registro que eu não
+tinha**:
+
+**São Benedito, 4 de janeiro de 1892** (`1:1:62MV-R14R`, índice de máquina):
+
+> **Antonio Raymundo de Mello**, filho de **Pedro Antonio de Mello** e
+> **Nonata de Mello**; padrinhos **Francisco Antonio de Mello** e
+> **Maria Raymunda de Mello**; avós maternos **Bento Francisco de Paula** e
+> **Anna Maria de Mello**.
+
+Sete Mello num assento só, em São Benedito, na geração seguinte à de Cândido.
+
+## O fio dos "de Paula"
+
+Repare: **Bento Francisco de Paula** aqui, como avô materno.
+
+Isso casa com duas coisas que já tínhamos:
+
+- os **de Paula** que assinam ao lado de **Vicente Pinto de Mello** no jornal
+  *O Libertador* de 25/02/1887 — Antonio Coelho de Paula e Vicente Gonçalves de
+  Paula;
+- e a pista, ainda não conferida por mim, de que a mãe de Senhorinha seria
+  **Anna Joaquina Lins de Oliveira**, mulher de **Pedro Gonçalves de Paula**.
+
+**Mello e de Paula aparecem entrelaçados em São Benedito por três gerações.**
+É fio para puxar, não prova de nada ainda.
+
+## O saldo honesto
+
+A descoberta do **Pricto** é real e muda o método para sempre. **Mas não
+destravou Cândido.** Ele continua dependendo do papel que está atrás da porta do
+Centro FamilySearch.
