@@ -1,3 +1,68 @@
+# Estado da pesquisa em 31 de dezembro de 2026
+
+> **O dia 31/12 está resumido logo abaixo. O resto do arquivo é de 30/12 e
+> continua válido, salvo onde esta seção corrigir.**
+
+## 31/12/2026 — o que mudou
+
+### Provado na imagem
+
+**Assento nº 36, Muricituba, 03/11/1876** (filme 108306900, img. 1095,
+`3:1:3QHJ-BQ3L-5FBL`), lido ladrilho por ladrilho:
+*"…filho legítimo de **Francisco Pinto de Mello e Rozina Pereira de Souza**…
+**sendo avós paternos Gonçalo Pinto de Mello e Senhorinha Lins d'Oliveira**"*.
+→ **Francisco é filho de Gonçalo × Senhorinha. Nível provado.**
+
+### Achado que mais mexe na árvore
+
+**Óbito do Major Vicente Pinto de Mello, 23/03/1899** (filme 108306903, imgs.
+405-406): 56 anos, filho de **Gonçalo e Senhorinha, "ambos falecidos"**, com os
+**treze filhos listados por idade, em escadinha, sem buraco**.
+
+- **Descarta o Major como pai do Ângelo de Carnaubal** — não há Ângelo na lista.
+  **São dois Ângelos distintos, e o elo entre eles segue aberto.**
+- **Deixou testamento** (o escrivão corrigiu "sem testamento" para "deixou
+  testamento") → alvo de ouro no APEC.
+- Decifra o Censo de Muricituba de 1920: os vizinhos de **Cândido (nº 228)** são
+  **filhos do Major**.
+
+### Cândido: três filhos nomeados, e o lugar certo
+
+Índice, não imagem: **Francisco (n. 1873, Inhuçu)**, **José (n. 1889, Inhuçu)**,
+**Jovita (n. 12/05/1904, São Benedito)**.
+
+- **A família é de INHUÇU**, não de Muricituba. Os livros de Inhuçu passam a
+  valer tanto quanto os de São Benedito.
+- A mulher de Cândido aparece com **três nomes**: Francisca Maria Rodrigues ·
+  Francisca Rodrigues de Mello · Francisca Rodrigues de Farias.
+- **Jovita nasceu em 1904 da mesma Francisca** → a morte dela "em 15/06/1895"
+  (que vinha só de índice) **está errada**.
+- **Pergunta ainda aberta: Cândido é irmão ou sobrinho do Major?** O que decide
+  é o **registro de nascimento de um filho dele**, que nomeia os quatro avós.
+
+### Método — quatro lições novas
+
+1. **O índice grafa "Pinto" como Pricto, Prieto, Printo.** Provado num só
+   documento, onde o mesmo sobrenome sai de três jeitos. Toda busca antiga por
+   "Pinto de Melo" está incompleta.
+2. **Antes de somar duas fontes, perguntar se uma leu a outra.** A associação
+   copiou o livro do Manelito — não eram duas confirmações, era uma voz.
+3. **Numa varredura automática, o resultado tem de MUDAR de página para página.**
+   Rodei doze imagens que voltaram idênticas e quase publiquei uma varredura que
+   não houve.
+4. **Não dá para raspar o acervo.** O FamilySearch recusa chamada de fora e
+   responde **429** citando a licença de uso. **Não se contorna.** Volume é
+   assunto do Centro ou de pedido a `devsupport@familysearch.org`.
+
+### Fantasmas derrubados hoje, todos meus
+
+**Vicenta Pinto de Mello** (era Vicente, lido três vezes) · **Florismina/
+Felismina** (na imagem é **Felomina**, já casada com outro) · **"Bento"
+Francisco de Paula** (é **Vicente**) · **"Sebastião" Gonçalves de Paula** (é
+**Tibúrcio**, que vira governador do Ceará).
+
+---
+
 # Estado da pesquisa em 30 de dezembro de 2026
 
 Este arquivo é para quem chegar depois — pessoa ou agente — e precisar continuar
