@@ -61,8 +61,26 @@ onde sai o *"Antonio Candido de Mello e mulher"* do edital de Monte Alegre de
 
 A segunda testemunha é um **Gonçalves de Paula**, negociante da vila. O índice
 leu *"Defencio Gonz. de Portella"*; na imagem é claramente **Gonç.es de Paula**.
-O primeiro nome está abreviado e não arrisco: parece **Sebastião** ou
-**Sebusião**. **Não li o nome inteiro com segurança.**
+
+**O prenome, resolvido:** eu tinha escrito que "parece Sebastião" e deixado em
+aberto. Outro agente leu **Tibúrcio**. **Voltei à assinatura e ampliei: é
+Tibúrcio.** A palavra termina em **-cio**, não no **-ão** com til que Sebastião
+exigiria, e as letras do meio fecham em **-bur-**. Também pesa que **Tibúrcio
+aparece como padrinho** num nascimento do mesmo livro e do mesmo período
+(`i=1081`).
+
+### E Tibúrcio não é um negociante qualquer
+
+**Tibúrcio Gonçalves de Paula (1854–1937)** é filho do Alferes **Vicente
+Gonçalves de Paula** e vira **Coronel** e **governador interino do Ceará em
+1908**. Em novembro de 1876 ele tem **22 anos** — moço, negociante na vila,
+ainda longe da política.
+
+Ou seja: **o futuro governador do estado assina como testemunha o nascimento de
+um neto de Gonçalo Pinto de Mello, num sítio chamado Muricituba.** Isso diz
+menos sobre parentesco e muito sobre **posição**: os Pinto de Mello de Muricituba
+não eram gente miúda da serra; eram da roda que ia ao cartório com os Gonçalves
+de Paula.
 
 **É a primeira vez que um de Paula aparece ao lado dos Pinto de Mello num
 documento primário que eu mesmo li** — e não só em índice ou jornal. O fio dos
@@ -84,7 +102,11 @@ chama de UNKNOWN.
 cinza com contraste. A letra do escrivão Raymundo Antonio de Caldas é clara e
 regular.
 
-O que pesa contra: **o primeiro nome da testemunha de Paula não foi decifrado**,
-e a palavra que li como *"livres"* (condição dos pais) está no fim da linha e
-merece segunda olhada. Nada disso toca na frase dos avós paternos, que está
-limpa.
+O que pesa contra: a palavra que li como *"livres"* (condição dos pais) está no
+fim da linha e merece segunda olhada. Nada disso toca na frase dos avós
+paternos, que está limpa.
+
+**Também fica registrado que a Vicenta Pinto de Mello que o índice anuncia nesta
+mesma imagem não existe.** Bati os vinte nomes da lista contra o papel: é
+**Vicente**, lido três vezes de três jeitos. Está em
+`goncalo-e-senhorinha-os-filhos.md`, e **não precisa ser conferido de novo**.
