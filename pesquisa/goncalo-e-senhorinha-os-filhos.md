@@ -63,10 +63,30 @@ documento:
 | **Major Vicente Pinto de Mello** | casamento 06/11/1863, com dispensa de 2º grau | certidão de Tianguá |
 | **Ângelo Pinto de Mello** | casamento 25/09/1869, Ipueiras | **imagem** |
 | **Anna de Mello**, n. 1853 | casamento 09/02/1891, São Benedito | só índice |
-| **Francisco Pinto de Mello** | assento de 1876, São Benedito | só índice, despedaçado |
-| **Vicenta Pinto de Mello** | mesmo assento de 1876 | só índice, despedaçado |
+| **Francisco Pinto de Mello** | assento nº 36 de 03/11/1876, São Benedito | **imagem** |
 
-**Cinco, dos oito que a tradição da família conta.**
+**Quatro, dos oito que a tradição da família conta.**
+
+### Correção, no mesmo dia: Vicenta não existe
+
+Eu tinha posto **Vicenta Pinto de Mello** nesta lista, tirada da lista de nomes
+do índice. **Abri a imagem e conferi nome por nome.** No assento não há nenhuma
+Vicenta.
+
+O índice leu o nome de **Vicente Pinto de Mello** três vezes, de três jeitos:
+
+| O índice escreveu | Onde está no papel |
+|---|---|
+| **Vicenta** Pinto de Mello | "comparecerão Vicente Pinto de Mello", no corpo |
+| **Vicente Porto de Mello** | a assinatura dele, no fim |
+| Goncollo Pinto de Mello **e Senhorio** | "Gonçalo Pinto de Mello e Senhorinha" |
+
+Bati os **vinte nomes** da lista do índice contra o que li na imagem: **todos têm
+dono**, e nenhum sobra para uma filha chamada Vicenta. Ela foi um fantasma que eu
+mesmo criei por ler lista de índice como se fosse lista de gente.
+
+**É a terceira vez hoje que o índice me engana.** A regra já está escrita; o que
+faltava era eu obedecê-la antes de publicar, não depois.
 
 ## Sobre o casamento deles, que era o alvo
 
