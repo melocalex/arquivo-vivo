@@ -66,8 +66,27 @@ a Cândido um **Conrado em 1899** e uma **Jovita em 1904**.
 2. **a Francisca que morreu em 1895 é outra mulher**; ou
 3. **Cândido casou de novo**, e Conrado e Jovita são do segundo casamento.
 
-**A terceira é a mais provável** — e, se for ela, **a mãe de Jovita não é
-Francisca**, o que muda o que se espera achar no assento.
+### Correção, no mesmo dia: a primeira é a mais provável, não a terceira
+
+Eu tinha escrito que o segundo casamento era a explicação mais provável. **Estava
+errado, e o motivo é o de sempre.**
+
+**A data "15/06/1895" vem só do índice** — do casamento de João de Farias de
+1923 (`1:1:X9YW-RX2W`, imagem **restrita**). E **esse mesmo índice errou três
+idades no mesmo registro**: 24 em vez de 34 para o noivo, 55 em vez de 24 para a
+noiva, 66 em vez de 84 para o pai.
+
+**Um índice que erra três idades seguidas não merece crédito numa data.**
+
+Então a explicação mais simples é a **primeira**: **a data de 1895 está errada**,
+e não há contradição nenhuma — Francisca pode ter morrido bem depois, e Conrado
+e Jovita serem filhos dela.
+
+**Não decido, porque a imagem 116 está fechada e é ela que resolve.** Mas inverto
+a ordem: **erro de índice na frente, segundo casamento atrás.**
+
+E **isto é a terceira vez hoje** que eu monto raciocínio em cima de índice e
+tenho de desmontar. A regra já está escrita duas vezes nesta pasta.
 
 **Nenhuma das três está provada.** E a declaração tardia resolve as três de uma
 vez, porque nomeia **a mãe** junto com os quatro avós.

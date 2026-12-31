@@ -65,6 +65,27 @@ fiquei batendo.** É a trava nº 2 da casa: porta fechada, quem abre é a pessoa
 4. **Continuar pelo índice com as grafias erradas** — *Pricto, Prieto, Printo,
    Prito, Prio, Picto* — que foi o que rendeu hoje.
 
+## Uma armadilha a mais, e quase caí nela
+
+Tentei andar o livro pela **caixa de número do visualizador**, preenchendo o
+campo por script e lendo o painel de nomes de cada imagem. **Pareceu funcionar.**
+
+Rodei doze imagens seguidas, da 892 à 903, e **as doze voltaram com exatamente o
+mesmo conteúdo**: sempre *"Pedro Antonio de Mello… Antonio Raymundo de Mello…
+4 de janeiro de 1892"*.
+
+**Não eram doze imagens. Era uma, lida doze vezes.** O salto não acontecia, e o
+painel continuava mostrando a página anterior.
+
+**Se eu não tivesse olhado o conteúdo, teria publicado "varri doze imagens de
+1916-1919 e não achei Cândido" — uma varredura que nunca houve, e um "não achei"
+que valeria zero.**
+
+**A regra:** numa varredura automática, **o resultado tem de mudar de uma página
+para a outra**. Se não muda, a varredura não está acontecendo. **Verificar o
+movimento antes de confiar no resultado** — e, num "não achei", dizer quantas
+páginas realmente mudaram.
+
 ## A lição que fica
 
 **Dá para ler fundo um documento; não dá para raspar um acervo.** A diferença
