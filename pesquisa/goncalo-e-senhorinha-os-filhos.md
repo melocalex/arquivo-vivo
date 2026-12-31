@@ -126,6 +126,25 @@ Felismina Maria (10).
 
 **Repare na neta Sinhorinha**: o nome da bisavó atravessou duas gerações.
 
+### A última da lista, e uma pista que vale testar
+
+**Felismina Maria de Mello, 10 anos em 1899 → nascida por volta de 1889.**
+
+Outro agente levantou: **seria ela a Florismina**, mãe de **João, nascido em
+02/03/1911 no Potós**? A idade fecha bem — ela teria **21 ou 22 anos**.
+
+**Mas não corro com isso, por dois motivos:**
+
+1. **O sobrenome não bate.** A Florismina que temos aparece com outro sobrenome,
+   não "de Mello". Nome de mulher mudava muito em registro, então isso não
+   derruba — mas também não se ignora.
+2. **Felismina e Florismina são nomes parecidos, e nome parecido não é a mesma
+   pessoa.** É literalmente a armadilha em que caí três vezes hoje.
+
+**Como testar:** o batismo ou o registro de João, de 1911, que nomeia a mãe por
+inteiro; ou um casamento de Felismina entre 1905 e 1911, que daria o nome de
+casada. **Fica como pista, nível pista.**
+
 ## O que isso derruba, e é importante
 
 **O Major Vicente está descartado como pai do nosso Ângelo de Carnaubal.**
