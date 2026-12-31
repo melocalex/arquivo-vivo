@@ -71,3 +71,26 @@ Continuam aparecendo colados aos Mello:
 
 Três gerações, mesma freguesia, sempre perto dos Mello. **Não é coincidência,
 mas também não é prova de nada ainda.**
+
+**Correção de leitura:** no registro de 1892 eu escrevi **Bento** Francisco de
+Paula, vindo do índice. Outro agente abriu a imagem (`DGS 108306900`, img. 891):
+no papel é **Vicente Francisco de Paula**. E o assento traz ainda os **avós
+paternos**, que o índice escondeu: **Antonio Pinto de Mello × Catharina Maria da
+Conceição**, do **Sítio do Meio**.
+
+## E uma pista que, se confirmada, fecha um buraco antigo
+
+Numa **recordação** no FamilySearch (`G8P9-528`, de 2024 — **memória de outro
+pesquisador, sem assento primário, nível pista**), **Pedro Gonçalves de Paula ×
+Ana Joaquina Lins de Oliveira** aparecem como pais de **duas** mulheres:
+**Senhorinha Lins de Oliveira** e **Gertrudes Maria da Conceição**.
+
+Se isso for verdade, explica uma coisa que estava solta: o casamento de
+**06/11/1863** do **Major Vicente Pinto de Mello** (filho de Gonçalo ×
+Senhorinha) com **Anna Maria da Conceição** (filha de Adão Pereira de Castro ×
+**Gertrudes**) saiu com **dispensa de 2º grau de consanguinidade**. Primos-irmãos
+pelas mães. **A dispensa é o fato documentado; o parentesco que a causaria é que
+ainda é pista.**
+
+É o mesmo fio dos de Paula, visto de outro ângulo — e agora com um motivo
+concreto para puxá-lo.

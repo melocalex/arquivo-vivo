@@ -99,6 +99,30 @@ tinha**:
 
 Sete Mello num assento só, em São Benedito, na geração seguinte à de Cândido.
 
+### Correção, no mesmo dia: a imagem desmente o índice em dois pontos
+
+Outro agente **abriu a imagem** deste assento (`DGS 108306900`, img. 891/1207,
+`3:1:3QHK-CQ3L-5JL4`, termo 30, registro tardio de 22/11/1917). O que está
+escrito:
+
+> Antonio Raymundo de Mello, nascido **04/01/1892** no **Sítio do Meio**, São
+> Benedito, filho de **Pedro Antonio de Mello**, lavrador, e de
+> **D. Raymunda Nonnata de Mello**; padrinhos Francisco Antonio de Mello e
+> D. Maria Raymunda de Mello; **avós paternos Antonio Pinto de Mello e
+> D. Catharina Maria da Conceição**; **avós maternos Vicente Francisco de Paula
+> e D. Anna Maria de Mello**.
+
+**Dois erros meus, vindos de ler só o índice:**
+
+1. Escrevi **Bento** Francisco de Paula. No papel é **Vicente** Francisco de
+   Paula.
+2. Não vi que o assento traz **avós paternos**: **Antonio Pinto de Mello ×
+   Catharina Maria da Conceição**. O índice jogou esses dois na vala comum de
+   *"outras pessoas no registro"*, e um deles grafado **Pricto**.
+
+**É exatamente a lição desta página se aplicando a mim.** Lugar: **Sítio do
+Meio**, São Benedito.
+
 ## O fio dos "de Paula"
 
 Repare: **Bento Francisco de Paula** aqui, como avô materno.
