@@ -88,6 +88,71 @@ mesmo criei por ler lista de índice como se fosse lista de gente.
 **É a terceira vez hoje que o índice me engana.** A regra já está escrita; o que
 faltava era eu obedecê-la antes de publicar, não depois.
 
+## O óbito do Major Vicente, 23/03/1899 — o quarto documento
+
+Achado por outro agente em **`DGS 108306903`, imagens 405-406/1.396**
+(`3:1:3QHK-CQ3L-5JMG` e `3:1:3QHK-MQ3L-5NKX`). **Assento de óbito nº 5.**
+
+> Faleceu em **23 de março de 1899**, às 16h, no lugar **Pitombeira**, residente
+> no **Sítio Muricituba**, com **56 anos**, o **Major Vicente Pinto de Mello**,
+> **filho legítimo de Gonçalo Pinto de Mello e Senhorinha Lins de Oliveira,
+> ambos falecidos**; casado com D. **Anna Maria da Conceição**.
+> Assistiram à morte **Tiburcio Gonçalves de Paula** e **Antonio Rodrigues
+> Veras**; declarante, o genro **Vicente Paulo de Medeiros**.
+
+**É o quarto documento primário do casal Gonçalo × Senhorinha**, e o primeiro que
+diz, com essas palavras, que **os dois já estavam mortos** — confirmando a
+certidão de Tianguá por outro caminho.
+
+**E dá a idade de Vicente: 56 anos em 1899 → nascido por volta de 1843.** Com
+Anna nascida em 1853 e Ângelo o velho por volta de 1845, os filhos de Gonçalo
+começam a aparecer em fila.
+
+### Tibúrcio, outra vez
+
+**Tiburcio Gonçalves de Paula assiste à morte do Major em 1899** — o mesmo homem
+que assinou como testemunha o nascimento de 1876. **Dois documentos, vinte e três
+anos de distância, a mesma pessoa ao lado dos Pinto de Mello.** E isso fecha a
+minha dúvida de leitura: quem eu quase chamei de "Sebastião" na assinatura de
+1876 é **Tibúrcio**, sem margem.
+
+### Os treze filhos do Major, em escadinha
+
+Francisco José de Mello (34) · Maria Raimunda (32) · Anna Maria (28) ·
+**Joaquim Pinto de Mello (27)** · Vicente Filho (25) · **Antonio Pinto de Mello
+(23)** · João (22) · Mariana de Oliveira Mello (20) · Sinhorinha de Oliveira
+Mello (18) · Francisca Maria (17) · Theodora Maria (15) · Maria das Dores (14) ·
+Felismina Maria (10).
+
+**Repare na neta Sinhorinha**: o nome da bisavó atravessou duas gerações.
+
+## O que isso derruba, e é importante
+
+**O Major Vicente está descartado como pai do nosso Ângelo de Carnaubal.**
+
+Os treze filhos estão listados com idade exata, em escadinha, sem buraco — e
+**não há nenhum Ângelo entre eles**. O Ângelo que nos interessa nasceu por volta
+de 1887-1888; se fosse filho do Major, estaria ali com 11 ou 12 anos, entre a
+Maria das Dores e a Felismina. **Não está.**
+
+Fica valendo a outra leitura: há **dois Ângelos**. O velho, filho de Gonçalo,
+que casa em Ipueiras em 1869 e batiza um filho Vicente em 31/03/1874. E o nosso,
+de Carnaubal, uma geração abaixo. **O elo entre os dois continua por achar.**
+
+## E o Censo de Muricituba de 1920 se decifra
+
+| Nº | Quem | O que é |
+|---|---|---|
+| 221 | Francisco José de Mello | filho do Major |
+| 222 | João Izaias de Maria | gente do genro |
+| 224 | Joaquim Pinto de Mello | filho do Major |
+| 225 | Antonio Pinto de Mello | filho do Major |
+| **228** | **Cândido Pinto de Mello** | **o nosso** |
+| 229 | Antonio Rodrigues Veras | assistiu à morte do Major |
+
+**Cândido está sentado no meio da casa do Major Vicente.** Não prova parentesco —
+mas é a vizinhança mais eloquente que já apareceu nesta pesquisa.
+
 ## Sobre o casamento deles, que era o alvo
 
 Anna nasceu em **1853**; Ângelo casou em 1869, logo nasceu por volta de **1845**.
