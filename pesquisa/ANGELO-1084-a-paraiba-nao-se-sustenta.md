@@ -1,5 +1,48 @@
 # O termo 1084 e a "Paraíba": o índice se contradiz sozinho
 
+> ## ⚠ CORREÇÃO GRAVE, 01/01/2027 — leia antes do resto
+>
+> **Eu li a data do óbito como 1979. É 1969.** E isso **inverte** a conclusão
+> deste arquivo.
+>
+> Outro agente datou as imagens vizinhas; **fui conferir as duas eu mesmo** e
+> confirmei:
+>
+> | Imagem | Registro | Data |
+> |---|---|---|
+> | **90** | Maria Dolores Gomes Tarras (`1:1:6RT8-HNY3`) | **17/09/1969** |
+> | **92** | **Ângelo Pinto de Melo, termo 1084** | **→ 05/12/1969** |
+> | **94** | Govarildo Bezerra (`1:1:6RT8-6GW3`) | *"dezenove de fevereiro de mil novecentos e setenta (1970)"* |
+>
+> **Morreu em 05/12/1969 com 82 anos → nasceu em 1886 ou 1887.**
+>
+> **É exatamente a data esperada do nosso Ângelo.** Teria **23 ou 24 anos**
+> quando João nasceu, em 1910-1911 — perfeitamente normal.
+>
+> **Então o argumento de que "ele teria 13 anos, impossível" está morto, e fui
+> eu que o inventei**, lendo *"mil novecentos e setenta e nove"* num campo que
+> a máquina já tinha embaralhado com o número do termo. **O bracketing pelos
+> vizinhos vale mais do que a minha leitura, e é ele que manda.**
+>
+> **Este Ângelo volta a ser candidato forte a bisavô.**
+>
+> ### E o que eu conferi de passagem reforça o outro ponto
+>
+> A imagem 90 é um óbito **do Ceará** e o índice dá o lugar como **"Paraíba,
+> Brasil"**. A imagem 94 dá **"São Paulo, São Paulo, São Paulo"**. **Com o
+> termo 1084 e o Pedro Pinto de Neto, já são quatro registros do mesmo filme
+> com o campo de lugar destruído.**
+>
+> **O campo de lugar do índice deste filme (`DGS 008162409`) não vale nada.** A
+> "Paraíba" de Ângelo é artefato, medido quatro vezes. **Isso, sim, continua
+> valendo** — e é o que este arquivo dizia de certo.
+
+> **Correções de 01/01/2027 (antes de usar a aritmética abaixo):**
+> 1. **O ano `1979` não se sustenta.** Como já documentado em [angelo-inhucu-1969.md](angelo-inhucu-1969.md), o item 23 (`M9DF-QVJ`) cobre **junho de 1964 a junho de 1975**, e a `img. 92` fica entre `17/09/1969` (`img. 90`) e `19/02/1970` (`img. 94`). Logo, a data provável é **`05/12/1969`**, **não** `1979`. **Refazendo a conta:** `82 anos` em `05/12/1969` → nascimento entre **`06/12/1886` e `05/12/1887`** → **23–24 anos** quando João nasceu (em `21/11/1910` ou `02/03/1911`), plenamente compatível com o nosso Ângelo (e não 13 anos!). *A suspeita contra `1891` e contra `"Paraíba"` continua de pé — e `"Paraíba"` ainda reaparece em `Pedro Pinto de Neto` (1955, `1:1:6YGY-84BJ`, `DGS 008162409`, item 21, `img. 22`), sugerindo possível erro sistemático de indexação sobre **`Ibiapaba`**, ainda sem imagem lida.*
+> 2. **`Florismina Maria da Conceição` não estava em aberto.** O nome completo dela já consta em [PROVAS.md](../PROVAS.md) (óbito de João em `21/02/1995` e certidão de Angical do Piauí, livro 10, fls. 195, nº 815) e em [PEDIDO-CURIA-TIANGUA.md](../PEDIDO-CURIA-TIANGUA.md) desde `27/12/2026`.
+> 3. **O ganho real de `1:1:FN6G-9ZDS`:** a data **`21/11/1910`** (3,5 meses antes de `02/03/1911`) **e** o alerta de que o mesmo banco dá **`janeiro de 1995`** (contra **`21/02/1995`** na foto do óbito em Teresina!). Não é prova de filiação (sem imagem, sem pai), mas **amplia a janela de busca do nascimento/batismo de João para nov/1910–mar/1911**.
+> 4. **Atenção ao "Candido de Meloes de Melo" e `"Lamardo"`:** `"Lamardo"` também reaparece em `Pedro Pinto de Melo` (`1:1:6RT8-V9N3`, item 23, `img. 127` — ver [angelo-termo-1084.md](angelo-termo-1084.md)). Não descartar como lixo puro antes de ler as duas imagens (`92` e `127`).
+
 01/01/2027. **Índice de máquina. Imagem restrita, não lida.**
 
 ## O que o índice diz (`1:1:6RT8-Q2BY`)
