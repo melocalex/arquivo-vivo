@@ -27,7 +27,7 @@ pais se casaram (o formulário pede), e as testemunhas.
 
 ### Conferido em 01/01/2027: não adianta tentar de casa
 
-Abri as três na sessão logada (`Alexandre41932`). **As três devolvem "Image Restricted"** (`HTTP 403 Forbidden` no carregamento dos dados da imagem), e o painel do FamilySearch lista **apenas duas saídas**:
+Abri as três na sessão logada (conta do titular). **As três devolvem "Image Restricted"** (`HTTP 403 Forbidden` no carregamento dos dados da imagem), e o painel do FamilySearch lista **apenas duas saídas**:
 
 > *"To view these images do one of the following: **Access the site at a
 > FamilySearch Center. Access the site at a FamilySearch affiliate library.**"*
