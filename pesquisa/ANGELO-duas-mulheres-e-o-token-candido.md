@@ -1,5 +1,73 @@
 # Ângelo teve duas mulheres — e o termo 1084 guarda o token que importa
 
+> # ⛔ RETRATAÇÃO, 01/01/2027 — o que está escrito abaixo promove cedo demais
+>
+> **Eu escrevi que "Ângelo → Cândido sobe para provável". Retiro.** O argumento
+> junta **dois blocos de documentos sem nenhum papel que ligue um ao outro.**
+>
+> | Bloco | Ligação | Prova |
+> |---|---|---|
+> | **A** | **João** (1910-11) → **Ângelo × Florismina** | certidão de Angical do Piauí, **lida na imagem** |
+> | **B** | **Francisco** (1933, Lajeiro) → **Ângelo × Maria Rosa**; e o termo 1084 | óbito de Francisco (2005) e índice de 1084 |
+>
+> **Nenhuma fonte do bloco A cita o bloco B, e vice-versa.**
+> O termo 1084 não fala de João nem de Florismina. O projeto de lei não fala de
+> João nem de Florismina. A certidão de Angical não fala de Maria Rosa, nem de
+> Francisco, nem do Lajeiro, nem de vereador.
+>
+> **O que eu usei para juntá-los foi: mesmo nome + região vizinha + 22 anos de
+> intervalo.** Numa família que repete **Antonio, Francisco, Vicente, João e
+> Cândido em toda geração**, isso cabe igualmente em **um homem com dois
+> casamentos** e em **dois homônimos aparentados**.
+>
+> **E um dos meus três apoios estava errado:** eu disse que era "o mesmo pedaço
+> de Carnaubal". **Não é.** O **Potós**, onde João nasceu, fica em **Ubajara** no
+> Censo de 1920 — município vizinho, não o sítio de Carnaubal.
+>
+> ### Fui procurar a ponte e não existe
+>
+> Testei o registro de óbito de João na base oficial: a anotação traz **apenas
+> "UF: Ceará"** — sem cartório, sem município. O de Francisco traz o cartório de
+> **Inhuçu** por extenso, com livro, folha e termo. **Os dois não se tocam em
+> lugar nenhum.**
+>
+> ### E a minha lógica sobre "Lamardo" era inconsistente
+>
+> Eu argumentei que **"Candido"** vale porque a máquina erra **para perto** de
+> um nome real — e, ao mesmo tempo, que **"Lamardo"** é invenção do nada. **As
+> duas coisas não podem valer juntas.** Se a máquina erra para perto, então
+> "Lamardo" também veio de **um nome real lido errado** — provavelmente
+> **Leonarda**, **Bernarda** ou coisa assim, e ele reaparece na mesma família
+> (mãe de Pedro Pinto de Melo, img. 127), o que reforça isso.
+>
+> **O que continua valendo:** o campo **não serve como dado**, porque não sei
+> qual era o nome. **O que não vale:** eu chamar de "fabricado" para descartar um
+> campo e de "plausível" para aproveitar outro, no mesmo registro, conforme me
+> convinha.
+>
+> ### Correção de fato
+>
+> **"Felomina", no óbito de 1899, não foi erro de máquina** — foi **lido na
+> imagem**. Eu a tinha posto na minha lista de artefatos. Não é.
+>
+> ### O placar honesto
+>
+> | Elo | Nível |
+> |---|---|
+> | João → Ângelo × Florismina | **provado** |
+> | Francisco (1933) → Ângelo × Maria Rosa | **provado / certo** |
+> | Ângelo vereador = Ângelo do termo 1084 | **provável** (pende da img. 92) |
+> | **Ângelo (Maria Rosa) = Ângelo (Florismina)** | **pista** |
+> | **Ângelo → Cândido** | **pista** |
+>
+> **O que destrava de verdade:** um documento que nomeie **João e Francisco como
+> filhos do mesmo homem**. O mais provável é o **inventário de Ângelo** (†
+> 05/12/1969), cuja relação de herdeiros traria os dois de uma vez. Depois dele,
+> a **imagem 92** do termo 1084.
+>
+> **Leia o resto abaixo como o raciocínio que me levou ao erro, não como
+> conclusão.**
+
 01/01/2027. Lido por mim na fonte publicada.
 
 ## O que a Assembleia Legislativa publica
