@@ -91,3 +91,44 @@ Benedito**, nas janelas **1911-1912** (registro na época) e **1920-1922** e
 
 **Esse assento prova, de uma vez, que Ângelo é filho de Cândido — ou prova que
 não é.** É o degrau que falta, e é o de baixo.
+
+---
+
+# O que achei indo atrás disso, 01/01/2027
+
+## O nome inteiro de Florismina
+
+**`1:1:FN6G-9ZDS`** — *Brasil, Base de Dados de Pessoas Falecidas, 1800-2026*
+(base oficial de falecidos, **sem imagem**):
+
+> **João Pinto de Melo** · UF **Ceará** · nascido **21/11/1910** · falecido
+> **janeiro de 1995** · mãe: **Florismina Maria da Conceição**
+
+**É quase certamente o nosso João.** Estado bate, morte em 1995 bate, e o nome
+da mãe bate.
+
+**Ganho concreto: o nome completo dela é "Florismina Maria da Conceição".**
+Até agora a gente a tinha com sobrenome incerto. **Agora dá para procurá-la.**
+
+**Ressalva:** a data de nascimento aqui é **21/11/1910**, e na memória da família
+é **02/03/1911**. **Três meses e meio de diferença.** Não é raro: a data do papel
+e a data que a família conta divergem o tempo todo, sobretudo em registro tardio.
+**Mas fica anotado, e não se resolve sem o assento.**
+
+**E atenção ao que esta base NÃO é:** é banco de dados de óbito, **sem imagem e
+sem o pai**. Nomeia só a mãe. **Não serve de prova de filiação** — serve de
+ponteiro.
+
+## O casamento de Ângelo × Florismina: procurei e não está no índice
+
+Rodei **Florismina Maria da Conceição** e **Florismina + cônjuge Ângelo**.
+
+**Nenhum casamento de Ângelo Pinto de Melo com Florismina aparece.** As
+Florisminas Maria da Conceição que o índice tem são todas de outras datas e
+outras casas — várias de **Tianguá**, que é da região, mas nenhuma ligada a um
+Ângelo.
+
+**Isso é coerente com tudo o que já medimos:** os registros de **Inhuçu e
+Carnaubal entre 1900 e 1935** ou **não foram indexados**, ou **estão
+restritos**. O índice não vai entregar esta família. **Só a imagem entrega** — e
+a imagem, nesta faixa, é assunto do Centro.
